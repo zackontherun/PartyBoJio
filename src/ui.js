@@ -14,16 +14,21 @@ const TXT = {
   cancel: 'Cancel', back: 'Back', retry: 'Try again', stay: 'Stay', leave: 'Leave', leaveQ: 'Leave the game?', leaveBot: 'A bot will take your place.', leaveHost: 'You are the host. The room will close for everyone.', leaveSolo: 'This game will be lost.', leaveRoom: 'You can join again with the code.',
   mini: 'Mini-game', of: 'of', finale: 'Last race', level: 'Floor', ready: 'Ready', readyOn: 'Ready!', wait: 'Waiting for {n}', waitYou: 'Waiting for you', allIn: 'Everyone is in!', you: 'You', and: 'and', more: 'more',
   vs: 'vs', 
-  boom: 'Boom', safe: 'Safe', hid: 'Hid it', didIt: 'Did it', fool: 'Fooled', right: 'Right', upFor: 'Up {k} floors!', upOne: 'Up 1 floor!', noUp: 'You stay on floor {f}', jamHit: 'Slow lift! Up {k} only', nowOnly: 'Floor {f}',
+  boom: 'Boom', safe: 'Safe', hid: 'Hid it', didIt: 'Did it', fool: 'Nope', right: 'Right', upFor: 'Up {k} floors!', upOne: 'Up 1 floor!', jamHit: 'Up {k} only',
+  whyWon: 'You won', whyTeam: 'Your team won', whyDodge: 'You dodged it', whyHid: 'They picked your packet', whyCaught: 'You knew who it was', whyFooled: 'You fooled them', whyLift: 'The lift fit', whyStairs: 'You took the stairs', whyJam: 'Slow lift', whyFull: 'Lift was full', noneUp: 'Nobody moved', iStay: 'You did not move',
+  theyWon: '{n} won', theyLift: '{n} took the lift', theyStairs: '{n} took the stairs', theyUp: '{n} went up', gained: 'Gained {k} on you', noGain: 'Nobody gained on you', nowOnly: 'Floor {f}',
   lead: 'You lead by {k}', leadTie: 'Tied for first', behind: '{k} behind {n}', wins: '{n} wins!', win2: '{n} win!', youWin: 'You win!', caught: '{n} got {k}!', nobodyHit: 'Everyone is safe!', fooled: '{n} fooled {k}!', gotOut: '{n} got caught!',
-  placeOf: 'of {n}', ahead: 'Your team is ahead', behindT: 'Your team is behind', even: 'Neck and neck', go: 'Go!',
+  passYou: 'You passed {n}!', passMe: '{n} passed you!', passUs: 'Your team is ahead!', passThem: '{n} is ahead!', us: 'Us', them: 'Them', go: 'Go!',
   // what winning is worth, from the engine's real numbers
-  stake: 'Win: up {k} floors', stakeTeam: 'Winning team: up {k} floors', stakeSafe: 'Stay safe: up {k} floors', stakeOne: 'Catch people: up {a} each', stakeOneX: 'Catch people: up {a} to {b} floors', stakeFart: 'Fool people: up {a} each. Catch them: up {k} floors', stakeFartX: 'Fool people: up {a} to {b}. Catch them: up {k} floors', stakeJam: 'Slow lift: a win is only {k} floor this time', stakeJams: 'Slow lift: a win is only {k} floors this time', stakeHead: 'Higher floor = head start',
+  stake: 'Win: up {k} floors', stakeTeam: 'Winning team: up {k} floors', stakeSafe: 'Stay safe: up {k} floors', stakeOne: 'Catch people: up {a} each', stakeOneX: 'Catch people: up {a} to {b} floors', stakeFart: 'Fool people: up {a} each. Catch them: up {k} floors', stakeFartX: 'Fool people: up {a} to {b}. Catch them: up {k} floors', stakeJam: 'Slow lift: your next win or lift ride is up {k} only', stakeHead: 'Higher floor = head start',
   // the opening and the host
   roof: ['Rooftop', 'party.', 'Tonight.'], here: 'You are here', whoSolo: 'You against {n} neighbours', whoRoom: 'Everyone on their own phone', hostName: 'Lift B', hostJob: 'Your host. Overworked.', cap1: 'Win a mini-game, go up 3 floors', cap2: 'Higher floor = head start', cap3: 'First to the roof wins', skip: 'Skip', skipped: 'Skipping',
   tw: { express: 'Express!', double: 'Double!' }, twSub: { express: 'Winners go up 2 extra floors', double: 'Every climb counts double' },
-  prankAsk: 'Who goes up only 1 floor next?', prankWait: '{n} came last and gets to slow somebody down.', prankTime: 'Payback!', prankHit: 'Slow lift for {n}!', prankMe: 'Slow lift for you!',
-  stairs: 'Stairs', lift: 'Lift', stairsSub: 'Always works', liftSub: 'Only if it fits', room: 'Room for {s}', jamYou: 'Slow lift: only up {k} this time', watchLift: 'You already went up. Watch them squeeze.',
+  prankAsk: 'Who goes up only 1 floor next?', prankWait: '{n} came last and gets to slow somebody down.', prankTime: 'Payback!', prankHit: 'Slow lift for {n}!', prankMe: 'Slow lift for you!', prankDoes: 'Next win or lift ride: up {k} only',
+  // one line under the winner: why, and how close
+  vsYou: '{n}\u00a0{a}, you\u00a0{b}.', youVs: 'You\u00a0{a}, {n}\u00a0{b}.', close: 'So close.', far: 'Not even close.', teamWon: 'Your team won by {k}', teamLost: 'Your team lost by {k}', teamHair: 'Your team won by a hair', teamHairL: 'Your team lost by a hair', mineOf: '{n} (you)',
+  bangHid: '{k} of {t} picked your packet', bangIn: 'It was in packet {a}. You picked {b}.', bangAt: 'It was in packet {a}. So did you.', fartOne: '{k} of {t} blamed the wrong person', fartNo: 'It was {n}. You blamed {m}.', fartNone: 'It was {n}. You blamed nobody.', fartYes: 'It was {n}. You knew.',
+  stairs: 'Stairs', lift: 'Lift', stairsSub: 'Always works', liftSub: 'Only if it fits', room: 'Room for {s}', jamYou: 'Slow lift: a ride takes you up {k} only', watchLift: 'You already went up. Watch them squeeze.', betQ: 'Will they fit?', betSub: 'You are already up. Just guess.', betFit: 'Fits', betBeep: 'Beeps', betOn: 'Locked in. Let them sweat.', betYes: 'You called it!', betNo: 'You guessed wrong', betVoid: 'Nobody got in. No score', betRow: '{k} in a row',
   teachQ: 'Stairs or lift?', teachUp: 'Up {k} floors', teachUp1: 'Up {k} floor', teachSt: 'Always', teachLf: 'Only if all fit', teachRisk: 'Too many squeeze in? Nobody goes up.', fit1: 'Fits 1', fullUp: 'Too full', 
   wentIn: 'In the lift', tookStairs: 'Took the stairs', nobody: 'Nobody', 
   caged: 'Friends can join on the website version',
@@ -625,7 +630,8 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
   }
   function raceOn(r) { let H = 0; r.frame(() => { const el = $('.race'), h = el ? el.clientHeight : 0; if (h && h !== H) { H = h; lineUp(el); } }); }
   function raceGo(r, moves, delay = 350, step = 230) { // one level at a time, so you can count them
-    raceOn(r); (moves || []).forEach((m) => { const h = $$('.race .rh').find((x) => x.dataset.id === m.pid); if (!h) return; const n = Math.abs(m.to - m.from), d = m.to < m.from ? -1 : 1;
+    raceOn(r); (moves || []).forEach((m) => { const h = $$('.race .rh').find((x) => x.dataset.id === m.pid); const n = Math.abs(m.to - m.from), d = m.to < m.from ? -1 : 1;
+      if (!h) { if (m.pid === client.me) for (let i = 1; i <= n; i++) r.later(delay + i * step, () => sfx('climb', { v: 0.8, rate: 1 + i * 0.07 })); return; }
       if (m.by === 'stuck') { r.later(delay, () => h.classList.add('stuck')); return; }
       for (let i = 1; i <= n; i++) r.later(delay + i * step, () => { h.dataset.f = m.from + d * i; const b = $('.flr', h); if (b) b.textContent = h.dataset.f; const el = $('.race'); if (el) lineUp(el); h.classList.remove('hop1'); void h.offsetWidth; h.classList.add('hop1'); if (m.pid === client.me) sfx(d > 0 ? 'climb' : 'fall', { v: d > 0 ? 0.8 : 0.4, rate: 1 + i * 0.07 }); }); });
   }
@@ -727,7 +733,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     const G = V.game, tw = G.twist, jam = !!bySeat(V, id).jam, up = (n, j) => { if (n > 1 && j) n = 1; else if (tw === 'express') n += 2; return n * (tw === 'double' ? 2 : 1); };
     const fart = G.type === 'fart', one = G.mode === 'one' && G.one === id, x = tw === 'express', base = G.mode === 'ffa' ? 3 : one ? 3 : 2, k = up(base), mine = up(base, jam);
     const text = fart ? fill(x ? TXT.stakeFartX : TXT.stakeFart, { a: up(1), b: up(3), k: up(2) }) : G.mode === 'ffa' ? fill(TXT.stake, { k }) : G.mode === 'teams' ? fill(TXT.stakeTeam, { k }) : !one ? fill(TXT.stakeSafe, { k }) : fill(x ? TXT.stakeOneX : TXT.stakeOne, { a: up(1), b: k });
-    return { text, k, mine, jam: jam && mine < k ? fill(mine === 1 ? TXT.stakeJam : TXT.stakeJams, { k: mine }) : '' };
+    return { text, k, mine, jam: jam && mine < k ? fill(TXT.stakeJam, { k: mine }) : '' };
   };
   function hostBeat(V, r, spent, H, done) {
     const G = V.game, tw = G.twist, S = stakes(V), pool = Object.keys(EM).filter((g) => g !== 'dash' && g !== 'snow' && g !== G.type); let gone = false;
@@ -822,16 +828,38 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     mgCtx = { type, root: box, scene, audio, client, V, endsAt, edition: V.edition, say: sayFor(V), face, emblem: (t) => emblem(t, V.edition), hue: HUE[type], finaleMs: TIME.finale * pace };
     try { mg = MG.createMinigame(mgCtx); } catch (e) { console.error(e); mg = null; }
   }
-  // Over a running game there is the time and one slim line: my place, or who we are waiting for. Nothing else.
+  // Over a running game: the time, and who I am racing. Faces stand in order, first place on the left, and swap when somebody overtakes.
+  // Team games get two bars with everybody's face riding on the end. When I am done, the same place says who we are waiting for.
   function hud(V, r, o) {
-    mount('hud', `${bar(V, '<div class="me1" hidden></div>', clock())}`); runClock(r, o.end); const el = $('.me1'), n = V.players.length; let was = '', at = 0;
-    const words = (W) => {
-      const w = o.waits ? o.waits(W) : []; if (w.length && !w.includes(W.me)) { const t = waiting(W, w); return esc(t.length > 20 && w.length > 1 ? fill(TXT.wait, { n: w.length }) : t); } // the slim line has room for about 20 letters
-      if (o.teams) { const m = o.teams.map((t) => t.reduce((s, id) => s + o.score(id), 0) / t.length), i = o.teams[0].includes(W.me) ? 0 : 1, d = m[i] - m[1 - i]; return m[0] + m[1] < 0.02 ? '' : esc(Math.abs(d) < 0.012 ? TXT.even : d > 0 ? TXT.ahead : TXT.behindT); }
-      const mine = o.score(W.me), all = W.players.map((p) => o.score(p.id)); if (Math.max(...all) <= 0) return '';
-      const k = all.filter((x) => x > mine + 1e-6).length; return `<b class="k${k}">${ORD[k]}</b> ${esc(fill(TXT.placeOf, { n }))}`;
+    const me = V.me, my = o.teams ? (o.teams[0].includes(me) ? 0 : 1) : 0, face1 = (id) => `<i class="rf ${id === me ? 'me' : ''}" data-id="${esc(id)}">${head(bySeat(V, id))}</i>`;
+    const near = !o.teams && !o.race && V.game && V.game.type === 'mrt' ? 3 : 99; // the train has its own track with everybody on it: here only the one ahead and the one behind
+    const rail = o.teams ? `<div class="rail tms">${[my, 1 - my].map((t) => `<div class="rt t${t} ${t === my ? 'us' : ''}"><b>${esc(t === my ? TXT.us : TXT.them)}</b><span class="rb"><u></u><span class="rc">${o.teams[t].map(face1).join('')}</span></span></div>`).join('')}</div>` : `<div class="rail ${near < 9 ? 'near' : ''} n${V.players.length}"><b class="pos">${esc(TXT.go)}</b><span class="rl">${V.players.map((p) => face1(p.id)).join('')}</span></div>`;
+    mount('hud', `${bar(V, `<div class="me1" hidden></div>${rail}<b class="ovt" aria-live="polite"></b>`, clock())}`); runClock(r, o.end);
+    const line1 = $('.me1'), box = $('.rail'), pos = $('.pos'), tag = $('.ovt'), rl = $('.rl'), fs = Object.fromEntries($$('.rf').map((f) => [f.dataset.id, f])), born = Date.now(); let at = 0, was = null, order = V.players.map((p) => p.id), old = null, W0 = 0, size = null, said = 0, lead = 0;
+    const shout = (text, good) => { if (Date.now() - said < 1900 || Date.now() - born < 1800) return; said = Date.now(); tag.textContent = text; tag.className = 'ovt ' + (good ? 'good' : 'bad'); void tag.offsetWidth; tag.classList.add('in'); if (good) { sfx('ding', { v: 0.35, rate: 1.35 }); buzz(15); } };
+    const measure = () => { W0 = innerWidth; size = o.teams ? $$('.rt').map((t) => ({ w: $('.rb', t).clientWidth, c: $('.rc', t).offsetWidth })) : { w: rl.clientWidth, f: fs[me].offsetWidth }; old = null; }; // read once, then only transforms
+    const move = (el, x) => { const k = `translateX(${x.toFixed(1)}px)`; if (el && el._x !== k) { el._x = k; el.style.transform = k; } };
+    const ranks = () => {
+      const sc = Object.fromEntries(order.map((id) => [id, o.score(id)])), top = Math.max(...Object.values(sc)); order = order.slice().sort((a, b) => (Math.abs(sc[b] - sc[a]) > 1e-6 ? sc[b] - sc[a] : 0)); // a tie changes nobody's place
+      const n = order.length, i = order.indexOf(me), show1 = Math.min(near, n), from = clamp(i - 1, 0, n - show1), step = Math.min(size.f * 1.16, (size.w - size.f) / Math.max(1, show1 - 1)), x0 = (size.w - size.f - step * (show1 - 1)) / 2;
+      order.forEach((id, j) => { const f = fs[id], k = j - from; move(f, x0 + clamp(k, -0.6, show1 - 0.4) * step); f.classList.toggle('out', k < 0 || k >= show1); f.classList.toggle('first', j === 0 && top > 0); f.style.zIndex = id === me ? 20 : 10 - j; });
+      const k = order.filter((id) => sc[id] > sc[me] + 1e-6).length, t = top > 0 ? ORD[k] : TXT.go; if (pos.textContent !== t) { pos.textContent = t; pos.className = 'pos k' + (top > 0 ? k : 9); }
+      if (old && top > 0) {
+        const up = order.filter((id) => old[id] > old[me] + 1e-6 && sc[id] < sc[me] - 1e-6), down = order.filter((id) => old[id] < old[me] - 1e-6 && sc[id] > sc[me] + 1e-6), hop = (up.length || down.length) && fs[me].firstChild;
+        if (hop) { hop.classList.remove('hop2'); void hop.offsetWidth; hop.classList.add('hop2'); if (up.length) shout(fill(TXT.passYou, { n: nm(V, up[0]) }), true); else shout(fill(TXT.passMe, { n: nm(V, down[down.length - 1]) }), false); }
+      } old = sc;
     };
-    r.hud = () => { at = 0; }; r.frame(() => { if (Date.now() - at < 400) return; at = Date.now(); const t = words(r.V); if (t === was) return; const up = was !== ''; was = t; el.hidden = !t; el.innerHTML = t; if (up && t) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } });
+    const teams = () => { // the leader fills most of the bar, so the gap between the two is easy to see
+      const m = [my, 1 - my].map((t) => o.teams[t].reduce((q, id) => q + o.score(id), 0) / o.teams[t].length), most = Math.max(0.3, m[0] / 0.96, m[1] / 0.96), d = m[0] - m[1];
+      $$('.rt').forEach((t, i) => { const z = size[i], x = Math.max(0, m[i] / most * z.w - z.c); move($('.rc', t), x); const u = $('u', t), k = `scaleX(${((x + z.c) / z.w).toFixed(3)})`; if (u._k !== k) { u._k = k; u.style.transform = k; } });
+      const now = Math.abs(d) < 0.012 ? lead : Math.sign(d); if (now !== lead) { if (lead) shout(now > 0 ? TXT.passUs : fill(TXT.passThem, { n: TEAMS[1 - my] }), now > 0); lead = now; }
+    };
+    r.hud = () => { at = 0; };
+    r.frame(() => {
+      if (Date.now() - at < 260) return; at = Date.now(); if (W0 !== innerWidth || !(o.teams ? size[0].w : size.w)) measure();
+      const w = o.waits ? o.waits(r.V) : [], t = w.length && !w.includes(me) ? waiting(r.V, w) : '', s = t.length > 20 && w.length > 1 ? fill(TXT.wait, { n: w.length }) : t; // the slim line has room for about 20 letters
+      if (s !== was) { was = s; line1.hidden = !s; line1.textContent = s; box.classList.toggle('off', !!s); if (s) tag.className = 'ovt'; } if (!s) (o.teams ? teams : ranks)();
+    });
   }
 
   // ---------- 3. results: who won, then the climb, then what it means for the last race. One at a time ----------
@@ -842,25 +870,38 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     const avg = (t) => G.teams[t].reduce((q, id) => q + (G.scores[id] || 0), 0) / G.teams[t].length, tie = O.winTeam != null ? (Math.abs(avg(0) - avg(1)) < 1e-9 ? TXT.tieTeam : '') : G.mode !== 'one' && O.rank[0].length > O.winners.length ? (G.scores[O.winners[0]] ? TXT.tie : G.type === 'paiseh' ? TXT.tieNone : TXT.tie) : '';
     const cr = G.mode === 'one', fart = G.type === 'fart', hits = cr ? G.open.boom.length : 0;
     const headline = O.winTeam != null ? fill(TXT.wins, { n: TEAMS[O.winTeam] }) : cr ? (hits ? fill(fart ? TXT.fooled : TXT.caught, { n: call(G.one), k: hits }) : fart ? fill(TXT.gotOut, { n: call(G.one) }) : TXT.nobodyHit) : names.length === 1 ? (won ? TXT.youWin : fill(TXT.wins, { n: names[0] })) : fill(TXT.win2, { n: listNames(names) });
+    const why = () => {
+      const near = (d) => (d <= (G.type === 'paiseh' ? 1 : 40) ? ' ' + TXT.close : G.type !== 'paiseh' && d >= 300 ? ' ' + TXT.far : '');
+      if (O.winTeam != null) { const d = Math.abs(G.teamScores[0] - G.teamScores[1]); return d ? fill(won ? TXT.teamWon : TXT.teamLost, { k: d }) + (d <= 40 ? '. ' + TXT.close : '') : won ? TXT.teamHair : TXT.teamHairL; }
+      if (cr) { const P = G.open.picks || {}, t = V.players.length - 1; if (G.one === me) return fill(fart ? TXT.fartOne : TXT.bangHid, { k: hits, t }); if (fart) return fill(won ? TXT.fartYes : P[me] ? TXT.fartNo : TXT.fartNone, { n: nm(V, G.one), m: P[me] === me ? TXT.you : nm(V, P[me]) }); return fill(won ? TXT.bangIn : TXT.bangAt, { a: G.open.at + 1, b: P[me] + 1 }); }
+      const sc = (id) => G.scores[id] || 0, x = won ? V.players.map((p) => p.id).filter((id) => !O.winners.includes(id)).sort((a, b) => sc(b) - sc(a))[0] : O.winners[0]; if (!x) return '';
+      return won ? fill(TXT.youVs, { a: sc(me), n: nm(V, x), b: sc(x) }) + near(sc(me) - sc(x)) : fill(TXT.vsYou, { n: nm(V, x), a: sc(x), b: sc(me) }) + near(sc(x) - sc(me));
+    }, because = tie || why();
     let cols;
-    if (O.winTeam != null) { const mx = Math.max(1, ...G.teamScores); cols = [0, 1].map((t) => ({ t, w: t === O.winTeam, h: 0.12 + 0.82 * (t === O.winTeam ? 1 : Math.min(0.88, G.teamScores[t] / mx)), n: G.teamScores[t], ids: G.teams[t], nm: TEAMS[t] })).sort((a, b) => b.w - a.w); }
+    if (O.winTeam != null) { const mx = Math.max(1, ...G.teamScores); cols = [0, 1].map((t) => ({ t, w: t === O.winTeam, h: 0.12 + 0.82 * (t === O.winTeam ? 1 : Math.min(0.88, G.teamScores[t] / mx)), n: G.teamScores[t], ids: G.teams[t], nm: G.teams[t].includes(me) ? fill(TXT.mineOf, { n: TEAMS[t] }) : TEAMS[t] })).sort((a, b) => b.w - a.w); }
     else {
       const sc = (id) => G.scores[id] || 0, mx = Math.max(1, ...V.players.map((p) => sc(p.id)));
       cols = [].concat(...O.rank).map((id) => { const w = O.winners.includes(id); const c = { id, w, ids: [id], nm: id === me ? TXT.you : nm(V, id), h: w ? 0.94 : 0.06 + 0.8 * (sc(id) / mx), n: sc(id) }; if (cr) { const b = G.open.boom.includes(id); c.h = w ? 0.94 : 0.06; c.n = null; c.tx = id === G.one ? (fart ? TXT.didIt : TXT.hid) : b ? (fart ? TXT.fool : TXT.boom) : fart ? TXT.right : TXT.safe; c.boom = b; } return c; });
       cols.sort((a, b) => b.w - a.w || (b.n || 0) - (a.n || 0));
     }
-    mount('results', `${bar(V, roundLed(V))}<div class="whowon">${big(headline, 'win', headline.length > 17 ? 2 : 1)}</div>${puppet()}<i class="gap"></i>${tie ? `<div class="tieb">${esc(tie)}</div>` : ''}<div class="shafts n${cols.length} ${O.winTeam != null ? 'tm' : ''}">${cols.map((c, i) => `<div class="shaft ${c.w ? 'w' : ''} ${c.ids.includes(G.last) && c.ids.length === 1 ? 'l' : ''} ${c.ids.includes(me) ? 'me' : ''} ${c.boom ? 'bm' : ''}" style="--h:${c.h.toFixed(3)};--i:${i};--a:${c.t != null ? (c.t ? '#5cc8ff' : '#ffb52e') : accent(bySeat(V, c.id).char)}"><div class="well"><div class="car"><span class="pts">${c.n == null ? esc(c.tx) : `<b data-n="${c.n}">0</b>`}</span><span class="crew">${c.ids.map((id) => (c.t != null ? named(V, id, c.w ? upBadge(mv(id), 'one') : '') : head(bySeat(V, id), id === me ? 'me' : ''))).join('')}</span>${c.w ? `<span class="cw">${ic('crown')}</span>${c.t == null ? upBadge(mv(c.id)) : ''}` : ''}</div></div><b class="nm" data-short="${esc(c.nm)}">${esc(c.nm)}</b></div>`).join('')}</div>`);
+    mount('results', `${bar(V, roundLed(V))}<div class="whowon">${big(headline, 'win', headline.length > 17 ? 2 : 1)}</div>${puppet()}<i class="gap"></i>${because ? `<div class="tieb ${tie ? '' : won ? 'good' : 'so'}">${esc(because)}</div>` : ''}<div class="shafts n${cols.length} ${O.winTeam != null ? 'tm' : ''}">${cols.map((c, i) => `<div class="shaft ${c.w ? 'w' : ''} ${c.ids.includes(G.last) && c.ids.length === 1 ? 'l' : ''} ${c.ids.includes(me) ? 'me' : ''} ${c.boom ? 'bm' : ''}" style="--h:${c.h.toFixed(3)};--i:${i};--a:${c.t != null ? (c.t ? '#5cc8ff' : '#ffb52e') : accent(bySeat(V, c.id).char)}"><div class="well"><div class="car"><span class="pts">${c.n == null ? esc(c.tx) : `<b data-n="${c.n}">0</b>`}</span><span class="crew">${c.ids.map((id) => (c.t != null ? named(V, id, c.w ? upBadge(mv(id), 'one') : '') : head(bySeat(V, id), id === me ? 'me' : ''))).join('')}</span>${c.w ? `<span class="cw">${ic('crown')}</span>${c.t == null ? upBadge(mv(c.id)) : ''}` : ''}</div></div><b class="nm" data-short="${esc(c.nm)}">${esc(c.nm)}</b></div>`).join('')}</div>`);
     // Lift B spits everybody out at home while the scores rise
     setPeople(V, O.moves); show('host', { picked: null, spit: true }, true); if (fresh && !host3d) gulp('out'); findHost(r);
     const t0 = T * 0.05, rise = T * 0.13; sfx('doorsOpen'); sfx('drumroll', { v: 0.5 }); // the toys tumble out first, then the scores rise
     const born = Date.now(); r.frame(() => { const k = clamp((Date.now() - born - t0 * 0.4) / (t0 + rise)); const e = 1 - (1 - k) ** 3, box = $('.shafts'), up2 = (k < 1 ? 1 + 1.9 * (k - 1) ** 3 + 0.9 * (k - 1) ** 2 : 1).toFixed(4); if (box && box._k !== up2) { box._k = up2; box.style.setProperty('--k', up2); } $$('.pts b').forEach((b) => { const s = String(Math.round(b.dataset.n * e)); if (b.textContent !== s) b.textContent = s; }); });
     r.later(t0 + rise, () => { cur.classList.add('win'); sfx(O.winTeam != null && won ? 'teamWin' : won ? 'win' : 'lose'); sfx('ding'); if (won) { buzz([30, 40, 60]); confetti(); } guard(() => scene.fx('talk', { ms: 700, mood: won ? 'happy' : 'flat' })); });
-    r.later(T * 0.52, () => towerScene(V, r, O.moves, true));
+    r.later(T * 0.58, () => towerScene(V, r, O.moves, true));
   };
   // the block as scoreboard: the toys and the heads on the strip climb together, then one line says where that leaves me
   function towerScene(V, r, moves, animate) {
-    const m = moves.find((x) => x.pid === V.me), k = m ? m.to - m.from : 0, top = maxed(m), up = k > 0 || top, f0 = bySeat(V, V.me).floor;
-    mount('tower', `${bar(V, roundLed(V))}${race(V, { moves: animate ? moves : null })}<i class="gap"></i><div class="dock"><div class="mine2 ${up ? 'good' : ''} ${animate ? '' : 'told'}">${head(bySeat(V, V.me), up ? 'cheer1' : '')}<div><b class="big" data-fit="1">${esc(top ? TXT.topFloor : m && m.jam ? fill(TXT.jamHit, { k }) : up ? fill(k === 1 ? TXT.upOne : TXT.upFor, { k }) : fill(TXT.noUp, { f: f0 }))}</b><span class="mean">${esc(top ? TXT.topSub : up ? standing(V) : standing(V).replace(/^\S+ \d+\. /, ''))}</span></div></div></div>`);
+    const G = V.game || {}, m = moves.find((x) => x.pid === V.me), k = m ? m.to - m.from : 0, top = maxed(m), up = k > 0 || top, gone = moves.filter((x) => x.pid !== V.me && x.to > x.from), most1 = Math.max(0, ...gone.map((x) => x.to - x.from)), ahead = gone.filter((x) => x.to - x.from === most1);
+    let why = '', what = ''; // the reason, then the number. Both come from the real moves
+    if (up) { why = m.jam ? TXT.whyJam : m.by === 'stairs' ? TXT.whyStairs : m.by === 'lift' ? TXT.whyLift : G.mode === 'teams' ? TXT.whyTeam : G.mode !== 'one' ? TXT.whyWon : G.type === 'fart' ? (G.one === V.me ? TXT.whyFooled : TXT.whyCaught) : G.one === V.me ? TXT.whyHid : TXT.whyDodge; what = top ? TXT.topFloor : m.jam ? fill(TXT.jamHit, { k }) : fill(k === 1 ? TXT.upOne : TXT.upFor, { k }); }
+    else if (m) { why = TXT.whyFull; what = gone.length ? TXT.iStay : TXT.noneUp; }
+    else if (gone.length) { const by1 = ahead.every((x) => x.by === ahead[0].by) ? ahead[0].by : '', team = by1 === 'win' && G.mode === 'teams' && G.out.winTeam != null; why = fill({ win: TXT.theyWon, lift: TXT.theyLift, stairs: TXT.theyStairs }[by1] || TXT.theyUp, { n: team ? TEAMS[G.out.winTeam] : ahead.length > 2 || ahead.map((x) => nm(V, x.pid)).join('').length > 9 && ahead.length > 1 ? ahead.length : listNames(ahead.map((x) => nm(V, x.pid))) }); what = fill(TXT.gained, { k: most1 }); }
+    else { why = moves.some((x) => x.by === 'stuck') ? TXT.whyFull : ''; what = TXT.noGain; }
+    // The block has its own floor numbers painted on it. The drawn ruler is only for phones without the 3D block.
+    mount('tower', `${bar(V, roundLed(V))}${has3d() ? '' : race(V, { moves: animate ? moves : null })}<i class="gap"></i><div class="dock"><div class="mine2 ${up ? 'good' : ''} ${animate ? '' : 'told'}">${head(bySeat(V, V.me), up ? 'cheer1' : '')}<div>${why ? `<span class="why" data-fit="1">${esc(why)}</span>` : ''}<b class="big" data-fit="1">${esc(what)}</b><span class="mean">${esc(top ? TXT.topSub : standing(V))}</span></div></div></div>`);
     raceOn(r); if (!animate) { setPeople(V); show('tower', {}); return; }
     const by = new Set(moves.map((x) => x.by)); climb(V, r, moves); const most = Math.max(1, ...moves.map((x) => Math.abs(x.to - x.from))), room = Math.max(400, left(V) * 0.42), wait0 = Math.min(200 * pace, room * 0.2), stepMs = Math.min(170 * clamp(pace, 0.4, 1), room * 0.8 / most); raceGo(r, moves, wait0, stepMs);
     r.later(wait0 + stepMs * most + 120, () => { const x = $('.mine2'); if (x) x.classList.add('told'); sfx('pop'); });
@@ -885,34 +926,40 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     runClock(r, () => (r.V.prank.target ? null : r.V.deadline), { tick: mine });
     const hit = (W) => { // it happens to a real person: fx('jam') is a 2.4 s close-up of the two of them
       const t = bySeat(W, W.prank.target), isMe = t.id === W.me; r.auto = null; r.acts = {}; r.off.splice(0).forEach((f) => guard(f));
-      mount('prank hit', `${bar(W)}<div class="ask1 ${isMe ? 'ouch' : ''}">${big(isMe ? TXT.prankMe : fill(TXT.prankHit, { n: t.name }), 'ask', 2, 'h2')}</div>${has3d() ? '' : `<div class="zap"><i class="zr"></i>${ZAP}</div><i class="gap"></i><div class="dock"><div class="hitp">${named(W, t.id, '', 'xl shake')}</div></div>`}`);
+      mount('prank hit', `${bar(W)}<div class="ask1 ${isMe ? 'ouch' : ''}">${big(isMe ? TXT.prankMe : fill(TXT.prankHit, { n: t.name }), 'ask', 2, 'h2')}<b class="does">${esc(fill(TXT.prankDoes, { k: W.game && W.game.twist === 'double' ? 2 : 1 }))}</b></div>${has3d() ? '' : `<div class="zap"><i class="zr"></i>${ZAP}</div><i class="gap"></i><div class="dock"><div class="hitp">${named(W, t.id, '', 'xl shake')}</div></div>`}`);
       const z = $('.zap'); if (z) r.frame(() => { const b = $('.hitp .hd'); if (!b) return; const c = b.getBoundingClientRect(); z.style.opacity = 1; z.style.transform = `translate(${(c.left + c.width / 2).toFixed(1)}px,${(c.top - 10).toFixed(1)}px)`; });
       setPeople(W); guard(() => scene.update(data(W))); r.fx('jam', { by, target: t.id }); if (!mine) sfx('buttonMash'); r.later(260, () => sfx(isMe ? 'crowdOoh' : 'crowdLaugh')); if (isMe) buzz([40, 30, 40, 30, 80]);
     };
     let did = false; const see = (W) => { if (W.prank.target && !did) { did = true; hit(W); } }; r.update = see; see(V);
   };
 
+  // People who already went up guess if the lift will fit or beep. Only this phone knows, no floors at stake. streak: right guesses in a row this match.
+  let bet = { match: 0, round: 0, pick: '', paid: 0, streak: 0 };
+  const betOf = (V) => { const k = seedOf(V); if (bet.match !== k) bet = { match: k, round: 0, pick: '', paid: 0, streak: 0 }; return bet; };
   // ---------- 5. stairs or lift ----------
   PHASE.lift = (V, r) => {
     const L = V.lift, n = L.who.length, inQ = L.who.includes(V.me), my = bySeat(V, V.me), pick = () => (r.V.lift.choices || {})[V.me], data = (W) => ({ spaces: W.lift.spaces, who: W.lift.who, chosen: W.lift.chosen || [], me: W.me });
     settle(V); show('lift', data(V), true); music('tense');
     const x2 = V.game && V.game.twist === 'double' ? 2 : 1, gain = (my.jam ? 1 : 3) * x2, folk = '<circle cx="12" cy="7" r="5.5"/><path d="M2.5 28C2.5 11 21.5 11 21.5 28Z"/>'; // double counts for the stairs and the lift too
     const roomLed = `<div class="led room1" aria-label="${esc(fill(TXT.room, { s: L.spaces }))}"><span>${esc(fill(TXT.room, { s: L.spaces }))}</span>${L.spaces < 3 ? svg(24, 30, folk).repeat(L.spaces) : ''}</div>`;
+    const B = betOf(V), guess = () => (B.round === V.round ? B.pick : ''), late = () => !guess() && left(r.V) < 1200;
+    const betPaint = () => { const g = guess(); if (inQ) return; $$('.betb').forEach((b) => { b.disabled = !!g; b.classList.toggle('on', b.dataset.v === g); b.classList.toggle('no', !!g && b.dataset.v !== g); }); };
     const mountIt = () => {
       mount('lift', `${bar(V, roomLed, clock())}<i class="gap"></i><div class="dock">${x2 > 1 && inQ ? `<b class="twtag tw-double">${esc(TXT.tw.double)}</b>` : ''}${has3d() ? '' : `<div class="hs all n${n}">${L.who.map((id) => named(V, id, `<i class="ok">${ic('tick')}</i>`)).join('')}</div>`}
       ${my.jam && inQ ? `<div class="say bad">${ic('finger')}<span>${esc(fill(TXT.jamYou, { k: gain }))}</span></div>` : ''}<div class="say waitl"></div>
-      ${inQ ? `<div class="choice"><button class="pickb stairs" data-a="go" data-v="stairs"><span class="gain">+${x2}</span>${STAIRS_ART}<b class="big">${esc(TXT.stairs)}</b><small>${esc(TXT.stairsSub)}</small></button><button class="pickb lift" data-a="go" data-v="lift"><span class="gain ${my.jam ? 'cut' : ''}">${my.jam ? `<s>+${3 * x2}</s>` : ''}+${gain}</span>${LIFT_ART}<b class="big">${esc(TXT.lift)}</b><small>${esc(TXT.liftSub)}</small></button></div>` : `<div class="panel cream who1">${meHead(V)}<div>${big(TXT.watchLift, 'ask', 2, 'h2')}</div></div>`}</div>`);
+      ${inQ ? `<div class="choice"><button class="pickb stairs" data-a="go" data-v="stairs"><span class="gain">+${x2}</span>${STAIRS_ART}<b class="big">${esc(TXT.stairs)}</b><small>${esc(TXT.stairsSub)}</small></button><button class="pickb lift" data-a="go" data-v="lift"><span class="gain ${my.jam ? 'cut' : ''}">${my.jam ? `<s>+${3 * x2}</s>` : ''}+${gain}</span>${LIFT_ART}<b class="big">${esc(TXT.lift)}</b><small>${esc(TXT.liftSub)}</small></button></div>` : late() ? `<div class="panel cream who1">${meHead(V)}<div>${big(TXT.watchLift, 'ask', 2, 'h2')}</div></div>` : `<div class="betbox"><div class="bq"><b>${esc(TXT.betQ)}</b><span>${esc(guess() ? TXT.betOn : TXT.betSub)}</span></div><div class="bets">${['fit', 'beep'].map((b) => `<button class="betb ${b}" data-a="bet" data-v="${b}" data-s="">${ic(b === 'fit' ? 'tick' : 'on')}<b>${esc(b === 'fit' ? TXT.betFit : TXT.betBeep)}</b></button>`).join('')}</div></div>`}</div>`); betPaint();
       if (has3d()) tags(L.who, (id) => `<b class="${id === V.me ? 'mine' : ''}" data-p="${esc(id)}">${esc(id === V.me ? TXT.you : nm(V, id))}<i class="ok">${ic('tick')}</i></b>`, 'names');
-      paint(r.V); runClock(r, () => r.V.deadline, { tick: inQ }); if (inQ && !pick()) r.play(900, () => r.acts.go(Math.random() < 0.55 ? 'lift' : 'stairs'));
+      paint(r.V); runClock(r, () => r.V.deadline, { tick: inQ }); if (inQ && !pick()) r.play(900, () => r.acts.go(Math.random() < 0.55 ? 'lift' : 'stairs')); if (!inQ && !guess()) r.play(1500, () => r.acts.bet(Math.random() < 0.5 ? 'fit' : 'beep'));
     };
     const paint = (W) => {
       const c = W.lift.chosen || Object.keys(W.lift.choices || {}), mineP = pick();
       $$('.hs .hd, .tags [data-p]').forEach((h) => { const on = c.includes(h.dataset.p); if (on && !h.classList.contains('rdy') && r.painted) sfx('pop', { v: 0.6 }); h.classList.toggle('rdy', on); }); r.painted = true;
-      const miss = W.lift.who.filter((id) => !c.includes(id)); put($('.waitl'), esc(inQ && !mineP ? standing(W) : waiting(W, miss)));
+      const miss = W.lift.who.filter((id) => !c.includes(id)); put($('.waitl'), esc(inQ && !mineP ? standing(W) : !inQ && miss.length > 2 ? fill(TXT.wait, { n: miss.length }) : waiting(W, miss)));
       if (mineP) { const bad = $('.say.bad'); if (bad) bad.hidden = true; }
       if (mineP) $$('.pickb').forEach((b) => { b.disabled = true; b.classList.toggle('on', b.dataset.v === mineP); b.classList.toggle('no', b.dataset.v !== mineP); });
     };
-    r.acts = { go: (p) => { if (pick() || r.sent) return; if (client.send({ t: 'choose', pick: p }) !== false) { r.sent = true; sfx('ding'); buzz(25); $$('.pickb').forEach((b) => { b.disabled = true; b.classList.toggle('on', b.dataset.v === p); b.classList.toggle('no', b.dataset.v !== p); }); } } };
+    r.acts = { bet: (g) => { if (inQ || guess()) return; B.round = V.round; B.pick = g; betPaint(); const t = $('.bq span'); if (t) t.textContent = TXT.betOn; sfx('slam', { v: 0.7, rate: 1.15 }); sfx('ding', { v: 0.5 }); buzz([20, 30, 40]); },
+      go: (p) => { if (pick() || r.sent) return; if (client.send({ t: 'choose', pick: p }) !== false) { r.sent = true; sfx('ding'); buzz(25); $$('.pickb').forEach((b) => { b.disabled = true; b.classList.toggle('on', b.dataset.v === p); b.classList.toggle('no', b.dataset.v !== p); }); } } };
     r.update = (W) => { guard(() => scene.update(data(W))); if (!r.teach) paint(W); };
     // Round 1 only: two pictures side by side, in the same places as the two buttons that follow. They loop until the 7 seconds are over or this phone has seen enough.
     const over = () => left(r.V) <= TIME.lift * pace;
@@ -936,7 +983,13 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     const T = Math.min(rem, total), k = O.riders.length, f = Math.min(1, T / 6200), late = k * 90, D = Math.min(T * 0.72, k ? (O.ok ? 3900 : 4400) * f + late : 3300 * f);
     sfx('ding'); r.fx('doors', { riders: O.riders, ok: O.ok, spaces: L.spaces, moves: O.moves }, D); r.later(120 * f, () => { sfx('doorsOpen'); cur.classList.add('open'); }); if (k) r.later(300 * f, () => sfx('drumroll', { v: 0.5 }));
     for (let i = 0; i < k; i++) r.later(820 * f + i * 110, () => { const s = $$('.slot')[i], cap = $('.cap'); if (s) s.classList.add('on'); if (!cap) return; cap.textContent = `${i + 1}/${L.spaces}`; if (i >= L.spaces) { cap.classList.add('bad'); buzz(20); } sfx('pop', { rate: 1 + i * 0.1 }); });
-    const inside = O.riders.includes(V.me), verdict = (key2, cls) => { const v = $('.verdict'); if (v) { v.innerHTML = big(line(V, key2, { n: k ? nm(V, O.riders[0]) : '' }, 28), cls, 2); cur.classList.add(cls, 'said'); refit(); } };
+    const payBet = (v) => { // what I guessed while I was watching
+      const B = betOf(V); if (B.round !== V.round || !B.pick || who.includes(V.me)) return; const none = !k, hit = !none && (B.pick === 'fit') === O.ok;
+      if (B.paid !== V.round) { B.paid = V.round; if (!none) B.streak = hit ? B.streak + 1 : 0; }
+      v.insertAdjacentHTML('afterend', `<div class="called ${none ? '' : hit ? 'yes' : 'nope'}">${none ? '' : ic(hit ? 'tick' : 'off')}<b>${esc(none ? TXT.betVoid : hit ? TXT.betYes : TXT.betNo)}</b>${hit && B.streak > 1 ? `<i>${esc(fill(TXT.betRow, { k: B.streak }))}</i>` : ''}</div>`);
+      if (hit) { r.later(260, () => sfx('win', { v: 0.5 })); buzz([20, 30, 50]); }
+    };
+    const inside = O.riders.includes(V.me), verdict = (key2, cls) => { const v = $('.verdict'); if (v) { v.innerHTML = big(line(V, key2, { n: k ? nm(V, O.riders[0]) : '' }, 28), cls, 2); cur.classList.add(cls, 'said'); payBet(v); refit(); } };
     if (!k) r.later(1100 * f, () => { verdict('liftEmpty', 'meh'); sfx('doorsClose'); sfx('crowdOoh'); });
     else if (O.ok) { r.later(1550 * f + late, () => { verdict(k === 1 ? 'liftAlone' : 'liftOk', 'ok'); sfx('doorsClose'); if (inside) buzz(25); }); r.later(1950 * f + late, () => sfx('liftUp')); r.later(2750 * f + late, () => { sfx('crowdCheer', { v: 0.8 }); if (inside) confetti(); }); }
     else {
