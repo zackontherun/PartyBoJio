@@ -46,7 +46,7 @@ export function chope(c) {
     const ms = Math.round(at - T.leaveAt), q = clamp((WINDOW - ms) / 1250), n = Math.round(pay * q), g = ms <= 400 ? 'perfect' : ms <= 700 ? 'good' : ms <= 1100 ? 'ok' : 'slow';
     res[i] = { r: 'mine', id, at, ms }; combo = q > 0.5 ? combo + 1 : 0; pips(i, q > 0.8 ? 'a' : q > 0.4 ? 'b' : 'c');
     won = true; c.cue(null); c.fx('slam', { id, ms }); c.play('slam', { rate: 1 + combo * 0.05 }); if (g === 'perfect') c.play('crowdCheer', { v: 0.5 }); c.shake(g === 'perfect' ? 1.5 : 0.9); c.buzz(25);
-    c.word(pickOf(W.chope[g], T.say), { size: g === 'perfect' ? 60 : 50, color: g === 'perfect' ? COL.gold : g === 'good' ? COL.mint : '#fff' });
+    c.word((ms / 1000).toFixed(2) + W.chope.sec, { size: g === 'perfect' ? 60 : 50, color: g === 'perfect' ? COL.gold : g === 'good' ? COL.mint : '#fff' });
     c.burst(x, y, { n: g === 'perfect' ? 24 : 12, kind: g === 'perfect' ? 'star' : 'conf', colors: ['#fff', COL.gold, '#8fe0ff', COL.mint] }); c.ring(x, y, g === 'perfect' ? COL.gold : '#fff', 1.4); c.points(n);
   }
   function stolen(T) { // somebody else is sitting there now. Named only if a rival really did score while this table was free

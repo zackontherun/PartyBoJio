@@ -17,7 +17,7 @@ export function fart(c) {
   const rings = c.add('<svg class="mg-rings"><circle fill="none" stroke="#1a1038" stroke-width="12" r="0"/><circle fill="none" stroke="#fff" stroke-width="6" r="0"/></svg>', 'mg-tags', c.lay).firstChild, [ringB, ring] = rings.children;
   const layer = c.add('', 'mg-tags', c.lay), tags = Object.fromEntries(all.map((id) => { const d = c.add(`<div><div class="vc"></div><div class="nm"><i class="vt">${ICON.tick}</i>${id === c.me ? '' : `<span>${esc(c.name(id))}</span>`}</div></div>`, 'mg-tg' + (id === c.me ? ' me' : ''), layer); d.style.setProperty('--pc', c.accent(id)); return [id, d]; }));
   const bubble = c.add('', 'mg-talk', c.top);
-  function vouchTick(by, pick, pop) { const v = tags[pick] && tags[pick].querySelector('.vc'); if (!v) return; if (!v.children.length) v.innerHTML = `<i class="ck">${ICON.tick}</i>`; if (v.children.length < 4) v.insertAdjacentHTML('beforeend', c.face(by)); if (pop) c.squash(v, 1.5); }
+  function vouchTick(by, pick, pop) { const v = tags[pick] && tags[pick].querySelector('.vc'); if (!v) return; if (!v.children.length) v.innerHTML = `<i class="ck">${ICON.tick}</i>`; const more = v.querySelector('.mo'); if (more) more.textContent = '+' + (1 + +more.textContent.slice(1)); else v.insertAdjacentHTML('beforeend', v.children.length < 4 ? c.face(by) : '<b class="mo">+1</b>'); if (pop) c.squash(v, 1.5); }
   function place() { // names sit over the heads and never on top of each other
     const n = all.length, tw = clamp((c.w - 16) / Math.min(4, n) - 6, 62, 118), land = c.w > c.h; layer.style.setProperty('--tw', tw + 'px');
     const pts = all.map((id, i) => { const p = c.project('player', id) || { x: c.w * ((i % 4) + 0.5) / 4, y: c.h * (i < 4 ? 0.36 : 0.52) }, d = tags[id].firstChild; heads[id] = { x: p.x, y: p.y }; const bw = d.offsetWidth || 70, bh = d.offsetHeight || 26; return { id, x: clamp(p.x, bw / 2 + 4, c.w - bw / 2 - 4), y: p.y - 2, bw, bh }; }).sort((a, b) => a.y - b.y);
@@ -49,14 +49,14 @@ export function fart(c) {
   c.press(eye, () => { if (!opened) secret(true, true); }); ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture'].forEach((e) => c.on(eye, e, () => { if (c.t > SECRET) secret(false); }));
 
   // ---------- two things to do: 1 say it, 2 vote ----------
-  const ask = c.add(`<div class="q"></div><div class="two"><button type="button" class="mg-btn mg-act" data-k="say" style="--b1:#6ff2c4;--b2:#1fb386;--b3:#0f7355"><i class="no1">1</i><span class="t"></span><span class="u"></span></button><button type="button" class="mg-btn mg-act" data-k="vote" style="--b1:#ff9a86;--b2:#f04a34;--b3:#a92a1c"><i class="no1">2</i><span class="t"></span><span class="u"></span></button></div>`, 'mg-ask', c.top), qEl = ask.firstChild, bSay = ask.querySelector('[data-k=say]'), bVote = ask.querySelector('[data-k=vote]'); ask.style.display = 'none'; ask.style.pointerEvents = 'auto';
+  const ask = c.add(`<div class="q"></div><div class="two"><button type="button" class="mg-btn mg-act" data-k="say" style="--b1:#6ff2c4;--b2:#1fb386;--b3:#0f7355"><span class="t"></span><span class="u"></span></button><button type="button" class="mg-btn mg-act" data-k="vote" style="--b1:#ff9a86;--b2:#f04a34;--b3:#a92a1c"><span class="t"></span><span class="u"></span></button></div>`, 'mg-ask', c.top), qEl = ask.firstChild, bSay = ask.querySelector('[data-k=say]'), bVote = ask.querySelector('[data-k=vote]'); ask.style.display = 'none'; ask.style.pointerEvents = 'auto';
   function nudge() { c.squash(qEl, 1.2); c.play('error', { v: 0.4 }); c.coach.show(); }
   function doSay() { if (opened || said()) return; if (!sel) return nudge(); sentVouch = true; const p = sel; sel = null; c.play('crowdOoh', { v: 0.4 }); c.buzz(18); c.good(); c.ctx.client.send({ t: 'claim', pick: p }); }
   function doVote() { if (opened || voted()) return; if (!sel) return nudge(); sentVote = true; const p = sel; sel = null; c.play('packet'); c.buzz(18); c.coach.off(); c.ctx.client.send({ t: 'submit', step: 0, pick: p }); }
   c.press(bSay, doSay); c.press(bVote, doVote);
   function paint() {
     const n = sel ? c.name(sel) : '', S = said(), V = voted(), hot = !V && left() < 6500 && !opened, key = [n, S, V, hot].join('|'); if (key === drawn) return; drawn = key;
-    const set = (b, t, u, cls) => { b.children[1].textContent = t; b.children[2].textContent = u; b.className = 'mg-btn mg-act ' + cls; };
+    const set = (b, t, u, cls) => { b.children[0].textContent = t; b.children[1].textContent = u; b.className = 'mg-btn mg-act ' + cls; };
     qEl.textContent = V ? (everyone ? w.later : w.votedU) : sel ? n + '?' : hot ? w.hurry : S ? w.tapVote : w.tap2;
     set(bSay, S ? w.vouched : sel ? fillIn(w.vouch, { n }) : w.vouch0, S ? '' : w.vouchU, S ? 'done' : sel ? '' : 'wait'); set(bVote, V ? w.voted : sel ? fillIn(w.vote, { n }) : w.vote0, V ? '' : w.voteU, V ? 'done' : sel ? (hot ? 'hot' : '') : 'wait'); ask.querySelector('.two').style.display = V && S ? 'none' : '';
   }
@@ -76,7 +76,7 @@ export function fart(c) {
     opened = o; sel = null; ask.style.display = eye.style.display = 'none'; secret(false); c.coach.off(); while (queue.length) { const q = queue.shift(); vouchTick(q.by, q.pick); } c.fx('open', { at: o.at, boom: o.boom, picks: o.picks, ms: late ? 0 : DRUM });
     if (!late) { c.play('drumroll'); c.word(w.drum, { size: 46, hold: DRUM - 500 }); }
     c.after(late ? 60 : DRUM, () => { // there they are
-      spot = o.at; spotTo = c.t + 420; const m = mid(o.at), nm = c.name(o.at); c.play('bagStuck'); c.play('crowdLaugh'); c.shake(1.6); c.buzz([60, 40, 90]); c.word(nm + '!', { size: 84, color: c.accent(o.at), hold: 3600, pri: 3, sub: w.did, subSize: 28 }); c.burst(m.x, m.y, { n: 18, kind: 'drop', colors: ['#b6e05a', '#8fc63a', '#e4ffb0'], v: 460, size: 15, up: 60, big: true }); layer.style.opacity = 0;
+      spot = o.at; spotTo = c.t + 420; const m = mid(o.at), nm = c.name(o.at); c.play('bagStuck'); c.play('crowdLaugh'); c.shake(1.6); c.buzz([60, 40, 90]); c.word(nm, { size: 84, color: c.accent(o.at), hold: 3600, pri: 3, sub: w.did, subSize: 28 }); c.burst(m.x, m.y, { n: 18, kind: 'drop', colors: ['#b6e05a', '#8fc63a', '#e4ffb0'], v: 460, size: 15, up: 60, big: true }); layer.style.opacity = 0;
     });
     c.after(late ? 200 : CARD, () => {
       const k = o.boom.length, ok = others.concat(c.me).filter((id) => id !== o.at && !o.boom.includes(id)), one = o.at === c.me, fooled = o.boom.includes(c.me), faces = (l) => (l.length ? l.map((id) => c.face(id)).join('') : `<span style="font-size:18px">${esc(w.none)}</span>`);

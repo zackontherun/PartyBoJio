@@ -24,7 +24,7 @@ export const CSS = `
 @keyframes mg-bob{50%{transform:scale(1.25)}}
 /* stickers and pills */
 .mg-pill{display:inline-flex;align-items:center;gap:9px;padding:10px 18px 11px;border-radius:22px;background:var(--cream);color:#2a1a55;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:19px;font-weight:900;white-space:nowrap;line-height:1.1}
-.mg-hint{position:absolute;left:12px;right:12px;display:flex;justify-content:center;bottom:calc(16px + var(--sab));pointer-events:none;z-index:4;animation:mg-hint .9s ease-in-out infinite}
+.mg-hint{position:absolute;left:12px;right:12px;display:flex;justify-content:center;bottom:calc(16px + var(--sab));pointer-events:none;z-index:4}
 @keyframes mg-hint{0%,100%{margin-bottom:0}50%{margin-bottom:9px}}
 .mg-cue{position:absolute;left:10px;right:10px;display:flex;justify-content:center;bottom:calc(16px + var(--sab));pointer-events:none;z-index:4}
 .mg-cue .mg-pill{font-size:21px;padding:11px 18px 12px;text-align:center;gap:8px;transition:background .12s}.mg-cue .mg-face{width:38px;height:38px;margin:-5px 0;flex:none;box-shadow:none}
@@ -32,7 +32,7 @@ export const CSS = `
 .mg-go{position:absolute;left:0;right:0;height:0;display:flex;justify-content:center;align-items:center;pointer-events:none;z-index:7}
 .mg-go .gx{position:relative;display:flex;flex-direction:column;align-items:center;will-change:transform}
 .mg-go .rib{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:112vw;padding:15px 6vw 17px;background:var(--cream);color:#24154f;border-top:5px solid var(--ink);border-bottom:5px solid var(--ink);box-shadow:inset 0 8px 0 var(--hue),inset 0 -8px 0 var(--hue),0 8px 0 #1a103866}
-.mg-go .rib b{font-family:var(--dsp);font-size:24px;text-transform:uppercase;line-height:1.02;white-space:nowrap;letter-spacing:.005em}
+.mg-go .rib b{font-family:var(--dsp);font-size:24px;line-height:1.02;white-space:nowrap;letter-spacing:.005em}
 .mg-go .em{position:relative;z-index:2;width:64px;height:64px;margin-bottom:-22px;border-radius:50%;background:var(--hue);border:4px solid var(--ink);display:grid;place-items:center}.mg-go .em svg{width:44px;height:44px;display:block;overflow:visible}
 .mg-hand{position:absolute;left:0;top:0;pointer-events:none;z-index:6}
 .mg-hand .in{width:84px;height:96px;margin:-14px 0 0 -34px;filter:drop-shadow(0 6px 0 #1a103866)}
@@ -73,7 +73,7 @@ export const CSS = `
 .mg-face .tk svg{width:100%;height:100%;display:block}
 .mg-face.ok .tk{transform:scale(1)}
 .mg-face .ct{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);min-width:26px;height:24px;padding:1px 6px 0;border-radius:13px;background:var(--mango);color:#2a1a55;border:3px solid var(--ink);font-size:16px;line-height:16px;text-align:center}
-.mg-face .hd{position:absolute;right:-17px;top:-15px;width:34px;height:31px;z-index:3;animation:mg-bob .5s ease-in-out infinite}
+.mg-face .hd{position:absolute;right:-17px;top:-15px;width:34px;height:31px;z-index:3}
 .mg-face.me{box-shadow:0 0 0 3px #fff,0 5px 0 2px var(--ink)}
 .mg-tbar{width:min(62vw,260px);height:16px;border-radius:10px;background:#1a1038cc;border:3px solid var(--ink);overflow:hidden}
 .mg-tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),#b6ffdf);transform-origin:0 50%}
@@ -100,7 +100,7 @@ export const CSS = `
 .mg-small{position:absolute;left:14px;bottom:calc(20px + var(--sab));height:64px;border-radius:24px;font-size:19px;--b1:#b58cff;--b2:#7d4ff0;--b3:#5a31c4;z-index:6}
 /* mrt: hot sign, track to the train door, crowd pushing back */
 .mg-up .mg-hint{bottom:calc(92px + var(--sab))}.mg-up2 .mg-hint{bottom:calc(204px + var(--sab))}
-.mg-sign.hot>div{animation:mg-hot .23s steps(2,jump-none) infinite}.mg-sign.hot .mg-tbar i{background:#fff}
+.mg-sign.hot .mg-tbar i{background:#fff}
 @keyframes mg-hot{0%{filter:brightness(1)}100%{filter:brightness(1.25) saturate(1.3)}}
 .mg-sign.mash .mg-t{animation:mg-tap .24s ease-in-out infinite}
 @keyframes mg-tap{50%{transform:scale(.93)}}
@@ -109,14 +109,14 @@ export const CSS = `
 .mg-trk .fill{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(#ffffffb0,#ffffff40)}
 .mg-trk .dr{position:absolute;left:60%;top:0;bottom:0;width:7px;margin-left:-4px;background:var(--ink)}
 .mg-trk .bar::after{content:'TRAIN';position:absolute;right:26px;top:1px;font-family:var(--dsp);font-size:13px;line-height:17px;letter-spacing:.06em;color:#0f4f3f}
-.mg-trk.hot .bar{animation:mg-hot .23s steps(2,jump-none) infinite}
+
 .mg-trk u{position:absolute;left:-9px;top:14px;width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);background:var(--pc)}
 .mg-trk .fc{position:absolute;left:-23px;top:0;will-change:transform}
 /* teh: how full this cup is */
 .mg-cup{position:absolute;left:16px;right:16px;max-width:460px;margin:0 auto;bottom:calc(22px + var(--sab));height:44px;display:flex;align-items:center;gap:12px;pointer-events:none}.mg-cup .cp{isolation:isolate;flex:none}
 .mg-cup .tr{position:relative;flex:1;height:36px;border-radius:18px;border:4px solid var(--ink);background:#1a1038cc;box-shadow:0 4px 0 var(--ink);overflow:hidden}
 .mg-cup i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(#ffe9c4 0 28%,#e08a3c 28%)}.mg-cup u{position:absolute;right:0;top:0;bottom:0;width:12%;background:repeating-linear-gradient(45deg,#38d6a8 0 8px,#1fb386 8px 16px);opacity:.75}
-.mg-cup.hot .tr{animation:mg-hot .23s steps(2,jump-none) infinite;border-color:var(--gold,#ffd23f)}.mg-cup.out .tr{border-color:var(--coral)}
+.mg-cup.hot .tr{border-color:var(--gold,#ffd23f)}.mg-cup.out .tr{border-color:var(--coral)}
 .mg-up3 .mg-cue,.mg-up3 .mg-hint{bottom:calc(82px + var(--sab))}
 /* seat: the dial. straight up is the top of the swing */
 .mg-dial{transition:opacity .2s;position:absolute;left:50%;bottom:calc(10px + var(--sab));width:264px;height:144px;margin-left:-132px;pointer-events:none;transform:translateX(var(--wob,0px))}
@@ -163,13 +163,13 @@ export const CSS = `
 .mg-tags{position:absolute;inset:0;pointer-events:none}
 .mg-tg{position:absolute;left:0;top:0;will-change:transform}
 .mg-tg>div{transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px}
-.mg-tg .nm{position:relative;display:flex;align-items:center;gap:4px;font-size:15px;line-height:1;padding:4px 8px 5px;border-radius:11px;background:var(--ink);color:#fff;white-space:nowrap;max-width:var(--tw,96px);border:2px solid var(--pc);transition:background .15s}
+.mg-tg .nm{position:relative;display:flex;align-items:center;gap:4px;font-size:13.5px;line-height:1;padding:3px 7px 4px;border-radius:10px;background:var(--ink);color:#fff;white-space:nowrap;max-width:var(--tw,96px);border:2px solid var(--pc);transition:background .15s}
 .mg-tg .nm span{overflow:hidden;text-overflow:ellipsis}
 .mg-tg .vt{display:none;position:absolute;right:-9px;bottom:-9px;width:22px;height:22px;border-radius:50%;background:var(--sky);border:2px solid var(--ink)}.mg-tg .vt svg{width:100%;height:100%;display:block}.mg-tg.voted .vt{display:block}.mg-tg.me .nm{padding:0;border:0;width:0;height:0}.mg-tg.me .vt{right:-34px;bottom:-22px}
 .mg-tg.sel .nm{background:#fff;color:#24154f}
 .mg-tg.me .nm{background:var(--pc);color:#24154f}
-.mg-tg .vc{display:flex;align-items:center;height:31px;margin-bottom:-1px}.mg-tg .vc:empty{display:none}
-.mg-tg .vc .mg-face{width:31px;height:31px;border-width:2px;box-shadow:none;margin-left:-7px;font-size:13px}.mg-tg .vc .ck{width:28px;height:28px;border-radius:50%;background:var(--mint);border:2px solid var(--ink);z-index:2;flex:none}.mg-tg .vc .ck svg{display:block;width:100%;height:100%}
+.mg-tg .vc .mo{font-size:13px;color:#fff;margin-left:3px;text-shadow:0 1px 2px #000}.mg-tg .vc{display:flex;align-items:center;height:24px;margin-bottom:-1px}.mg-tg .vc:empty{display:none}
+.mg-tg .vc .mg-face{width:24px;height:24px;border-width:2px;box-shadow:none;margin-left:-7px;font-size:13px}.mg-tg .vc .ck{width:22px;height:22px;border-radius:50%;background:var(--mint);border:2px solid var(--ink);z-index:2;flex:none}.mg-tg .vc .ck svg{display:block;width:100%;height:100%}
 .mg-rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .mg-talk{position:absolute;left:0;top:0;z-index:6}
 .mg-talk>div{position:relative;display:flex;align-items:center;gap:10px;width:max-content;max-width:94vw;transform-origin:50% 100%;background:#fff;color:#24154f;border:4px solid var(--ink);border-radius:24px;padding:8px 14px 9px 10px;font-size:21px;line-height:1.08;box-shadow:0 5px 0 var(--ink)}
@@ -182,7 +182,6 @@ export const CSS = `
 .mg-act{flex:1;min-width:0;min-height:96px;border-radius:26px;padding:8px 6px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 7px 0 var(--b3),0 7px 0 4px var(--ink),inset 0 3px 0 #ffffff66,inset 0 -7px 0 #0000001f}
 .mg-act .t{font-family:var(--dsp);font-size:22px;line-height:1.02;color:#fff;text-shadow:0 2px 0 #1a1038b0;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .mg-act .u{font-size:15px;line-height:1.1;color:#1a1038;font-weight:900}
-.mg-act .no1{position:absolute;left:-5px;top:-11px;width:30px;height:30px;border-radius:50%;background:#fff;color:#24154f;border:3px solid var(--ink);font-family:var(--dsp);font-size:18px;line-height:23px;text-align:center}
 .mg-act.wait{filter:saturate(.35) brightness(.78)}.mg-act.done{--b1:#5a4b8c!important;--b2:#41336f!important;--b3:#2a1f52!important;transform:translateY(5px)}.mg-act.done .u{color:#d9ccff}
 .mg-act.hot{animation:mg-hint2 .55s ease-in-out infinite}@keyframes mg-hint2{50%{transform:scale(1.05)}}
 .mg-peek{position:absolute;right:10px;width:62px;height:62px;border-radius:50%;padding:0;min-height:0;--b1:#8f7bff;--b2:#5b3fd6;--b3:#3a249c;z-index:10;display:flex;align-items:center;justify-content:center}.mg-peek svg{width:40px;height:40px}

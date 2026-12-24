@@ -48,13 +48,13 @@ export function mrt(c) {
     if (p <= best) return; const add = (paid(p) - paid(best)) * PAY; best = p; c.score += Math.min(add, room());
   }
   function bounce(t) {
-    bumps++; staggerTo = t + 430; combo = 0; p = Math.max(-0.36, Math.min(p, 0) - 0.12); c.fx('bounce'); c.play('bounceBack'); c.play('glare'); if (bumps > 1) c.play('crowdOoh', { v: 0.6 }); c.shake(1.25); c.flash(COL.red, 0.4); c.buzz([30, 40, 30]); shout(pickOf(w.bounce, bumps - 1 + T[cur].say), '#ff9a86', '#e2402a');
+    bumps++; staggerTo = t + 430; combo = 0; p = Math.max(-0.36, Math.min(p, 0) - 0.12); c.fx('bounce'); c.play('bounceBack'); c.play('glare'); c.shake(1.25); c.flash(COL.red, 0.4); c.buzz([30, 40, 30]); shout(pickOf(w.bounce, bumps - 1 + T[cur].say), '#ff9a86', '#e2402a');
   }
   function enter(t) { // through the door
     const x = t - T[cur].free, f = clamp((x - 1650) / (T[cur].shut - T[cur].free - 1650)), n = Math.round(Math.min(room(), PAY * EARLY * lerp(1, 0.14, f))), grade = f < 0.34 ? 'first' : 'ok', q = me(); inAt = t; done = grade; everGood = true;
     c.fx('in', { grade }); c.play(grade === 'first' ? 'kickPerfect' : 'safe'); c.play('crowdCheer', { v: grade === 'first' ? 0.9 : 0.5 }); c.shake(1.5); c.buzz(30); c.flash(grade === 'first' ? COL.gold : COL.mint, 0.35);
     c.burst(q.x, q.y, { n: grade === 'first' ? 28 : 16, kind: grade === 'first' ? 'star' : 'conf' }); c.ring(q.x, q.y, COL.gold, 1.5); c.points(n);
-    show('mash', w.movein, '#5ff0bd', '#17a97c'); shout(pickOf(w[grade], T[cur].say), '#ffe48a', '#ffb52e', 650);
+    show('mash', w.movein, '#5ff0bd', '#17a97c');
   }
   function shove(t, x, y) {
     const i = at(t), tr = T[i]; if (i !== cur || t >= tr.shut) return;

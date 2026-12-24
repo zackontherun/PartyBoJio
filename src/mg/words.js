@@ -25,7 +25,7 @@ export const W = {
 };
 // Not Me. {n} = a name. Both secret cards look the same from across the table, on purpose. meGot needs all three: fooled 0, 1, 2 or more.
 W.fart = { secret: 'Only you can see this', peek: 'Hold to see your secret', tap: 'Tap a person', tap2: 'Who farted? Tap a person', tapVote: 'Now tap who farted', hurry: 'Vote now', self: "That's you",
-  vouch: 'Not {n}', vouchU: 'Optional. Can lie.', vote: 'It was {n}', voteU: 'Secret vote', vouch0: 'Defend', vote0: 'Blame', vouched: 'Defended', voted: 'Voted', votedU: 'Keep a straight face', later: 'Everyone has voted',
+  vouch: 'Not {n}', vouchU: 'You can lie or skip', vote: 'It was {n}', voteU: 'Secret vote', vouch0: 'Defend', vote0: 'Blame', vouched: 'Defended', voted: 'Voted', votedU: 'Keep a straight face', later: 'Everyone has voted',
   say: 'Not {n}, confirm', drum: 'It was...', did: 'did it', fooled: 'Fooled', right: 'Got it right', floors: '+{k} floors', floor1: '+1 floor', none: 'nobody', stay: 'stays put',
   meFooled: '{n} fooled you', meRight: 'You knew it', meGot: ['You got caught', 'You fooled 1', 'You fooled {k}'] };
 export const fillIn = (s, v) => s.replace(/\{(\w)\}/g, (_, k) => (v[k] == null ? '' : v[k]));

@@ -47,7 +47,7 @@ export function eraser(c) {
   function settle(off) {
     if (mode === 'show') return; mode = 'show'; showAt = c.t; const s = L[n].star, d = Math.hypot(o.x - s.x, o.z - s.z), q = off ? 0 : worth(d), pts = pay * q, p = off ? { x: c.w / 2, y: c.h * 0.42 } : spot(), sp = starAt();
     o.vx = o.vz = 0; pips(n, off ? 'x' : q > 0.8 ? 'a' : q > 0.45 ? 'b' : 'c');
-    if (off) { fall = 0.0001; o.vy = 0; c.fx('fall'); c.play('fall'); c.play('crowdLaugh', { v: 0.7 }); c.word(W.eraser.off, { size: 54, color: COL.coral }); c.shake(1); c.buzz([20, 40, 60]); return; }
+    if (off) { fall = 0.0001; o.vy = 0; c.fx('fall'); c.play('fall'); c.word(W.eraser.off, { size: 54, color: COL.coral }); c.shake(1); c.buzz([20, 40, 60]); return; }
     c.fx('near', { dist: d }); c.play('near', { rate: 1 + q * 0.4 }); const w = d < 0.14 ? 'bull' : d < 0.36 ? 'close' : d < 0.75 ? 'nice' : d < 1.3 ? 'ok' : 'far';
     c.word(W.eraser[w], { size: w === 'bull' ? 58 : 48, color: q > 0.8 ? COL.gold : q > 0.45 ? COL.mint : '#fff', hold: 700, sub: Math.max(1, Math.round(d * 10)) + ' ' + W.eraser.cm });
     if (w === 'bull') { c.play('crowdCheer', { v: 0.9 }); c.burst(sp.x, sp.y, { n: 30, kind: 'star', v: 560 }); c.shake(1.4); c.flash(COL.gold, 0.35); } else c.burst(p.x, p.y, { n: Math.round(6 + q * 14) });

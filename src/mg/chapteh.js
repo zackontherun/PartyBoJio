@@ -23,7 +23,7 @@ export function chapteh(c) {
     if (c.auto == null && level < 3 && kicks < 6) { if (!c.ribbon) c.cue(downAt != null ? w0.cueDrop : c.data && c.data.near > 0.84 ? w0.cueNow : w0.cue, downAt != null ? 'bad' : c.data && c.data.near > 0.84 ? 'go' : ''); return; }
     if (t - looked > 250) { looked = t;
       const L = c.ctx.client.live || {}, my = c.score, list = rivals.map((id) => ({ id, s: (+L[id] || 0) * 1000 })).filter((q) => q.s > 0).sort((a, b) => b.s - a.s); if (!list.length) return;
-      for (const q of list) { const d = my - q.s; if (over[q.id] == null) over[q.id] = d > 0; else if (over[q.id] !== d > 0 && Math.abs(d) > 14) { over[q.id] = d > 0; if (t > 3500 && t > nextNews) { nextNews = t + 2200; tell(fillIn(d > 0 ? w0.passed : w0.lostTo, { n: c.name(q.id) }), d > 0 ? 'go' : 'bad', 1500, c.face(q.id), 2); c.play(d > 0 ? 'pop' : 'crowdOoh', { v: 0.5 }); } } }
+      for (const q of list) { const d = my - q.s; if (over[q.id] == null) over[q.id] = d > 0; else if (over[q.id] !== d > 0 && Math.abs(d) > 14) { over[q.id] = d > 0; if (t > 3500 && t > nextNews && list.filter((x) => x.s > my).length === (d > 0 ? 0 : 1)) { nextNews = t + 2200; tell(fillIn(d > 0 ? w0.passed : w0.lostTo, { n: c.name(q.id) }), d > 0 ? 'go' : 'bad', 1500, c.face(q.id), 2); c.play(d > 0 ? 'pop' : 'crowdOoh', { v: 0.5 }); } } }
       const a = list.filter((q) => q.s > my).pop(), b = a || list[0], k = Math.max(1, Math.ceil(Math.abs(b.s - my) / (unit * 0.95))); tell(fillIn(a ? (k > 1 ? w0.chase : w0.chase1) : k > 1 ? w0.lead : w0.lead1, { n: c.name(b.id), k }), a ? 'warn' : '', 900, c.face(b.id));
     }
     if (news) c.cue(news.s, news.cls, news.icon);
@@ -40,7 +40,7 @@ export function chapteh(c) {
     lastTap = at; const g = a <= w.perfect ? 'perfect' : a <= w.good ? 'good' : 'ok'; combo++; const pts = PAY[g] * bonus(combo) * unit;
     const T = air(kicks, level + 1); kicks++; level++; c.good(); if (level === 5 || level === 10 || level === 15) { tell(w0.faster, 'warn', 1100, '', 1); c.play('fake', { v: 0.5, rate: 1 + level * 0.03 }); } if (combo > 9) c.flash(COL.mango, 0.22, 200);
     c.fx('kick', { grade: g }); c.play(g === 'perfect' ? 'kickPerfect' : 'kick', { rate: 1 + Math.min(combo, 12) * 0.035 }); c.buzz(g === 'perfect' ? 22 : 12);
-    const p = foot(); c.word(W.chapteh[g], { sub: combo > 1 ? 'x' + combo : '', size: g === 'perfect' ? 52 : 44, color: g === 'perfect' ? COL.gold : g === 'good' ? COL.mint : '#fff', hold: 90 }); // gone before the chapteh gets up there
+    const p = foot(); c.word(g === 'perfect' && combo % 3 === 0 ? W.chapteh.perfect : '', { sub: combo > 1 ? 'x' + combo : '', subSize: 20, color: g === 'perfect' ? COL.gold : g === 'good' ? COL.mint : '#fff', hold: 90 }); // gone before the chapteh gets up there
     if (g === 'perfect') { c.ring(p.x, p.y, COL.gold, 1.2); c.shake(0.6); } else c.ring(p.x, p.y, '#fff', 1);
     if (combo > 0 && combo % 8 === 0) c.play('crowdCheer', { v: 0.6 });
     c.points(pts);

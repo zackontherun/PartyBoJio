@@ -99,7 +99,7 @@ export function createCore(ctx, dur, startAt) {
   // ---------- juice ----------
   const anim = c.anim = (node, frames, opt, done) => { if (manual) return null; const a = node.animate(frames, { fill: 'both', ...opt }); anims.add(a); let once = done; const fin = () => { anims.delete(a); if (once) { const f = once; once = null; f(); } }; a.onfinish = fin; a.oncancel = () => anims.delete(a); if (done) c.after((opt.duration || 0) + (opt.delay || 0) + 500, fin); /* some phones skip onfinish after a sleep */ return a; };
   // One word at a time, always in the same calm place: under the HUD, in the upper third, never on top of the things in c.keep().
-  // o: {size, color, rot, hold, rise, sub (a small second line), pri (a word with a lower pri cannot replace it)}
+  // o: {size, color, hold, rise, sub (a small second line), pri (a word with a lower pri cannot replace it), big (up to 52px), win (up to 72px)}
   let word = null;
   c.keep = () => { const p = c.project('player', me); return p ? [{ x: p.x, y: p.y, w: size.w * 0.3 }] : []; }; // heads that words stay above; a game may replace it. y = the top of the thing
   const hudEnd = () => { const r = top.getBoundingClientRect(); return Math.max(r.bottom - size.y, 0) + 6; };
@@ -111,12 +111,12 @@ export function createCore(ctx, dur, startAt) {
   };
   const wordOff = () => { if (word) { word.d.remove(); word = null; } };
   c.word = (text, o = {}) => {
-    if (manual || !text) return; const { size: fs = 52, color = '#fff', rot = -4, hold = 520, rise = 30, sub = '', pri = 0, subSize = 0 } = o;
+    if (manual || !(text || sub)) return; const { color = '#fff', hold = 520, rise = 30, sub = '', pri = 0, win = false, big = win || pri > 2 } = o, fs = Math.min(o.size || 52, win ? 72 : big ? 52 : 34), rot = win ? -4 : 0, subSize = Math.min(o.subSize || 99, big ? 24 : 20); // calm by default: small and straight. Only a win may be large and tilted
     if (word && !word.d.isConnected) word = null; if (word && word.pri > pri) return; wordOff(); ribbonOff();
-    const d = c.add(`<div class="in">${c.txt(text, color, `font-size:${fs}px`)}${sub ? c.txt(sub, '#fff', `font-size:${(subSize || Math.max(20, fs * 0.44)).toFixed(0)}px`) : ''}</div>`, 'mg-w', c.top), box = d.firstChild;
+    const d = c.add(`<div class="in">${text ? c.txt(text, color, `font-size:${fs}px`) : ''}${sub ? c.txt(sub, '#fff', `font-size:${(subSize || Math.max(20, fs * 0.44)).toFixed(0)}px`) : ''}</div>`, 'mg-w', c.top), box = d.firstChild;
     const bw = (box.offsetWidth || String(text).length * fs * 0.7) + fs * 0.3, bh = (box.offsetHeight || fs) + fs * 0.24, fit = Math.min(1, (size.w - 16) / bw), z = c.zone(bw * fit, bh * fit), k = fit * z.k, x = clamp(z.x, Math.min((bw * k) / 2 + 6, size.w / 2), Math.max(size.w - (bw * k) / 2 - 6, size.w / 2)), y = z.y;
-    word = { d, box, pri, at: c.t, fs }; const T = 230 + hold + 200, at = (dy, s, r) => `translate(${x}px,${y + dy}px) scale(${(s * k).toFixed(3)}) rotate(${r}deg)`, over = clamp((size.w - 6) / (bw * k), 1, 1.18);
-    anim(d, [{ transform: at(10, 0.3, rot * 2), opacity: 0.2, easing: 'cubic-bezier(.2,.9,.3,1)' }, { transform: at(0, over, rot - 2), opacity: 1, offset: 95 / T, easing: 'ease-in-out' }, { transform: at(0, 0.95, rot + 1), offset: 165 / T, easing: 'ease-in-out' }, { transform: at(0, 1, rot), offset: 230 / T }, { transform: at(0, 1, rot), opacity: 1, offset: (230 + hold) / T, easing: 'ease-in' }, { transform: at(-rise, 0.85, rot), opacity: 0 }], { duration: T }, () => { d.remove(); if (word && word.d === d) word = null; });
+    word = { d, box, pri, at: c.t, fs }; const T = 230 + hold + 200, at = (dy, s, r) => `translate(${x}px,${y + dy}px) scale(${(s * k).toFixed(3)}) rotate(${r}deg)`, over = win ? clamp((size.w - 6) / (bw * k), 1, 1.18) : 1;
+    anim(d, [{ transform: at(10, win ? 0.3 : 0.8, rot * 2), opacity: 0.2, easing: 'cubic-bezier(.2,.9,.3,1)' }, { transform: at(0, over, rot - (win ? 2 : 0)), opacity: 1, offset: 95 / T, easing: 'ease-in-out' }, { transform: at(0, win ? 0.95 : 1, rot + (win ? 1 : 0)), offset: 165 / T, easing: 'ease-in-out' }, { transform: at(0, 1, rot), offset: 230 / T }, { transform: at(0, 1, rot), opacity: 1, offset: (230 + hold) / T, easing: 'ease-in' }, { transform: at(-rise, 0.85, rot), opacity: 0 }], { duration: T }, () => { d.remove(); if (word && word.d === d) word = null; });
   };
   c.wordOff = wordOff;
   // points join the word that is already on screen, as its small second line: nothing else flies about
@@ -124,8 +124,9 @@ export function createCore(ctx, dur, startAt) {
     if (n) c.score = c.noScore ? c.score + n : Math.min(1000, c.score + n); if (manual || !n || Math.abs(n) < 1 || !word || c.t - word.at > 60 || word.box.children.length > 1) return;
     word.box.insertAdjacentHTML('beforeend', c.txt((n > 0 ? '+' : '') + Math.round(n), n > 0 ? '#fff' : COL.red, `font-size:${Math.max(20, word.fs * 0.46).toFixed(0)}px`));
   };
-  c.shake = (m = 1) => { if (manual) return; const a = 9 * m, k = []; for (let i = 0; i < 7; i++) { const f = 1 - i / 7, s = i % 2 ? 1 : -1; k.push({ transform: `translate(${s * a * f}px,${(i % 3 - 1) * a * 0.8 * f}px) rotate(${s * 0.7 * m * f}deg)` }); } k.push({ transform: 'none' }); anim(shk, k, { duration: 300 + 110 * m, fill: 'none' }); };
-  c.flash = (color = '#fff', o = 0.5, ms = 260) => { if (manual) return; flashEl.style.boxShadow = `inset 0 0 0 5px ${color},inset 0 0 34px ${color}`; anim(flashEl, [{ opacity: Math.min(1, o * 1.8) }, { opacity: 0 }], { duration: ms, fill: 'none' }); }; // only the rim of the screen lights up: colour never covers the game
+  // shake and flash are kept for three moments: the firecracker, the lift breaking (ui.js) and your own win. Other calls do nothing unless big is set
+  c.shake = (m = 1, big = false) => { if (manual || !big) return; const a = 9 * m, k = []; for (let i = 0; i < 7; i++) { const f = 1 - i / 7, s = i % 2 ? 1 : -1; k.push({ transform: `translate(${s * a * f}px,${(i % 3 - 1) * a * 0.8 * f}px) rotate(${s * 0.7 * m * f}deg)` }); } k.push({ transform: 'none' }); anim(shk, k, { duration: 300 + 110 * m, fill: 'none' }); };
+  c.flash = (color = '#fff', o = 0.5, ms = 260, big = false) => { if (manual || !big) return; flashEl.style.boxShadow = `inset 0 0 0 5px ${color},inset 0 0 34px ${color}`; anim(flashEl, [{ opacity: Math.min(1, o * 1.8) }, { opacity: 0 }], { duration: ms, fill: 'none' }); }; // only the rim of the screen lights up: colour never covers the game
   c.squash = (node, k = 1.25) => { if (!manual) anim(node, [{ transform: 'scale(1)' }, { transform: `scale(${k},${2 - k})`, offset: 0.25 }, { transform: `scale(${2 - k},${k})`, offset: 0.55 }, { transform: 'scale(1)' }], { duration: 300, fill: 'none' }); };
 
   // particles on one small canvas: confetti, stars, rings, drops
@@ -202,7 +203,7 @@ export function createCore(ctx, dur, startAt) {
   };
   function finale() { // TIME! for a heartbeat, then the name of the person you beat, or did not
     const q = guard('verdict', c.verdict); if (!q || stopped) return; const win = q.k === 'win', col = win ? COL.gold : q.k === 'mid' || q.k === 'even' ? COL.mint : COL.coral;
-    c.word(q.big, { size: size.h < 521 ? 62 : 82, color: col, hold: 1700, rot: win ? -5 : -3, pri: 9, sub: q.sub, subSize: 30 }); c.shake(win ? 1.6 : 0.8); c.play(win ? 'crowdCheer' : q.k === 'mid' ? 'reveal' : 'crowdOoh', { v: 0.8 }); if (win) { c.flash(COL.gold, 0.5, 420); c.buzz([30, 40, 60]); c.burst(size.w / 2, size.h * 0.42, { n: 40, v: 720, size: 12, big: true }); }
+    c.word(q.big, { size: size.h < 521 ? 62 : 82, color: col, hold: 1700, win, pri: 9, sub: q.sub, subSize: 30 }); if (win) c.shake(1.2, true); c.play(win ? 'ding' : q.k === 'mid' ? 'reveal' : 'crowdOoh', { v: 0.8 }); if (win) { c.flash(COL.gold, 0.5, 420, true); c.buzz([30, 40, 60]); c.burst(size.w / 2, size.h * 0.42, { n: 40, v: 720, size: 12, big: true }); }
   }
   function end(still) { // time is up (or the page is going away)
     if (over) return; over = true;
@@ -210,7 +211,7 @@ export function createCore(ctx, dur, startAt) {
     if (!dur || c.noScore) return; c.sendLive(1, true); const give = () => c.submit({ score: c.getScore() });
     if (still === true || manual || document.hidden) { give(); return; } if (sent) { c.play('whistle', { v: 0.5 }); finale(); return; } // sent: finished early and only watching
     // The end beat: TIME!, the score lands, everybody breathes. The score leaves half a second later, well inside the host's grace, because the last score ends the round at once.
-    coachOff(); guide = null; c.flash('#fff', 0.5, 320); c.shake(0.9); c.play('whistle'); c.word(W.time, { size: size.h < 521 ? 66 : 84, color: COL.coral, hold: 400, rot: -4, pri: 9 }); c.cue(null); c.after(TIMEUP, finale);
+    coachOff(); guide = null; c.play('whistle'); c.word(W.time, { size: size.h < 521 ? 66 : 84, color: COL.coral, hold: 400, pri: 9 }); c.cue(null); c.after(TIMEUP, finale);
     setTimeout(give, Math.max(0, Math.min(620, (V.deadline - client.now()) * 0.34)));
   }
   c.end = end;

@@ -72,6 +72,6 @@ export function yusheng(c) {
       c.data = { beat: b ? b.k : 'ready', t: b ? clamp((t - b.at) / (b.end - b.at)) : clamp(t / FROM), energy: b && b.k === 'wait' ? 0 : clamp(energy), height: clamp(height), team: c.teams() };
       c.update(c.data);
     },
-    finish() { if (sign) sign.remove(); btnOff(); if (energy > 0.4) { c.play('loHei', { v: 1 }); c.play('crowdCheer', { v: 0.8 }); } },
+    finish() { if (sign) sign.remove(); btnOff(); if (energy > 0.4) { c.play('loHei', { v: 1 }); } },
   };
 }

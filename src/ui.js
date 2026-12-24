@@ -9,33 +9,33 @@ import { TIME } from './flow.js';
 const TXT = {
   play: 'Play now', noStart: 'Could not start. Tap Play again', host: 'Host a room', join: 'Join a room', xmas: 'Christmas', cny: 'CNY', help: 'How to play', sound: 'Sound',
   who: 'Who are you?', name: 'Your name', okMe: "That's me", change: 'Change character', taken: 'Taken', done: 'Done',
-  code: 'Room code', share: 'Share link', copied: 'Link copied!', shareMsg: `Come play ${TITLE} with me!`, start: 'Start', startBots: 'Start with bots', 
+  code: 'Room code', share: 'Share link', copied: 'Link copied', shareMsg: `Come play ${TITLE} with me!`, start: 'Start', startBots: 'Start with bots', 
   waitHost: 'Waiting for {n} to start', opening: 'Opening a room', finding: 'Finding room {c}', typeCode: 'Type the room code',
   cancel: 'Cancel', back: 'Back', retry: 'Try again', stay: 'Stay', leave: 'Leave', leaveQ: 'Leave the game?', leaveBot: 'A bot will take your place.', leaveHost: 'You are the host. The room will close for everyone.', leaveSolo: 'This game will be lost.', leaveRoom: 'You can join again with the code.',
-  mini: 'Mini-game', of: 'of', finale: 'Last race', level: 'Floor', ready: 'Ready', readyOn: 'Ready!', wait: 'Waiting for {n}', waitYou: 'Waiting for you', allIn: 'Everyone is in!', you: 'You', and: 'and', more: 'more',
+  mini: 'Mini-game', of: 'of', finale: 'Last race', level: 'Floor', ready: 'Ready', readyOn: 'Ready', wait: 'Waiting for {n}', waitYou: 'Waiting for you', allIn: 'Everyone is in', you: 'You', and: 'and', more: 'more',
   vs: 'vs', 
-  boom: 'Boom', safe: 'Safe', hid: 'Hid it', didIt: 'Did it', fool: 'Nope', right: 'Right', upFor: 'Up {k} floors!', upOne: 'Up 1 floor!', jamHit: 'Up {k} only',
+  boom: 'Boom', safe: 'Safe', hid: 'Hid it', didIt: 'Did it', fool: 'Wrong', right: 'Right', upFor: 'Up {k} floors', upOne: 'Up 1 floor', jamHit: 'Up {k} only',
   whyWon: 'You won', whyTeam: 'Your team won', whyDodge: 'You dodged it', whyHid: 'They picked yours', whyCaught: 'You knew who it was', whyFooled: 'You fooled them', whyLift: 'The lift fit', whyStairs: 'You took the stairs', whyJam: 'Slow lift', whyFull: 'Lift was full', noneUp: 'Nobody moved', iStay: 'You did not move',
-  otherTeam: 'The other team', theyWon: '{n} won', theyLift: '{n} took the lift', theyStairs: '{n} took the stairs', theyUp: '{n} went up', gained: '{n} +{k} floors', gained1: '{n} +1 floor', gainedN: 'They go up {k}', behindAll: '{k} behind the leaders', teamWins: 'Your team wins!', teamLoses: 'They win!', prankBy: 'Thanks to {n}', noGain: 'Nobody gained on you', nowOnly: 'Floor {f}',
-  lead: 'You lead by {k}', leadTie: 'Tied for first', behind: '{k} behind {n}', wins: '{n} wins!', win2: '{n} win!', youWin: 'You win!', caught: '{n} got {k}!', nobodyHit: 'Everyone is safe!', fooled: '{n} fooled {k}!', gotOut: '{n} got caught!',
-  passYou: 'You passed {n}!', passMe: '{n} passed you!', passUs: 'Your team is ahead!', passThem: 'They are ahead!', us: 'Us', them: 'Them', go: 'Go!',
+  otherTeam: 'The other team', theyWon: '{n} won', theyLift: '{n} took the lift', theyStairs: '{n} took the stairs', theyUp: '{n} went up', gained: '{n} +{k} floors', gained1: '{n} +1 floor', gainedN: 'They go up {k}', behindAll: '{k} behind the leaders', teamWins: 'Your team wins!', teamLoses: 'They won', prankBy: 'From {n}', noGain: 'Nobody gained on you', nowOnly: 'Floor {f}',
+  lead: 'You lead by {k}', leadTie: 'Tied for first', behind: '{k} behind {n}', wins: '{n} wins!', win2: '{n} win!', youWin: 'You win!', caught: '{n} got {k}', nobodyHit: 'Everyone is safe', fooled: '{n} fooled {k}', gotOut: '{n} got caught',
+  passYou: 'You passed {n}', passMe: '{n} passed you', passUs: 'Your team is ahead', passThem: 'They are ahead', us: 'Us', them: 'Them', go: 'Go',
   // what winning is worth, from the engine's real numbers
   stake: 'Win: up {k} floors', stakeTeam: 'Winning team: up {k} floors', stakeSafe: 'Stay safe: up {k} floors', stakeOne: 'Catch people: up {a} each', stakeOneX: 'Catch people: up {a} to {b} floors', stakeFart: 'Fool people: up {a} each. Catch them: up {k} floors', stakeFartX: 'Fool people: up {a} to {b}. Catch them: up {k} floors', stakeJam: 'Slow lift: your next win or lift ride is up {k} only', stakeHead: 'Higher floor = head start',
   // the opening and the host
-  roof: ['Rooftop', 'party.', 'Tonight.'], here: 'You are here', whoSolo: 'You against {n} neighbours', whoRoom: 'Everyone on their own phone', hostName: 'Lift B', hostJob: 'Your host. Overworked.', cap1: 'Win a mini-game, go up 3 floors', cap2: 'Higher floor = head start', cap3: 'First to the roof wins', skip: 'Skip', skipped: 'Skipping',
-  tw: { express: 'Express!', double: 'Double!' }, twSub: { express: 'Winners go up 2 extra floors', double: 'Every climb counts double' },
-  prankAsk: 'Who goes up only 1 floor next?', prankWait: '{n} came last and gets to slow somebody down.', prankTime: 'Payback!', prankHit: 'Slow lift for {n}!', prankMe: 'Slow lift for you!', youLow: 'you', prankDoes: 'Next win or lift ride: up {k} only',
+  roof: ['Rooftop', 'party.', 'Tonight.'], here: 'You are here', whoSolo: 'You against {n} neighbours', whoRoom: 'Everyone on their own phone', hostName: 'Lift B', hostJob: 'Your host', cap1: 'Win a mini-game, go up 3 floors', cap2: 'Higher floor = head start', cap3: 'First to the roof wins', skip: 'Skip', skipped: 'Skipping',
+  tw: { express: 'Express', double: 'Double' }, twSub: { express: 'Winners go up 2 extra floors', double: 'Every climb counts double' },
+  prankAsk: 'Who goes up only 1 floor next?', prankWait: '{n} came last and is choosing who gets the slow lift.', prankTime: 'Slow lift', prankHit: 'Slow lift for {n}', prankMe: 'Slow lift for you', youLow: 'you', prankDoes: 'Next win or lift ride: up {k} only',
   // one line under the winner: why, and how close
-  vsYou: '{n}\u00a0{a}, you\u00a0{b}.', youVs: 'You\u00a0{a}, {n}\u00a0{b}.', close: 'So close.', far: 'Not even close.', teamWon: 'Your team won by {k}', teamLost: 'Your team lost by {k}', teamHair: 'Your team won by a hair', teamHairL: 'Your team lost by a hair', mineOf: '{n} (you)',
+  vsYou: '{n}\u00a0{a}, you\u00a0{b}.', youVs: 'You\u00a0{a}, {n}\u00a0{b}.', close: 'So close.', teamWon: 'Your team won by {k}', teamLost: 'Your team lost by {k}', teamHair: 'Tie. The lower team goes up', teamHairL: 'Tie. The lower team goes up', mineOf: '{n} (you)',
   bangHid: '{k} of {t} picked yours', bangIn: 'It was in number {a}. You picked {b}.', bangAt: 'It was in number {a}. So did you.', fartOne: '{k} of {t} blamed the wrong person', fartNo: 'It was {n}. You blamed {m}.', fartNone: 'It was {n}. You blamed nobody.', fartYes: 'It was {n}. You knew.',
-  stairs: 'Stairs', lift: 'Lift', stairsSub: 'Always works', liftSub: 'Only if it fits', room: 'Room for {s}', jamYou: 'Slow lift: a ride takes you up {k} only', watchLift: 'You already went up. Watch them squeeze.', betQ: 'Will they fit?', betSub: 'You are already up. Just guess.', betFit: 'Fits', betBeep: 'Beeps', betOn: 'Locked in. Let them sweat.', betYes: 'You called it!', betNo: 'You guessed wrong', betVoid: 'Nobody got in. No score', betRow: '{k} in a row',
+  stairs: 'Stairs', lift: 'Lift', stairsSub: 'Always works', liftSub: 'Only if it fits', room: 'Room for {s}', jamYou: 'Slow lift: a ride takes you up {k} only', watchLift: 'You already went up. Watch the others.', betQ: 'Will they fit?', betSub: 'Just a guess. No floors.', betFit: 'Fits', betBeep: 'Beeps', betOn: 'Locked in', betYes: 'You called it', betNo: 'You guessed wrong', betVoid: 'Nobody got in. No score', betRow: '{k} in a row',
   teachQ: 'Stairs or lift?', teachUp: 'Up {k} floors', teachUp1: 'Up {k} floor', teachSt: 'Always', teachLf: 'Only if all fit', teachRisk: 'Too many squeeze in? Nobody goes up.', fit1: 'Fits 1', fullUp: 'Too full', 
   wentIn: 'In the lift', tookStairs: 'Took the stairs', nobody: 'Nobody', 
   caged: 'Friends can join on the website version',
-  again: 'Play again', waitAgain: 'Waiting for {n} to start another game', theHost: 'the host', topFloor: 'Top floor!', topBadge: 'Top', topSub: 'Only the roof is higher', tie: 'Tie! Lowest floor goes up', tieNone: 'Nobody ate. Lowest floor goes up', tieTeam: 'Tie! The lower team goes up',
-  lost: 'Connection lost. Getting you back in', found: 'You are back!', isBack: '{n} is back!',
-  goneT: 'Lost the room', gone: 'Could not get back in. Ask the host if the game is still open.', fullT: 'Room is full', full: 'All 8 places are taken. Ask for the next game.', startedT: 'Game in progress', started: 'They started without you. Stay here and you will join the next one.', fullStay: 'All 8 places are taken. Stay here in case somebody leaves.', closedT: 'Room closed', closed: 'The host closed the room.', oops: 'Aiyo',
-  boot: 'Waking up Lift B', no3: 'No. {k}', of8: 'of 8', series: 'Neighbours', prev: 'Previous', next: 'Next',
+  again: 'Play again', waitAgain: 'Waiting for {n} to start another game', theHost: 'the host', topFloor: 'Top floor', topBadge: 'Top', topSub: 'Only the roof is higher', tie: 'Tie. Lowest floor goes up', tieNone: 'Nobody ate. Lowest floor goes up', tieTeam: 'Tie. The lower team goes up',
+  lost: 'Connection lost. Getting you back in', found: 'You are back', isBack: '{n} is back',
+  goneT: 'Lost the room', gone: 'Could not get back in. Ask the host if the game is still open.', fullT: 'Room is full', full: 'All 8 places are taken. Ask for the next game.', startedT: 'Game in progress', started: 'They started without you. Stay here and you will join the next one.', fullStay: 'All 8 places are taken. Stay here in case somebody leaves.', closedT: 'Room closed', closed: 'The host closed the room.', oops: 'Something went wrong',
+  boot: 'Loading', no3: 'No. {k}', of8: 'of 8', series: 'Neighbours', prev: 'Previous', next: 'Next',
   help1: 'Win a mini-game, go up 3 floors.', help2: 'Did not win? Stairs: up 1. Lift: up 3, but too many inside and nobody goes up.', help3: 'After {t} mini-games, race to the roof. Higher floor = head start.', gotIt: 'Got it',
 };
 const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
@@ -274,7 +274,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
   // ---------- lettering: heavy capitals for headlines and buttons, a rounded text face for sentences ----------
   try {
     const add = (name, bytes) => { const f = new FontFace(name, bytes.buffer, { weight: '100 900' }); document.fonts.add(f); f.load().then(() => refit(), () => {}); };
-    add('Lift Display', makeFont('Lift Display', 174, { caps: true, gap: 40, cap: 730 })); add('Lift Text', makeFont('Lift Text', 136, { gap: 58, xh: 535 }));
+    add('Lift Display', makeFont('Lift Display', 168, { gap: 44, cap: 730, xh: 560 })); add('Lift Text', makeFont('Lift Text', 136, { gap: 58, xh: 535 }));
     // The mini-games and the 3D signs ask for "Baloo 2" when the phone has no rounded system font (Android): give them ours.
     setTimeout(() => add('Baloo 2', makeFont('Baloo 2', 158, { gap: 48, xh: 545 })), 0);
   } catch (e) { /* old browser: the system font takes over */ }
@@ -660,7 +660,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     const b = $('.bub'); if (!b) return; const p = $('p', b), id = r.say = (r.say || 0) + 1; if (!text) { b.hidden = true; return; }
     b.hidden = false; b.className = b.className.replace(/ (in|long|xlong)\b/g, '') + (text.length > 44 ? ' xlong' : text.length > 26 ? ' long' : ''); void b.offsetWidth; b.classList.add('in'); p.innerHTML = '<u></u><s></s>'; const on = $('u', p), off = $('s', p), T = Math.max(180, Math.min(ms, text.length * 30) * Math.max(0.4, pace)), born = Date.now(); let n = -1; off.textContent = text; refit();
     cur.classList.add('talking'); guard(() => scene.fx('talk', { ms: T, mood }));
-    r.frame(() => { if (r.say !== id || n >= text.length || !on.isConnected) return; const k = calm() ? text.length : Math.min(text.length, Math.ceil((Date.now() - born) / T * text.length)); if (k === n) return; if (k >> 1 !== n >> 1 && text[k - 1] !== ' ') sfx('type', { v: 0.55, rate: 0.62 + (k * 7 % 5) * 0.05 }); n = k; on.textContent = text.slice(0, k); off.textContent = text.slice(k); if (n >= text.length) cur.classList.remove('talking'); });
+    r.frame(() => { if (r.say !== id || n >= text.length || !on.isConnected) return; const k = calm() ? text.length : Math.min(text.length, Math.ceil((Date.now() - born) / T * text.length)); if (k === n) return; n = k; on.textContent = text.slice(0, k); off.textContent = text.slice(k); if (n >= text.length) cur.classList.remove('talking'); });
   }
   const hush = (r) => { r.say = (r.say || 0) + 1; const b = $('.bub'); if (b) b.hidden = true; if (cur) cur.classList.remove('talking'); };
 
@@ -854,7 +854,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
       const k = order.filter((id) => sc[id] > sc[me] + 1e-6).length, t = top > 0 ? ORD[k] : TXT.go; if (pos.textContent !== t) { pos.textContent = t; pos.className = 'pos k' + (top > 0 ? k : 9); }
       if (old && top > 0) {
         const up = order.filter((id) => old[id] > old[me] + 1e-6 && sc[id] < sc[me] - 1e-6), down = order.filter((id) => old[id] < old[me] - 1e-6 && sc[id] > sc[me] + 1e-6), hop = (up.length || down.length) && fs[me].firstChild;
-        if (hop) { hop.classList.remove('hop2'); void hop.offsetWidth; hop.classList.add('hop2'); if (up.length) shout(fill(TXT.passYou, { n: nm(V, up[0]) }), true); else shout(fill(TXT.passMe, { n: nm(V, down[down.length - 1]) }), false); }
+        if (hop) { hop.classList.remove('hop2'); void hop.offsetWidth; hop.classList.add('hop2'); if (up.length && !k) shout(fill(TXT.passYou, { n: nm(V, up[0]) }), true); else if (!up.length && order.every((id) => old[id] <= old[me])) shout(fill(TXT.passMe, { n: nm(V, down[down.length - 1]) }), false); }
       } old = sc;
     };
     const teams = () => { // the leader fills most of the bar, so the gap between the two is easy to see
@@ -880,7 +880,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     const cr = G.mode === 'one', fart = G.type === 'fart', hits = cr ? G.open.boom.length : 0;
     const headline = O.winTeam != null ? (won ? TXT.teamWins : TXT.teamLoses) : cr ? (hits ? fill(fart ? TXT.fooled : TXT.caught, { n: call(G.one), k: hits }) : fart ? fill(TXT.gotOut, { n: call(G.one) }) : TXT.nobodyHit) : names.length === 1 ? (won ? TXT.youWin : fill(TXT.wins, { n: names[0] })) : fill(TXT.win2, { n: listNames(names) });
     const why = () => {
-      const near = (d) => (G.type !== 'paiseh' && d <= 40 ? ' ' + TXT.close : G.type !== 'paiseh' && d >= 300 ? ' ' + TXT.far : '');
+      const near = (d) => (G.type !== 'paiseh' && d <= 40 ? ' ' + TXT.close : '');
       if (O.winTeam != null) { const d = Math.abs(G.teamScores[0] - G.teamScores[1]); return d ? fill(won ? TXT.teamWon : TXT.teamLost, { k: d }) + (d <= 40 ? '. ' + TXT.close : '') : won ? TXT.teamHair : TXT.teamHairL; }
       if (cr) { const P = G.open.picks || {}, t = V.players.length - 1; if (G.one === me) return fill(fart ? TXT.fartOne : TXT.bangHid, { k: hits, t }); if (fart) return fill(won ? TXT.fartYes : P[me] ? TXT.fartNo : TXT.fartNone, { n: nm(V, G.one), m: P[me] === me ? TXT.you : nm(V, P[me]) }); return fill(won ? TXT.bangIn : TXT.bangAt, { a: G.open.at + 1, b: P[me] + 1 }); }
       const sc = (id) => G.scores[id] || 0, x = won ? V.players.map((p) => p.id).filter((id) => !O.winners.includes(id)).sort((a, b) => sc(b) - sc(a))[0] : O.winners[0]; if (!x) return '';
@@ -1002,8 +1002,8 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     if (!k) r.later(1100 * f, () => { verdict('liftEmpty', 'meh'); sfx('doorsClose'); sfx('crowdOoh'); });
     else if (O.ok) { r.later(1550 * f + late, () => { verdict(k === 1 ? 'liftAlone' : 'liftOk', 'ok'); sfx('doorsClose'); if (inside) buzz(25); }); r.later(1950 * f + late, () => sfx('liftUp')); r.later(2750 * f + late, () => { sfx('crowdCheer', { v: 0.8 }); if (inside) confetti(); }); }
     else {
-      r.later(1050 * f + late, () => { sfx('error'); sfx('crowdOoh', { v: 0.6 }); buzz([30, 50, 30, 50, 30]); const c = $('.in'); if (c) c.classList.add('over1'); });
-      r.later(2250 * f + late, () => { verdict('liftBroken', 'bad'); sfx('liftBreak'); if (inside) buzz([60, 40, 60, 40, 140]); root.classList.add('quake'); setTimeout(() => root.classList.remove('quake'), 520); }); r.later(2750 * f + late, () => sfx('crowdLaugh'));
+      r.later(1050 * f + late, () => { sfx('error'); buzz([30, 50, 30, 50, 30]); const c = $('.in'); if (c) c.classList.add('over1'); });
+      r.later(2250 * f + late, () => { verdict('liftBroken', 'bad'); sfx('liftBreak'); if (inside) buzz([60, 40, 60, 40, 140]); root.classList.add('quake'); setTimeout(() => root.classList.remove('quake'), 520); });
     }
     r.later(D, go);
   };

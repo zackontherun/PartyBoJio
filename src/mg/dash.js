@@ -34,12 +34,12 @@ export function dash(c) {
       c.word(pickOf(w.slip, slipN), { size: 48, color: COL.coral, hold: 260 }); if (!c.manual) c.anim(lane, [{ transform: 'none' }, { transform: 'translateX(-12px)' }, { transform: 'translateX(10px)' }, { transform: 'translateX(-6px)' }, { transform: 'none' }], { duration: 300, fill: 'none' }); return;
     }
     if (step > 1) c.ribbonOff(); side = k; step++; streak++; paint(); c.fx('step', { side: k ? 'right' : 'left' }); c.play('step', { rate: 1 + Math.min(streak, 24) * 0.018, pan: k ? 0.3 : -0.3 }); c.buzz(8);
-    if (streak % 20 === 0) c.play('crowdCheer', { v: 0.6 }); if (step === need - 8) c.word(w.last, { size: 40, color: COL.gold, hold: 500 });
+    if (streak % 20 === 0) c.play('crowdCheer', { v: 0.6 }); 
     if (step >= need) top(at);
   }
   const off = () => { if (!c.manual) c.anim(lane, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(220px)', opacity: 0 }], { duration: 320 }); };
   function top(at) { done = true; endMs = Math.round(at); c.submit({ ms: endMs, steps: need }); c.sendLive(1, true); roofed[c.me] = 1; c.fx('roof', { pid: c.me }); c.play('roof'); c.play('fireworks'); c.play('crowdCheer'); const before = Object.keys(F().done).filter((id) => id !== c.me && F().done[id].top && F().done[id].ms <= endMs).length;
-    c.word(w.places[before] || w.roof, { size: 92, color: COL.gold, hold: 2400, pri: 5, sub: w.roof }); c.shake(1.4); c.buzz([30, 30, 60]); c.burst(c.w / 2, c.h * 0.3, { n: 26, v: 620, kind: 'star', size: 11, big: true }); off(); }
+    c.word(w.places[before] || w.roof, { size: 92, color: COL.gold, hold: 2400, pri: 5, win: before === 0, sub: w.roof }); if (before === 0) c.shake(1.2, true); c.buzz([30, 30, 60]); c.burst(c.w / 2, c.h * 0.3, { n: 26, v: 620, kind: 'star', size: 11, big: true }); off(); }
   function out() { if (done || c.sent) return; done = true; c.submit({ ms: Math.round(Math.max(1, c.now())), steps: step }); c.sendLive(step / need, true); c.word(W.time, { size: 84, color: COL.coral, hold: 1500, pri: 9 }); c.play('whistle'); off(); }
   const late = () => { if (!done && c.ctx.client.now() > c.V.deadline - 700) out(); /* the deadline comes closer once somebody is on the roof */ };
   c.every(200, late); paint();
@@ -60,7 +60,7 @@ export function dash(c) {
       const n = step >= need ? ROOF : Math.min(ROOF - 1, Math.floor(floor + 1e-6)); if (n !== shownN) { if (shownN) c.squash(nEl, 1.14); shownN = n; nEl.textContent = w.floor + ' ' + n; }
       if (t - gapAt > 220 && !c.ribbon) { gapAt = t; const [g, up] = done ? ['', true] : gap(); if (g !== shownG) { shownG = g; gEl.textContent = g; gEl.classList.toggle('up', up); } }
       if (!c.manual) climbers();
-      if (!done && floor > 15.5 && t > necks + 6000) { const near = others.filter((id) => Math.abs(lit[id] - floor) < 0.7).sort((a, b) => Math.abs(lit[a] - floor) - Math.abs(lit[b] - floor))[0]; if (near) { necks = t; c.word(w.neck, { size: 40, color: COL.gold, hold: 900, sub: c.name(near) }); c.play('drumroll', { v: 0.5 }); } }
+      if (!done && floor > 15.5 && t > necks + 6000) { const near = others.filter((id) => Math.abs(lit[id] - floor) < 0.7).sort((a, b) => Math.abs(lit[a] - floor) - Math.abs(lit[b] - floor))[0]; if (near) { necks = t; c.play('drumroll', { v: 0.5 }); } }
       c.sendLive(Math.max(0.001, step / need));
       c.update({ me: { step, need, side: side ? 'right' : 'left', slip: t < slipTo, floor }, prog: { ...prog }, start, floors: { ...lit }, pattern: pat });
     },
