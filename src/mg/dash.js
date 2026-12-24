@@ -20,6 +20,9 @@ export function dash(c) {
   c.keep = () => { const p = c.project('player', c.me); return p ? [{ x: p.x, y: p.y, w: c.w * 0.3 }] : []; };
   const pad = (k) => `<div class="mg-pad ${k}"><i class="aw">${ICON.left}</i><i class="pl">${ICON.plant}</i></div>`, lane = c.add(pad('l') + pad('r'), 'mg-lane', c.lay), pads = [...lane.children];
   const sign = c.add('<div class="n"></div><div class="g"></div>', 'mg-floor', c.hud), nEl = sign.firstChild, gEl = sign.lastChild;
+  // the whole stairwell down the left edge: every face at its own height, the roof on top
+  const well = c.add('<b class="fl">20</b>' + [...others, c.me].map((id) => `<span class="q ${id === c.me ? 'me' : ''}" data-q="${id}">${c.face(id)}</span>`).join(''), 'mg-climb', c.lay), dots = Object.fromEntries([...well.querySelectorAll('.q')].map((q) => [q.dataset.q, q])), low = Math.min(...Object.values(start)); let wellH = 0, necks = 0;
+  const climbers = () => { const y0 = c.zoneTop() + 22, y1 = c.h - 178; if (Math.abs(y1 - y0 - wellH) > 2) { wellH = Math.max(80, y1 - y0); well.style.top = y0 + 'px'; well.style.height = wellH + 'px'; } for (const id in dots) { const y = clamp((lit[id] - low) / (ROOF - low)) * (wellH - 34) + 14; if (Math.abs(y - (dots[id]._y || -9)) > 0.6) { dots[id]._y = y; dots[id].style.transform = `translateY(${(-y).toFixed(1)}px)`; } } };
   const paint = () => { const b = step < need ? pat[step] : 0; pads.forEach((p, k) => p.classList.toggle('x', b === k + 1)); };
   const padMid = (k) => { const a = pads[k].getBoundingClientRect(), b = c.el.getBoundingClientRect(); return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2 }; };
 
@@ -55,6 +58,8 @@ export function dash(c) {
       const L = c.ctx.client.live || {}; others.forEach((id) => { const f = F().done[id]; prog[id] = f ? f.steps / F().need[id] : clamp(+L[id] || 0); lit[id] = floorOf(id, prog[id]); }); prog[c.me] = step / need; floor = lit[c.me] = floorOf(c.me, prog[c.me]);
       const n = step >= need ? ROOF : Math.min(ROOF - 1, Math.floor(floor + 1e-6)); if (n !== shownN) { if (shownN) c.squash(nEl, 1.14); shownN = n; nEl.textContent = w.floor + ' ' + n; }
       if (t - gapAt > 220 && !c.ribbon) { gapAt = t; const [g, up] = done ? ['', true] : gap(); if (g !== shownG) { shownG = g; gEl.textContent = g; gEl.classList.toggle('up', up); } }
+      if (!c.manual) climbers();
+      if (!done && floor > 15.5 && t > necks + 6000) { const near = others.filter((id) => Math.abs(lit[id] - floor) < 0.7).sort((a, b) => Math.abs(lit[a] - floor) - Math.abs(lit[b] - floor))[0]; if (near) { necks = t; c.word(w.neck, { size: 40, color: COL.gold, hold: 900, sub: c.name(near) }); c.play('drumroll', { v: 0.5 }); } }
       c.sendLive(Math.max(0.001, step / need));
       c.update({ me: { step, need, side: side ? 'right' : 'left', slip: t < slipTo, floor }, prog: { ...prog }, start, floors: { ...lit }, pattern: pat });
     },

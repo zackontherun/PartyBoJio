@@ -134,7 +134,15 @@ export const CSS = `
 .mg-dial.yel .hi{stroke:#fff3a8;stroke-width:44}
 /* dash: a floor sign, and two big buttons */
 .mg-floor{display:flex;flex-direction:column;align-items:center;gap:4px}
-.mg-floor .n{font-family:var(--dsp);font-size:42px;line-height:1;padding:7px 22px 9px;border-radius:22px;background:linear-gradient(#2b1014,#190709);color:#ffc23c;border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink),inset 0 0 0 2px #ffffff1f;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mg-plate{flex-wrap:wrap;justify-content:center;white-space:normal;max-width:290px}
+.mg-rule{flex-basis:100%;display:block;font-size:16px;line-height:1.15;text-align:center;color:#5a4a86;margin-top:3px}
+.ribon .mg-w,.ribon .mg-sign{visibility:hidden}
+.mg-climb{position:absolute;left:10px;width:38px;border-radius:19px;background:#1a1038e8;box-shadow:0 0 0 3px #6a4fc0;z-index:3;pointer-events:none}
+.mg-climb .fl{position:absolute;left:50%;top:-13px;transform:translateX(-50%);font-family:var(--dsp);font-size:16px;line-height:1;color:#1a1038;background:#ffe14d;border-radius:8px;padding:4px 6px;border:3px solid var(--ink)}
+.mg-climb .q{position:absolute;left:5px;bottom:0;width:28px;height:28px;margin-bottom:-14px;will-change:transform}.mg-climb .q .mg-face{width:28px;height:28px;border-width:2px;margin:0}
+.mg-climb .q.me{left:0;width:40px;height:40px;margin-bottom:-20px;z-index:5}.mg-climb .q.me .mg-face{width:40px;height:40px;border:3px solid #ffe14d}
+.mg-climb .q .tk{display:none}
+.mg-floor .n{font-family:var(--dsp);font-size:30px;line-height:1;padding:5px 16px 6px;border-radius:22px;background:linear-gradient(#2b1014,#190709);color:#ffc23c;border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink),inset 0 0 0 2px #ffffff1f;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mg-floor .g{font-size:19px;line-height:1.1;padding:5px 14px 6px;border-radius:14px;background:var(--ink);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .mg-floor .g:empty{visibility:hidden}.mg-floor .g.up{background:#0f7355}
 .mg-lane{position:absolute;left:0;right:0;bottom:calc(20px + var(--sab));height:128px;pointer-events:none;max-width:640px;margin:0 auto}

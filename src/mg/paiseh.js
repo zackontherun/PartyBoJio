@@ -9,7 +9,7 @@ const REVEAL = { ate: 1020, clash: 450, none: 520 }; // ms from hands-out to the
 export function paiseh(c) {
   const w = W.paiseh, all = c.V.players.map((p) => p.id), G = () => c.V.game, eaten = {}; let step = -1, shownOpen = -1, dock = null, card = null, verdict = false, autoAt = 0, autoPick = 'polite', everyone = false;
   all.forEach((id) => { eaten[id] = G().eaten[id] || 0; });
-  const badge = c.add('', 'mg-pill', c.hud);
+  const badge = c.add('', 'mg-pill mg-plate', c.hud);
   const wash = () => { if (dock) dock.remove(); if (card) card.remove(); dock = card = null; };
   const pretty = (d, base) => c.anim(d, [{ transform: base + ' translateY(60px) scale(.6)', opacity: 0 }, { transform: base + ' translateY(-8px) scale(1.06)', opacity: 1, offset: 0.6 }, { transform: base, opacity: 1 }], { duration: 320 });
 
@@ -26,7 +26,7 @@ export function paiseh(c) {
   }
   function newStep() {
     const g = G(), worth = g.pot[g.step] + g.carry; step = g.step; shownOpen = -1; verdict = everyone = false; wash(); c.hud.style.visibility = '';
-    badge.innerHTML = `${esc(w.plate)} ${step + 1}/3<span class="mg-tag">${esc(w.worth)} ${worth}</span>`; c.squash(badge, 1.2);
+    badge.innerHTML = `${esc(w.plate)} ${step + 1}/3<span class="mg-tag">${esc(w.worth)} ${worth}</span><small class="mg-rule">${esc(w.rule)}</small>`; c.squash(badge, 1.2);
     if (step === 0) c.go(); else { c.word(w.last, { size: 54, color: COL.gold, hold: 420 }); c.play('reveal'); }
     const mine = g.picks[c.me]; if (mine != null) locked(mine); else if (!g.open) ask();
     const r = rng((g.seed ^ hash(c.me)) + step * 41); autoAt = c.t + 900 + r() * 2200; autoPick = r() < 0.16 + 1.1 / all.length ? 'grab' : 'polite';

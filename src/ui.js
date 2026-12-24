@@ -16,15 +16,15 @@ const TXT = {
   vs: 'vs', 
   boom: 'Boom', safe: 'Safe', hid: 'Hid it', didIt: 'Did it', fool: 'Nope', right: 'Right', upFor: 'Up {k} floors!', upOne: 'Up 1 floor!', jamHit: 'Up {k} only',
   whyWon: 'You won', whyTeam: 'Your team won', whyDodge: 'You dodged it', whyHid: 'They picked your packet', whyCaught: 'You knew who it was', whyFooled: 'You fooled them', whyLift: 'The lift fit', whyStairs: 'You took the stairs', whyJam: 'Slow lift', whyFull: 'Lift was full', noneUp: 'Nobody moved', iStay: 'You did not move',
-  theyWon: '{n} won', theyLift: '{n} took the lift', theyStairs: '{n} took the stairs', theyUp: '{n} went up', gained: 'Gained {k} on you', noGain: 'Nobody gained on you', nowOnly: 'Floor {f}',
+  otherTeam: 'The other team', theyWon: '{n} won', theyLift: '{n} took the lift', theyStairs: '{n} took the stairs', theyUp: '{n} went up', gained: 'Up {k} floors', gained1: 'Up 1 floor', behindAll: '{k} behind the leaders', teamWins: 'Your team wins!', teamLoses: 'They win!', prankBy: 'Thanks to {n}', noGain: 'Nobody gained on you', nowOnly: 'Floor {f}',
   lead: 'You lead by {k}', leadTie: 'Tied for first', behind: '{k} behind {n}', wins: '{n} wins!', win2: '{n} win!', youWin: 'You win!', caught: '{n} got {k}!', nobodyHit: 'Everyone is safe!', fooled: '{n} fooled {k}!', gotOut: '{n} got caught!',
-  passYou: 'You passed {n}!', passMe: '{n} passed you!', passUs: 'Your team is ahead!', passThem: '{n} is ahead!', us: 'Us', them: 'Them', go: 'Go!',
+  passYou: 'You passed {n}!', passMe: '{n} passed you!', passUs: 'Your team is ahead!', passThem: 'They are ahead!', us: 'Us', them: 'Them', go: 'Go!',
   // what winning is worth, from the engine's real numbers
   stake: 'Win: up {k} floors', stakeTeam: 'Winning team: up {k} floors', stakeSafe: 'Stay safe: up {k} floors', stakeOne: 'Catch people: up {a} each', stakeOneX: 'Catch people: up {a} to {b} floors', stakeFart: 'Fool people: up {a} each. Catch them: up {k} floors', stakeFartX: 'Fool people: up {a} to {b}. Catch them: up {k} floors', stakeJam: 'Slow lift: your next win or lift ride is up {k} only', stakeHead: 'Higher floor = head start',
   // the opening and the host
   roof: ['Rooftop', 'party.', 'Tonight.'], here: 'You are here', whoSolo: 'You against {n} neighbours', whoRoom: 'Everyone on their own phone', hostName: 'Lift B', hostJob: 'Your host. Overworked.', cap1: 'Win a mini-game, go up 3 floors', cap2: 'Higher floor = head start', cap3: 'First to the roof wins', skip: 'Skip', skipped: 'Skipping',
   tw: { express: 'Express!', double: 'Double!' }, twSub: { express: 'Winners go up 2 extra floors', double: 'Every climb counts double' },
-  prankAsk: 'Who goes up only 1 floor next?', prankWait: '{n} came last and gets to slow somebody down.', prankTime: 'Payback!', prankHit: 'Slow lift for {n}!', prankMe: 'Slow lift for you!', prankDoes: 'Next win or lift ride: up {k} only',
+  prankAsk: 'Who goes up only 1 floor next?', prankWait: '{n} came last and gets to slow somebody down.', prankTime: 'Payback!', prankHit: 'Slow lift for {n}!', prankMe: 'Slow lift for you!', youLow: 'you', prankDoes: 'Next win or lift ride: up {k} only',
   // one line under the winner: why, and how close
   vsYou: '{n}\u00a0{a}, you\u00a0{b}.', youVs: 'You\u00a0{a}, {n}\u00a0{b}.', close: 'So close.', far: 'Not even close.', teamWon: 'Your team won by {k}', teamLost: 'Your team lost by {k}', teamHair: 'Your team won by a hair', teamHairL: 'Your team lost by a hair', mineOf: '{n} (you)',
   bangHid: '{k} of {t} picked your packet', bangIn: 'It was in packet {a}. You picked {b}.', bangAt: 'It was in packet {a}. So did you.', fartOne: '{k} of {t} blamed the wrong person', fartNo: 'It was {n}. You blamed {m}.', fartNone: 'It was {n}. You blamed nobody.', fartYes: 'It was {n}. You knew.',
@@ -417,7 +417,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
   const place = (V, id = V.me) => { const f = bySeat(V, id).floor; return V.players.every((p) => p.floor === f) ? '' : ORD[V.players.filter((p) => p.floor > f).length]; };
   const standing = (V) => { // what my floor means for the last race
     const me = bySeat(V, V.me), o = V.players.filter((p) => p.id !== V.me).sort((a, b) => b.floor - a.floor)[0], d = me.floor - o.floor;
-    return `${fill(TXT.nowOnly, { f: me.floor })}. ${d > 0 ? fill(TXT.lead, { k: d }) : d === 0 ? TXT.leadTie : fill(TXT.behind, { k: -d, n: o.name })}`; };
+    return `${fill(TXT.nowOnly, { f: me.floor })}. ${d > 0 ? fill(TXT.lead, { k: d }) : d === 0 ? TXT.leadTie : fill(V.players.filter((p) => p.floor === o.floor).length > 1 ? TXT.behindAll : TXT.behind, { k: -d, n: o.name })}`; };
 
   // name tags that follow the 3D toys
   function tags(ids, html, cls = '') {
@@ -771,7 +771,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     const g = gameText(type, V.edition), G = V.game, me = V.me, tick = `<i class="ok">${ic('tick')}</i>`;
     const hs = (ids) => ids.map((id) => named(V, id, tick)).join('');
     const all = V.players.map((p) => p.id); let who;
-    if (o.who) who = o.who; else if (G && G.teams) { const mine = G.teams[0].includes(me) ? 0 : 1; who = `<div class="sides">${[0, 1].map((t) => `<div class="side t${t} ${t === mine ? 'mine' : ''}"><b>${esc(TEAMS[t])}</b><div class="hs n${G.teams[t].length}">${hs(G.teams[t])}</div></div>`).join(`<i class="vs">${esc(TXT.vs)}</i>`)}</div>`; }
+    if (o.who) who = o.who; else if (G && G.teams) { const mine = G.teams[0].includes(me) ? 0 : 1; who = `<div class="sides">${[0, 1].map((t) => `<div class="side t${t} ${t === mine ? 'mine' : ''}"><b>${esc(t === mine ? TXT.us : TXT.them)}</b><div class="hs n${G.teams[t].length}">${hs(G.teams[t])}</div></div>`).join(`<i class="vs">${esc(TXT.vs)}</i>`)}</div>`; }
     else if (G && G.one) who = `<div class="sides one"><div class="side t0 ${G.one === me ? 'mine' : ''}"><b>${esc(G.one === me ? TXT.you : nm(V, G.one))}</b><div class="hs">${hs([G.one])}</div></div><i class="vs">${esc(TXT.vs)}</i><div class="side t1 ${G.one === me ? '' : 'mine'}"><div class="hs">${hs(all.filter((id) => id !== G.one))}</div></div></div>`;
     else who = `<div class="hs all n${all.length}">${hs(all)}</div>`;
     const shake = type === 'yusheng' && MG.motionNeedsAsk && guard(() => MG.motionNeedsAsk()), tw = G && G.twist;
@@ -832,7 +832,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
   // Team games get two bars with everybody's face riding on the end. When I am done, the same place says who we are waiting for.
   function hud(V, r, o) {
     const me = V.me, my = o.teams ? (o.teams[0].includes(me) ? 0 : 1) : 0, face1 = (id) => `<i class="rf ${id === me ? 'me' : ''}" data-id="${esc(id)}">${head(bySeat(V, id))}</i>`;
-    const near = !o.teams && !o.race && V.game && V.game.type === 'mrt' ? 3 : 99; // the train has its own track with everybody on it: here only the one ahead and the one behind
+    const near = !o.teams && (o.race || V.game && V.game.type === 'mrt') ? 3 : 99; // the train has its own track with everybody on it: here only the one ahead and the one behind
     const rail = o.teams ? `<div class="rail tms">${[my, 1 - my].map((t) => `<div class="rt t${t} ${t === my ? 'us' : ''}"><b>${esc(t === my ? TXT.us : TXT.them)}</b><span class="rb"><u></u><span class="rc">${o.teams[t].map(face1).join('')}</span></span></div>`).join('')}</div>` : `<div class="rail ${near < 9 ? 'near' : ''} n${V.players.length}"><b class="pos">${esc(TXT.go)}</b><span class="rl">${V.players.map((p) => face1(p.id)).join('')}</span></div>`;
     mount('hud', `${bar(V, `<div class="me1" hidden></div>${rail}<b class="ovt" aria-live="polite"></b>`, clock())}`); runClock(r, o.end);
     const line1 = $('.me1'), box = $('.rail'), pos = $('.pos'), tag = $('.ovt'), rl = $('.rl'), fs = Object.fromEntries($$('.rf').map((f) => [f.dataset.id, f])), born = Date.now(); let at = 0, was = null, order = V.players.map((p) => p.id), old = null, W0 = 0, size = null, said = 0, lead = 0;
@@ -870,7 +870,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     const me = V.me, won = O.winners.includes(me), call = (id) => (id === me ? TXT.you : nm(V, id)), names = O.winners.map(call); const mv = (id) => O.moves.find((m) => m.pid === id) || { from: 1, to: 1 }; // the real moves: a jammed teammate climbs less
     const avg = (t) => G.teams[t].reduce((q, id) => q + (G.scores[id] || 0), 0) / G.teams[t].length, tie = O.winTeam != null ? (Math.abs(avg(0) - avg(1)) < 1e-9 ? TXT.tieTeam : '') : G.mode !== 'one' && O.rank[0].length > O.winners.length ? (G.scores[O.winners[0]] ? TXT.tie : G.type === 'paiseh' ? TXT.tieNone : TXT.tie) : '';
     const cr = G.mode === 'one', fart = G.type === 'fart', hits = cr ? G.open.boom.length : 0;
-    const headline = O.winTeam != null ? fill(TXT.wins, { n: TEAMS[O.winTeam] }) : cr ? (hits ? fill(fart ? TXT.fooled : TXT.caught, { n: call(G.one), k: hits }) : fart ? fill(TXT.gotOut, { n: call(G.one) }) : TXT.nobodyHit) : names.length === 1 ? (won ? TXT.youWin : fill(TXT.wins, { n: names[0] })) : fill(TXT.win2, { n: listNames(names) });
+    const headline = O.winTeam != null ? (won ? TXT.teamWins : TXT.teamLoses) : cr ? (hits ? fill(fart ? TXT.fooled : TXT.caught, { n: call(G.one), k: hits }) : fart ? fill(TXT.gotOut, { n: call(G.one) }) : TXT.nobodyHit) : names.length === 1 ? (won ? TXT.youWin : fill(TXT.wins, { n: names[0] })) : fill(TXT.win2, { n: listNames(names) });
     const why = () => {
       const near = (d) => (d <= (G.type === 'paiseh' ? 1 : 40) ? ' ' + TXT.close : G.type !== 'paiseh' && d >= 300 ? ' ' + TXT.far : '');
       if (O.winTeam != null) { const d = Math.abs(G.teamScores[0] - G.teamScores[1]); return d ? fill(won ? TXT.teamWon : TXT.teamLost, { k: d }) + (d <= 40 ? '. ' + TXT.close : '') : won ? TXT.teamHair : TXT.teamHairL; }
@@ -879,7 +879,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
       return won ? fill(TXT.youVs, { a: sc(me), n: nm(V, x), b: sc(x) }) + near(sc(me) - sc(x)) : fill(TXT.vsYou, { n: nm(V, x), a: sc(x), b: sc(me) }) + near(sc(x) - sc(me));
     }, because = tie || why();
     let cols;
-    if (O.winTeam != null) { const mx = Math.max(1, ...G.teamScores); cols = [0, 1].map((t) => ({ t, w: t === O.winTeam, h: 0.12 + 0.82 * (t === O.winTeam ? 1 : Math.min(0.88, G.teamScores[t] / mx)), n: G.teamScores[t], ids: G.teams[t], nm: G.teams[t].includes(me) ? fill(TXT.mineOf, { n: TEAMS[t] }) : TEAMS[t] })).sort((a, b) => b.w - a.w); }
+    if (O.winTeam != null) { const mx = Math.max(1, ...G.teamScores); cols = [0, 1].map((t) => ({ t, w: t === O.winTeam, h: 0.12 + 0.82 * (t === O.winTeam ? 1 : Math.min(0.88, G.teamScores[t] / mx)), n: G.teamScores[t], ids: G.teams[t], nm: G.teams[t].includes(me) ? TXT.us : TXT.them })).sort((a, b) => b.w - a.w); }
     else {
       const sc = (id) => G.scores[id] || 0, mx = Math.max(1, ...V.players.map((p) => sc(p.id)));
       cols = [].concat(...O.rank).map((id) => { const w = O.winners.includes(id); const c = { id, w, ids: [id], nm: id === me ? TXT.you : nm(V, id), h: w ? 0.94 : 0.06 + 0.8 * (sc(id) / mx), n: sc(id) }; if (cr) { const b = G.open.boom.includes(id); c.h = w ? 0.94 : 0.06; c.n = null; c.tx = id === G.one ? (fart ? TXT.didIt : TXT.hid) : b ? (fart ? TXT.fool : TXT.boom) : fart ? TXT.right : TXT.safe; c.boom = b; } return c; });
@@ -899,7 +899,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     let why = '', what = ''; // the reason, then the number. Both come from the real moves
     if (up) { why = m.jam ? TXT.whyJam : m.by === 'stairs' ? TXT.whyStairs : m.by === 'lift' ? TXT.whyLift : G.mode === 'teams' ? TXT.whyTeam : G.mode !== 'one' ? TXT.whyWon : G.type === 'fart' ? (G.one === V.me ? TXT.whyFooled : TXT.whyCaught) : G.one === V.me ? TXT.whyHid : TXT.whyDodge; what = top ? TXT.topFloor : m.jam ? fill(TXT.jamHit, { k }) : fill(k === 1 ? TXT.upOne : TXT.upFor, { k }); }
     else if (m) { why = TXT.whyFull; what = gone.length ? TXT.iStay : TXT.noneUp; }
-    else if (gone.length) { const by1 = ahead.every((x) => x.by === ahead[0].by) ? ahead[0].by : '', team = by1 === 'win' && G.mode === 'teams' && G.out.winTeam != null; why = fill({ win: TXT.theyWon, lift: TXT.theyLift, stairs: TXT.theyStairs }[by1] || TXT.theyUp, { n: team ? TEAMS[G.out.winTeam] : ahead.length > 2 || ahead.map((x) => nm(V, x.pid)).join('').length > 9 && ahead.length > 1 ? ahead.length : listNames(ahead.map((x) => nm(V, x.pid))) }); what = fill(TXT.gained, { k: most1 }); }
+    else if (gone.length) { const by1 = ahead.every((x) => x.by === ahead[0].by) ? ahead[0].by : '', team = by1 === 'win' && G.mode === 'teams' && G.out.winTeam != null; why = fill({ win: TXT.theyWon, lift: TXT.theyLift, stairs: TXT.theyStairs }[by1] || TXT.theyUp, { n: team ? TXT.otherTeam : ahead.length > 2 || ahead.map((x) => nm(V, x.pid)).join('').length > 9 && ahead.length > 1 ? ahead.length : listNames(ahead.map((x) => nm(V, x.pid))) }); what = fill(most1 === 1 ? TXT.gained1 : TXT.gained, { k: most1 }); }
     else { why = moves.some((x) => x.by === 'stuck') ? TXT.whyFull : ''; what = TXT.noGain; }
     // The block has its own floor numbers painted on it. The drawn ruler is only for phones without the 3D block.
     mount('tower', `${bar(V, roundLed(V))}${has3d() ? '' : race(V, { moves: animate ? moves : null })}<i class="gap"></i><div class="dock"><div class="mine2 ${up ? 'good' : ''} ${animate ? '' : 'told'}">${head(bySeat(V, V.me), up ? 'cheer1' : '')}<div>${why ? `<span class="why" data-fit="1">${esc(why)}</span>` : ''}<b class="big" data-fit="1">${esc(what)}</b><span class="mean">${esc(top ? TXT.topSub : standing(V))}</span></div></div></div>`);
@@ -927,7 +927,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     runClock(r, () => (r.V.prank.target ? null : r.V.deadline), { tick: mine });
     const hit = (W) => { // it happens to a real person: fx('jam') is a 2.4 s close-up of the two of them
       const t = bySeat(W, W.prank.target), isMe = t.id === W.me; r.auto = null; r.acts = {}; r.off.splice(0).forEach((f) => guard(f));
-      mount('prank hit', `${bar(W)}<div class="ask1 ${isMe ? 'ouch' : ''}">${big(isMe ? TXT.prankMe : fill(TXT.prankHit, { n: t.name }), 'ask', 2, 'h2')}<b class="does">${esc(fill(TXT.prankDoes, { k: W.game && W.game.twist === 'double' ? 2 : 1 }))}</b></div>${has3d() ? '' : `<div class="zap"><i class="zr"></i>${ZAP}</div><i class="gap"></i><div class="dock"><div class="hitp">${named(W, t.id, '', 'xl shake')}</div></div>`}`);
+      mount('prank hit', `${bar(W)}<div class="ask1 ${isMe ? 'ouch' : ''}">${big(isMe ? TXT.prankMe : fill(TXT.prankHit, { n: t.name }), 'ask', 2, 'h2')}<b class="does">${esc(fill(TXT.prankBy, { n: by === W.me ? TXT.youLow : B.name }))}<br>${esc(fill(TXT.prankDoes, { k: W.game && W.game.twist === 'double' ? 2 : 1 }))}</b></div>${has3d() ? '' : `<div class="zap"><i class="zr"></i>${ZAP}</div><i class="gap"></i><div class="dock"><div class="hitp">${named(W, t.id, '', 'xl shake')}</div></div>`}`);
       const z = $('.zap'); if (z) r.frame(() => { const b = $('.hitp .hd'); if (!b) return; const c = b.getBoundingClientRect(); z.style.opacity = 1; z.style.transform = `translate(${(c.left + c.width / 2).toFixed(1)}px,${(c.top - 10).toFixed(1)}px)`; });
       setPeople(W); guard(() => scene.update(data(W))); r.fx('jam', { by, target: t.id }); if (!mine) sfx('buttonMash'); r.later(260, () => sfx(isMe ? 'crowdOoh' : 'crowdLaugh')); if (isMe) buzz([40, 30, 40, 30, 80]);
     };

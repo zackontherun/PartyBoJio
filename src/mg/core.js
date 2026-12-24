@@ -161,14 +161,14 @@ export function createCore(ctx, dur, startAt) {
   c.good = coachOff; // the player got it
   c.handDown = (on) => { if (hand) hand.firstChild.style.transform = on ? 'scale(.8)' : 'translate(10px,14px) scale(1.12)'; }; // 'sync': the hand taps exactly when you should
   // The first two seconds: what to do, as big as it goes, up where it covers nobody. Then it is gone.
-  let rib = null; const RIB = 2000; const ribbonOff = () => { if (!rib) return; const d = rib; rib = null; anim(d.firstChild, [{ opacity: 1 }, { opacity: 0, transform: 'scale(1.1)' }], { duration: 160 }, () => d.remove()); };
+  let rib = null; const RIB = 2700; const ribbonOff = () => { if (!rib) return; const d = rib; rib = null; el.classList.remove('ribon'); anim(d.firstChild, [{ transform: 'none' }, { transform: 'translateX(110vw)' }], { duration: 170, easing: 'ease-in' }, () => d.remove()); };
   Object.defineProperty(c, 'ribbon', { get: () => !!rib }); c.ribbonOff = ribbonOff;
   c.go = ({ goal, ms = RIB } = {}) => {
     if (!fresh) return; ms = Math.max(1200, ms - c.t * 0.5); const type = ctx.type || 'dash', g = goal || W.goal[ctx.edition === 'xmas' && W.goal[type + '_xmas'] ? type + '_xmas' : type] || c.text.how; c.play('go'); if (manual) return;
     const land = size.w > size.h * 1.15, lines = land ? [g.replace('|', ' ')] : g.split('|'), d = c.add(`<div class="gx" style="--hue:${ctx.hue || '#ffb52e'}">${ctx.emblem && size.h > 520 ? `<i class="em">${ctx.emblem(type)}</i>` : ''}<div class="rib">${lines.map((l) => `<b>${esc(l)}</b>`).join('')}</div></div>`, 'mg-go', c.top), bs = [...d.querySelectorAll('b')];
     const wide = Math.max(...bs.map((b) => b.offsetWidth || g.length * 14)) / 24, fs = Math.min(land ? 44 : 58, size.h * 0.1, (size.w - 30) / wide); bs.forEach((b) => { b.style.fontSize = fs.toFixed(1) + 'px'; }); /* measured at 24px */
-    rib = d; const hh = d.firstChild.offsetHeight || fs * 2.6; d.style.top = Math.round(Math.max(hudEnd() + hh / 2 + 2, Math.min(size.h * 0.27, hudEnd() + hh))) + 'px';
-    anim(d.firstChild, [{ transform: 'scale(.3) rotate(-8deg)', opacity: 0, easing: 'cubic-bezier(.2,.9,.3,1)' }, { transform: 'scale(1.06) rotate(-1deg)', opacity: 1, offset: 0.07 }, { transform: 'scale(.98) rotate(-2.4deg)', offset: 0.12 }, { transform: 'scale(1) rotate(-2deg)', offset: 0.16 }, { transform: 'scale(1) rotate(-2deg)', opacity: 1, offset: 0.92, easing: 'ease-in' }, { transform: 'scale(1.12) rotate(-2deg)', opacity: 0 }], { duration: ms }, () => { d.remove(); if (rib === d) rib = null; });
+    rib = d; el.classList.add('ribon'); const hh = d.firstChild.offsetHeight || fs * 2.6; d.style.top = Math.round(Math.max(hudEnd() + hh / 2 + 2, Math.min(size.h * 0.27, hudEnd() + hh))) + 'px';
+    anim(d.firstChild, [{ transform: 'scale(.3) rotate(-8deg)', opacity: 0, easing: 'cubic-bezier(.2,.9,.3,1)' }, { transform: 'scale(1.06) rotate(-1deg)', opacity: 1, offset: 0.07 }, { transform: 'scale(.98) rotate(-2.4deg)', offset: 0.12 }, { transform: 'scale(1) rotate(-2deg)', offset: 0.16 }, { transform: 'scale(1) rotate(-2deg)', opacity: 1, offset: 0.93, easing: 'ease-in' }, { transform: 'translateX(110vw) rotate(-2deg)', opacity: 1 }], { duration: ms }, () => { d.remove(); if (rib === d) { rib = null; el.classList.remove('ribon'); } });
   };
 
   // ---------- faces ----------
