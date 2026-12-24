@@ -68,7 +68,7 @@ export function createCore(ctx, dur, startAt) {
   c.on(el, 'contextmenu', (e) => e.preventDefault()); c.on(el, 'selectstart', (e) => e.preventDefault()); c.on(el, 'dragstart', (e) => e.preventDefault());
   c.on(window, 'resize', measure); c.on(window, 'orientationchange', () => c.after(350, measure));
   const wake = () => { if (document.hidden) { if (dur && over && !c.noScore) c.submit({ score: c.getScore() }); else if (dur && !over && dur - now() < 2600) end(true); return; } sync(); check(); };
-  c.on(document, 'visibilitychange', wake); c.on(window, 'pageshow', wake); c.on(window, 'pagehide', () => { if (dur && !over) end(true); else if (dur && !c.noScore) c.submit({ score: c.getScore() }); });
+  c.on(document, 'visibilitychange', wake); c.on(window, 'pageshow', wake); c.on(window, 'pagehide', (e) => { if (dur && !over) end(true); else if (dur && !c.noScore) c.submit({ score: c.getScore() }); if (!e.persisted && c.ctx.client.closing) c.ctx.client.closing(); });
 
   let quiet = 0;
   // ---------- touch: pointer events only ----------
@@ -111,7 +111,7 @@ export function createCore(ctx, dur, startAt) {
   };
   const wordOff = () => { if (word) { word.d.remove(); word = null; } };
   c.word = (text, o = {}) => {
-    if (manual || !(text || sub)) return; const { color = '#fff', hold = 520, rise = 30, sub = '', pri = 0, win = false, big = win || pri > 2 } = o, fs = Math.min(o.size || 52, win ? 72 : big ? 52 : 34), rot = win ? -4 : 0, subSize = Math.min(o.subSize || 99, big ? 24 : 20); // calm by default: small and straight. Only a win may be large and tilted
+    if (manual || !(text || o.sub)) return; const { color = '#fff', hold = 520, rise = 30, sub = '', pri = 0, win = false, big = win || pri > 2 } = o, fs = Math.min(o.size || 52, win ? 72 : big ? 52 : 34), rot = win ? -4 : 0, subSize = Math.min(o.subSize || 99, big ? 24 : 20); // calm by default: small and straight. Only a win may be large and tilted
     if (word && !word.d.isConnected) word = null; if (word && word.pri > pri) return; wordOff(); ribbonOff();
     const d = c.add(`<div class="in">${text ? c.txt(text, color, `font-size:${fs}px`) : ''}${sub ? c.txt(sub, '#fff', `font-size:${(subSize || Math.max(20, fs * 0.44)).toFixed(0)}px`) : ''}</div>`, 'mg-w', c.top), box = d.firstChild;
     const bw = (box.offsetWidth || String(text).length * fs * 0.7) + fs * 0.3, bh = (box.offsetHeight || fs) + fs * 0.24, fit = Math.min(1, (size.w - 16) / bw), z = c.zone(bw * fit, bh * fit), k = fit * z.k, x = clamp(z.x, Math.min((bw * k) / 2 + 6, size.w / 2), Math.max(size.w - (bw * k) / 2 - 6, size.w / 2)), y = z.y;

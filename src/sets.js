@@ -658,7 +658,7 @@ function chapteh(ctx) {
     fx(n, d) {
       if (n === 'kick') {
         const g = d.grade || 'ok', p = g === 'perfect'; kickT = 0; flash = p ? 1.3 : .8; me.key = ''; me.set('kick', { restart: true }); me.face(p ? 'joy' : 'normal'); me.bump(p ? 5 : 3); sqv -= p ? 16 : 11; S.shake(p ? .42 : .22); S.punch(p ? .11 : .05); const at = [RP.x, RY + .1, RP.z + .1];
-        S.burst({ at, kind: 'stars', n: p ? 16 : g === 'good' ? 10 : 6, color: p ? ['#ffe14a', '#ffffff', '#ffb52e'] : ['#7dffce', '#fff'], power: p ? 1.35 : .9, size: p ? .32 : .24 }); S.burst({ at, kind: 'leaves', n: p ? 10 : 5, color: FC, power: 1.1, size: .16 }); if (p) S.burst({ at: [RP.x, RY + .5, RP.z], kind: 'sparks', n: 18, dir: [0, 1, 0], power: 1.5, size: .4 });
+        S.burst({ at, kind: 'stars', n: p ? 8 : 4, color: p ? ['#ffe14a', '#ffffff', '#ffb52e'] : ['#7dffce', '#fff'], power: p ? 1.35 : .9, size: p ? .32 : .24 }); S.burst({ at, kind: 'leaves', n: p ? 4 : 2, color: FC, power: 1.1, size: .16 }); if (p) S.burst({ at: [RP.x, RY + .5, RP.z], kind: 'sparks', n: 8, dir: [0, 1, 0], power: 1.5, size: .3 });
         const w = S.halo(1, p ? '#ffe14a' : '#bfffe4', 1, .8, .94); w.position.copy(RP); w.rotation.x = -PI / 2; S.run(.38, (k) => { w.scale.setScalar(.8 + k * (p ? 3.4 : 2.1)); w.u.uA.value = (1 - k) * 1.5; }, E.out).then(() => w.parent && w.parent.remove(w)); return S.wait(.35);
       }
       if (n === 'drop') { S.shake(.4); kickT = 9; me.act('sad', 'sulk'); me.bump(-6); flash = .6; return S.wait(.6); }

@@ -59,6 +59,14 @@ export const AWARDS = {
   dishes:   { title: 'Here for the Food',          line: 'Came last at least twice.' },
   steady:   { title: 'No Drama',                   line: 'Came, played, went home.' },
 };
+// For people with no award of their own, by how the last race ended. mid0 to mid2 are places 3 to 7.
+export const STEADY = {
+  second: { title: 'Next Door to the Winner', line: 'Second to the roof.' },
+  last:   { title: 'Enjoyed the View',        line: 'Last to the roof.' },
+  mid0:   { title: 'No Drama',                line: 'Came, played, went home.' },
+  mid1:   { title: 'Quiet Neighbour',         line: 'Never complained once.' },
+  mid2:   { title: 'Mind Own Business',       line: 'Let the others fight.' },
+};
 // {n} = a player's name, {t} = a team, {s} = spaces (1 or more), {k} = a number (1 or more)
 // roundWin: {n} can be several people ("Boon and Siti"), so no "is" or "wins" after it. paisehEat: {n} can be "You", so past tense only.
 export const LINES = {

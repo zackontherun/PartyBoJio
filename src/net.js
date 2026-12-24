@@ -124,7 +124,7 @@ const localNet = { // tabs of one browser, for tests
     const ch = new BroadcastChannel(NS + code), me = rid(); let c = null;
     return new Promise((ok, no) => { const t = setTimeout(() => no(err('peer-unavailable')), 1500);
       ch.onmessage = ({ data: p }) => { if (p.to !== me && p.to !== 'all') return; if (p.t === 'ok') { clearTimeout(t); ok(c); return; } if (p.t === 'x') c.end(true); else c.got(p); };
-      c = conn((m) => ch.postMessage({ to: 'host', g: me, ...m }), () => ch.postMessage({ to: 'host', g: me, t: 'x' })); c.via = 'local'; ch.postMessage({ to: 'host', g: me, t: 'h' }); });
+      c = conn((m) => ch.postMessage({ to: 'host', g: me, ...m }), () => ch.postMessage({ to: 'host', g: me, t: 'x' })); c.via = 'local'; const beat = setInterval(() => ch.postMessage({ to: 'host', g: me, t: 'p' }), 2000); c.on('close', () => clearInterval(beat)); ch.postMessage({ to: 'host', g: me, t: 'h' }); });
   },
 };
 

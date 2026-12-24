@@ -77,7 +77,11 @@ export function createClient(opts = {}) {
   function fromGuest(g, m) {
     if (m.t === 'hello') {
       if (g.pid || !c.lobby) return;
-      const old = c.lobby.players.find((p) => p.key && p.key === m.key);   // same phone coming back
+      let old = c.lobby.players.find((p) => p.key && p.key === m.key);   // same tab coming back
+      if (!old && m.was) { // same phone, new tab: it gets its seat back once the old tab is closed or has gone quiet
+        const p = c.lobby.players.find((x) => x.key && x.key === m.was), at = p && guests.find((x) => x !== g && x.pid === p.id);
+        if (p && (!at || Date.now() - at.c.last > 7000)) { old = p; p.key = String(m.key || ''); }
+      }
       if (old) { const stale = guests.find((x) => x !== g && x.pid === old.id); if (stale) { stale.pid = null; stale.c.close(); } }
       if (old && !guests.some((x) => x.pid === old.id)) { g.pid = old.id; if (H) { if (H.S.phase !== 'podium') H.setBot(old.id, null); g.c.send({ t: 'lobby', L: open(), me: g.pid }); g.c.send({ t: 'st', V: E.view(H.S, g.pid), ev: [], now: Date.now() }); } else lobby(); return; }
       const over = H && H.S.phase === 'podium'; if (over) here(); // newcomers may take a seat while everyone is at the party on the roof
@@ -108,16 +112,23 @@ export function createClient(opts = {}) {
 
   // ---- join a room ----
   c.join = async ({ code, name, char }) => {
-    c.leave(); const my = tries; want = { code: String(code || '').trim().toUpperCase(), name, char, key: key() };
+    c.leave(); const my = tries; want = { code: String(code || '').trim().toUpperCase(), name, char, key: key() }; want.was = seat(want.code);
     let got; try { got = await netFor().join(want.code); } catch (e) { throw my === tries ? e : gone(); }
     if (my !== tries) { got.close(); throw gone(); }
     link = got; c.mode = 'guest'; wire(); return want.code;
   };
   function key() { let k; try { k = sessionStorage.getItem('htl.key'); if (!k) { k = Math.random().toString(36).slice(2); sessionStorage.setItem('htl.key', k); } } catch (e) { k = Math.random().toString(36).slice(2); } return k; }
+  // The seat this phone had, kept for a new tab: closing the page must not cost anyone their match.
+  const SEAT = 'htl.seat', HOLD = 3 * 3600e3;
+  function seat(code) { try { const s = JSON.parse(localStorage.getItem(SEAT) || 'null'); return s && s.code === code && Date.now() - s.at < HOLD ? s.key : ''; } catch (e) { return ''; } }
+  function keepSeat() { if (want) try { localStorage.setItem(SEAT, JSON.stringify({ code: want.code, key: want.key, at: Date.now() })); } catch (e) { /* private mode */ } }
+  // The page is closing for good: say so now, or the others wait half a minute for a phone that is gone. A mini-game sends its score first, then calls this itself.
+  c.closing = () => { if (c.mode === 'host') guests.forEach((g) => { g.c.send({ t: 'bye' }); }); else if (link) { const l = link; link = null; l.close(); } };
+  if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('pagehide', (e) => { if (!e.persisted && !(c.V && /^(play|finale)$/.test(c.V.phase))) c.closing(); });
   function wire() {
     const L = link; L.on('data', (m) => { if (L === link) fromHost(m); });
     L.on('close', () => { if (L !== link) return; link = null; fire('net', 'lost'); again(); });
-    L.send({ t: 'hello', name: want.name, char: want.char, key: want.key }); L.fast({ t: 'ping', at: Date.now() });
+    L.send({ t: 'hello', name: want.name, char: want.char, key: want.key, was: want.was }); L.fast({ t: 'ping', at: Date.now() });
   }
   async function again() { // reconnect a few times before giving up
     const w = want; for (retry = 1; retry <= 5 && want === w && !link; retry++) { await new Promise((r) => setTimeout(r, 1500 * retry)); if (want !== w) return; try { link = await netFor().join(w.code); wire(); fire('net', 'back'); return; } catch (e) { /* try again */ } }
@@ -125,7 +136,7 @@ export function createClient(opts = {}) {
   }
   let best = 1e9;
   function fromHost(m) {
-    if (m.t === 'lobby') { c.lobby = m.L; c.me = m.me; if (c.V && c.V.phase === 'podium') c.V = null; fire('lobby', c.lobby); }
+    if (m.t === 'lobby') { c.lobby = m.L; c.me = m.me; keepSeat(); if (c.V && c.V.phase === 'podium') c.V = null; fire('lobby', c.lobby); }
     if (m.t === 'st') { if (best > 1e8) offset = m.now - Date.now(); c.me = m.V.me; if (m.ev.some((e) => e.e === 'play' || e.e === 'finale')) c.live = {}; c.V = m.V; fire('state', c.V, m.ev); }
     if (m.t === 'live') { Object.assign(c.live, m.m); fire('live', c.live); }
     if (m.t === 'no') { const w = m.why; c.leave(); fire('net', w); }
