@@ -14,7 +14,9 @@ const TXT = {
   cancel: 'Cancel', back: 'Back', retry: 'Try again', stay: 'Stay', leave: 'Leave', leaveQ: 'Leave the game?', leaveBot: 'A bot will take your place.', leaveHost: 'You are the host. The room will close for everyone.', leaveSolo: 'This game will be lost.', leaveRoom: 'You can join again with the code.',
   mini: 'Mini-game', of: 'of', finale: 'Last race', level: 'Floor', ready: 'Ready', readyOn: 'Ready!', wait: 'Waiting for {n}', waitYou: 'Waiting for you', allIn: 'Everyone is in!', you: 'You', and: 'and', more: 'more',
   vs: 'vs', 
-  boom: 'Boom', safe: 'Safe', hid: 'Hid it', didIt: 'Did it', fool: 'Fooled', right: 'Right', upFor: 'Up {k} floors!', upOne: 'Up 1 floor!', noUp: 'You stay on floor {f}', jamHit: 'Slow lift! Up {k} only', nowOnly: 'Floor {f}',
+  boom: 'Boom', safe: 'Safe', hid: 'Hid it', didIt: 'Did it', fool: 'Fooled', right: 'Right', upFor: 'Up {k} floors!', upOne: 'Up 1 floor!', jamHit: 'Up {k} only',
+  whyWon: 'You won', whyTeam: 'Your team won', whyDodge: 'You dodged it', whyHid: 'They picked your packet', whyCaught: 'You knew who it was', whyFooled: 'You fooled them', whyLift: 'The lift fit', whyStairs: 'You took the stairs', whyJam: 'Slow lift', whyFull: 'Lift was full', noneUp: 'Nobody moved', iStay: 'You did not move',
+  theyWon: '{n} won', theyLift: '{n} took the lift', theyStairs: '{n} took the stairs', theyUp: '{n} went up', gained: 'Gained {k} on you', noGain: 'Nobody gained on you', nowOnly: 'Floor {f}',
   lead: 'You lead by {k}', leadTie: 'Tied for first', behind: '{k} behind {n}', wins: '{n} wins!', win2: '{n} win!', youWin: 'You win!', caught: '{n} got {k}!', nobodyHit: 'Everyone is safe!', fooled: '{n} fooled {k}!', gotOut: '{n} got caught!',
   passYou: 'You passed {n}!', passMe: '{n} passed you!', passUs: 'Your team is ahead!', passThem: '{n} is ahead!', us: 'Us', them: 'Them', go: 'Go!',
   // what winning is worth, from the engine's real numbers
@@ -628,7 +630,8 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
   }
   function raceOn(r) { let H = 0; r.frame(() => { const el = $('.race'), h = el ? el.clientHeight : 0; if (h && h !== H) { H = h; lineUp(el); } }); }
   function raceGo(r, moves, delay = 350, step = 230) { // one level at a time, so you can count them
-    raceOn(r); (moves || []).forEach((m) => { const h = $$('.race .rh').find((x) => x.dataset.id === m.pid); if (!h) return; const n = Math.abs(m.to - m.from), d = m.to < m.from ? -1 : 1;
+    raceOn(r); (moves || []).forEach((m) => { const h = $$('.race .rh').find((x) => x.dataset.id === m.pid); const n = Math.abs(m.to - m.from), d = m.to < m.from ? -1 : 1;
+      if (!h) { if (m.pid === client.me) for (let i = 1; i <= n; i++) r.later(delay + i * step, () => sfx('climb', { v: 0.8, rate: 1 + i * 0.07 })); return; }
       if (m.by === 'stuck') { r.later(delay, () => h.classList.add('stuck')); return; }
       for (let i = 1; i <= n; i++) r.later(delay + i * step, () => { h.dataset.f = m.from + d * i; const b = $('.flr', h); if (b) b.textContent = h.dataset.f; const el = $('.race'); if (el) lineUp(el); h.classList.remove('hop1'); void h.offsetWidth; h.classList.add('hop1'); if (m.pid === client.me) sfx(d > 0 ? 'climb' : 'fall', { v: d > 0 ? 0.8 : 0.4, rate: 1 + i * 0.07 }); }); });
   }
@@ -891,8 +894,14 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
   };
   // the block as scoreboard: the toys and the heads on the strip climb together, then one line says where that leaves me
   function towerScene(V, r, moves, animate) {
-    const m = moves.find((x) => x.pid === V.me), k = m ? m.to - m.from : 0, top = maxed(m), up = k > 0 || top, f0 = bySeat(V, V.me).floor;
-    mount('tower', `${bar(V, roundLed(V))}${race(V, { moves: animate ? moves : null })}<i class="gap"></i><div class="dock"><div class="mine2 ${up ? 'good' : ''} ${animate ? '' : 'told'}">${head(bySeat(V, V.me), up ? 'cheer1' : '')}<div><b class="big" data-fit="1">${esc(top ? TXT.topFloor : m && m.jam ? fill(TXT.jamHit, { k }) : up ? fill(k === 1 ? TXT.upOne : TXT.upFor, { k }) : fill(TXT.noUp, { f: f0 }))}</b><span class="mean">${esc(top ? TXT.topSub : up ? standing(V) : standing(V).replace(/^\S+ \d+\. /, ''))}</span></div></div></div>`);
+    const G = V.game || {}, m = moves.find((x) => x.pid === V.me), k = m ? m.to - m.from : 0, top = maxed(m), up = k > 0 || top, gone = moves.filter((x) => x.pid !== V.me && x.to > x.from), most1 = Math.max(0, ...gone.map((x) => x.to - x.from)), ahead = gone.filter((x) => x.to - x.from === most1);
+    let why = '', what = ''; // the reason, then the number. Both come from the real moves
+    if (up) { why = m.jam ? TXT.whyJam : m.by === 'stairs' ? TXT.whyStairs : m.by === 'lift' ? TXT.whyLift : G.mode === 'teams' ? TXT.whyTeam : G.mode !== 'one' ? TXT.whyWon : G.type === 'fart' ? (G.one === V.me ? TXT.whyFooled : TXT.whyCaught) : G.one === V.me ? TXT.whyHid : TXT.whyDodge; what = top ? TXT.topFloor : m.jam ? fill(TXT.jamHit, { k }) : fill(k === 1 ? TXT.upOne : TXT.upFor, { k }); }
+    else if (m) { why = TXT.whyFull; what = gone.length ? TXT.iStay : TXT.noneUp; }
+    else if (gone.length) { const by1 = ahead.every((x) => x.by === ahead[0].by) ? ahead[0].by : '', team = by1 === 'win' && G.mode === 'teams' && G.out.winTeam != null; why = fill({ win: TXT.theyWon, lift: TXT.theyLift, stairs: TXT.theyStairs }[by1] || TXT.theyUp, { n: team ? TEAMS[G.out.winTeam] : ahead.length > 2 ? `${nm(V, ahead[0].pid)} ${TXT.and} ${ahead.length - 1} ${TXT.more}` : listNames(ahead.map((x) => nm(V, x.pid))) }); what = fill(TXT.gained, { k: most1 }); }
+    else { why = moves.some((x) => x.by === 'stuck') ? TXT.whyFull : ''; what = TXT.noGain; }
+    // The block has its own floor numbers painted on it. The drawn ruler is only for phones without the 3D block.
+    mount('tower', `${bar(V, roundLed(V))}${has3d() ? '' : race(V, { moves: animate ? moves : null })}<i class="gap"></i><div class="dock"><div class="mine2 ${up ? 'good' : ''} ${animate ? '' : 'told'}">${head(bySeat(V, V.me), up ? 'cheer1' : '')}<div>${why ? `<span class="why">${esc(why)}</span>` : ''}<b class="big" data-fit="1">${esc(what)}</b><span class="mean">${esc(top ? TXT.topSub : standing(V))}</span></div></div></div>`);
     raceOn(r); if (!animate) { setPeople(V); show('tower', {}); return; }
     const by = new Set(moves.map((x) => x.by)); climb(V, r, moves); const most = Math.max(1, ...moves.map((x) => Math.abs(x.to - x.from))), room = Math.max(400, left(V) * 0.42), wait0 = Math.min(200 * pace, room * 0.2), stepMs = Math.min(170 * clamp(pace, 0.4, 1), room * 0.8 / most); raceGo(r, moves, wait0, stepMs);
     r.later(wait0 + stepMs * most + 120, () => { const x = $('.mine2'); if (x) x.classList.add('told'); sfx('pop'); });
