@@ -69,6 +69,12 @@ body{position:fixed;top:0;right:0;bottom:0;left:0;-webkit-user-select:none;user-
 #ui .clock{min-width:3.7em;padding:.36em .5em .4em}#ui .clock b{font-size:max(24px,1.75em);min-width:1.3em;text-align:center}
 #ui .clock.off{visibility:hidden}#ui .clock.warm b{color:#ff9c3c}
 #ui .clock.hot{background:linear-gradient(#ff4a3a,#b8130f);animation:throb .5s ease-in-out infinite alternate}#ui .clock.hot b{color:#fff}
+#ui .clock{position:relative}#ui .koel{position:absolute;top:calc(100% + .5em);right:.5em;z-index:4;width:max(52px,3.6em);height:max(52px,3.6em);transform-origin:50% 95%;animation:koelIn .3s cubic-bezier(.3,1.5,.5,1) both;pointer-events:none}#ui .koel svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
+#ui .koel.ko9{animation:koelCall .72s ease-in-out}#ui .koel .kj{transform-origin:78px 41px}#ui .koel.ko9 .kj{animation:koelJaw .72s ease-in-out}
+#ui .koel.sit{position:relative;top:0;right:0;align-self:flex-end;margin:-52px .9em -.95em 0;transform:scaleX(-1);animation:none;opacity:1}#ui.land .koel.sit{display:none}
+@keyframes koelIn{from{transform:translateY(-60%) scale(.3)}to{transform:none}}
+@keyframes koelCall{0%,100%{transform:none}25%{transform:rotate(-6deg) scale(1.04)}55%{transform:rotate(-20deg) scale(1.16)}}
+@keyframes koelJaw{0%,100%{transform:none}20%{transform:rotate(12deg)}55%{transform:rotate(32deg)}}
 #ui .clock.rank{visibility:visible}#ui .clock.rank b{font-size:max(19px,1.35em)}
 @keyframes throb{to{transform:scale(1.13) rotate(-2deg)}}
 #ui .led.code{padding:.7em .9em .75em;gap:.6em;border-radius:1.3em}#ui .led.code b{width:1.02em;height:1.1em;display:grid;place-items:center;font-size:3.7em;color:#ffc23c;border-radius:.16em;background:rgba(255,160,60,.09);animation:flick .5s calc(var(--i)*.09s) both}

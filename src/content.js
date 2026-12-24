@@ -6,11 +6,11 @@ export const TAGLINE = 'Race to the roof. Mini-games in the way.';
 // name: 12 letters or fewer, because it becomes the player's name when they do not type one.
 // The cast: people from the block. Archetypes by job and habit, never by race; skin tones are mixed on purpose.
 export const CHARS = {
-  auntie:  { name: 'Auntie',     tag: 'Queue first, ask what later',          color: '#e0457b', accent: '#ff7ab0' },
+  auntie:  { name: 'Auntie',     tag: 'Queue first, ask what later',          color: '#a64f76', accent: '#e08fb2' },
   uncle:   { name: 'Kopi Uncle', tag: 'Same table since 1987',                color: '#f4f1e6', accent: '#ffd23f' },
   nsboy:   { name: 'NS Boy',     tag: 'Can sleep standing up',                color: '#5d7a3e', accent: '#a4e05a' },
   rider:   { name: 'Rider',      tag: 'Knows every loading bay',              color: '#ff7a2f', accent: '#ff9f45' },
-  student: { name: 'School Kid', tag: 'Tuition at 5, piano at 7',             color: '#3f7fe0', accent: '#5cc8ff' },
+  student: { name: 'School Kid', tag: 'Tuition at 5, piano at 7',             color: '#2f5aa8', accent: '#5cc8ff' },
   office:  { name: 'Office Guy', tag: 'Still wearing the lanyard',            color: '#7c5cff', accent: '#c39bff' },
   makcik:  { name: 'Makcik',     tag: 'You have not eaten enough',            color: '#18a99a', accent: '#3fe0c8' },
   cyclist: { name: 'Bike Uncle', tag: 'Rode here from Changi, will tell you', color: '#e8302f', accent: '#ff5a4f' },
