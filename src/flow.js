@@ -4,7 +4,7 @@ import * as E from './engine.js';
 
 export const TIME = { // ms per phase
   opening: 21000, intro: 13500, introTwist: 4000, grace: 1800, step: 10000, stepOne: 15000, stepFart: 26000, open: 3800, openCracker: 4800, openFart: 5600,
-  results: 5400, prank: 7000, prankDone: 1900, lift: 10000, liftTeach: 7000, reveal: 6200, finaleIntro: 6500, finale: 45000, finaleTail: 9000,
+  results: 4000, prank: 7000, prankDone: 1900, lift: 8000, liftTeach: 6000, reveal: 5600, finaleIntro: 6500, finale: 45000, finaleTail: 9000,
 };
 
 export function createHost({ players, seed, edition, rounds, only, now, emit, live, pace = 1 }) {
@@ -46,7 +46,7 @@ export function createHost({ players, seed, edition, rounds, only, now, emit, li
     }
     if (ph === 'results') wait(T.results);
     if (ph === 'prank') { wait(T.prank); const b = E.P(S, S.prank.by); if (b.bot) at(lag(1500, 2800), () => act({ t: 'jam', pid: b.id, target: E.botJam(S, b.id, r) })); }
-    if (ph === 'lift') { const teach = S.round === 1 ? T.liftTeach : 0; wait(T.lift + teach); S.lift.who.map((id) => E.P(S, id)).filter((p) => p.bot).forEach((p) => at(teach + lag(1200, 5200), () => act({ t: 'choose', pid: p.id, pick: E.botLift(S, p.id, r) }))); }
+    if (ph === 'lift') { const teach = S.round === 1 ? T.liftTeach : 0; wait(T.lift + teach); S.lift.who.map((id) => E.P(S, id)).filter((p) => p.bot).forEach((p) => at(teach * 0.6 + lag(1200, 3200), () => act({ t: 'choose', pid: p.id, pick: E.botLift(S, p.id, r) }))); }
     if (ph === 'reveal') wait(T.reveal);
     if (ph === 'finale') { wait(T.finale); bots().forEach((p) => { const ms = E.botDash(S.finale.need[p.id], skill(p), r); p._ms = ms * pace; at(ms * pace, () => act({ t: 'submit', pid: p.id, ms, steps: S.finale.need[p.id] })); }); }
     if (ph === 'podium') wait(0);

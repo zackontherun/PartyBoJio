@@ -584,3 +584,5 @@ body{position:fixed;top:0;right:0;bottom:0;left:0;-webkit-user-select:none;user-
 /* team results: the floors won sit beside the face, not on it */
 #ui .shafts.tm .shaft .hd .up.one{left:104%;right:auto;bottom:auto;top:.5em;margin-left:.35em;font-size:max(14px,.9em)}
 #ui .shafts.tm .shaft.w .hd{margin-left:-1em}
+/* eight narrow columns: words such as HID IT and BOOM need smaller letters than the numbers */
+#ui .n7 .pts:not(:has(b)),#ui .n8 .pts:not(:has(b)){font-size:12px}

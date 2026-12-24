@@ -891,7 +891,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     const t0 = T * 0.05, rise = T * 0.13; sfx('doorsOpen'); sfx('drumroll', { v: 0.5 }); // the toys tumble out first, then the scores rise
     const born = Date.now(); r.frame(() => { const k = clamp((Date.now() - born - t0 * 0.4) / (t0 + rise)); const e = 1 - (1 - k) ** 3, box = $('.shafts'), up2 = (k < 1 ? 1 + 1.9 * (k - 1) ** 3 + 0.9 * (k - 1) ** 2 : 1).toFixed(4); if (box && box._k !== up2) { box._k = up2; box.style.setProperty('--k', up2); } $$('.pts b').forEach((b) => { const s = String(Math.round(b.dataset.n * e)); if (b.textContent !== s) b.textContent = s; }); });
     r.later(t0 + rise, () => { cur.classList.add('win'); sfx(O.winTeam != null && won ? 'teamWin' : won ? 'win' : 'lose'); sfx('ding'); if (won) { buzz([30, 40, 60]); confetti(); } guard(() => scene.fx('talk', { ms: 700, mood: won ? 'happy' : 'flat' })); });
-    r.later(T * 0.58, () => towerScene(V, r, O.moves, true));
+    // the climb itself waits for the lift: one race board per round, with everybody's moves on it
   };
   // the block as scoreboard: the toys and the heads on the strip climb together, then one line says where that leaves me
   function towerScene(V, r, moves, animate) {
@@ -973,15 +973,15 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
 
   // ---------- 6. the doors open ----------
   PHASE.reveal = async (V, r) => {
-    const L = V.lift, O = L.out, who = L.who, total = TIME.reveal * pace, rem = left(V);
-    const go = () => { music('tower'); towerScene(V, r, O.moves, true); };
-    if (!who.length) { setPeople(V); show('tower', {}); music('tower'); towerScene(V, r, [], false); return; }
-    if (rem < total * 0.45) { if (rem > 1100) go(); else towerScene(V, r, O.moves, false); return; }
-    setPeople(V, O.moves); show('lift', { spaces: L.spaces, who, chosen: who, me: V.me }); music('tense');
+    const L = V.lift, O = L.out, who = L.who, total = TIME.reveal * pace, rem = left(V), moves = [...((V.game && V.game.out && V.game.out.moves) || []), ...O.moves]; // the winners' climb and the lift ride together
+    const go = () => { music('tower'); towerScene(V, r, moves, true); };
+    if (!who.length) { setPeople(V); show('tower', {}); music('tower'); towerScene(V, r, moves, true); return; }
+    if (rem < total * 0.45) { if (rem > 1100) go(); else towerScene(V, r, moves, false); return; }
+    setPeople(V, moves); show('lift', { spaces: L.spaces, who, chosen: who, me: V.me }); music('tense');
     const stairs = who.filter((id) => !O.riders.includes(id)), n = Math.max(L.spaces, O.riders.length), slot = (i) => { const id = O.riders[i], extra = i >= L.spaces; return `<i class="slot ${extra ? 'extra' : ''}" style="--i:${i}">${id ? head(bySeat(V, id), id === V.me ? 'me' : '') + (n < 5 ? `<b>${esc(id === V.me ? TXT.you : nm(V, id))}</b>` : '') : ''}</i>`; };
     mount('reveal', `${bar(V, roundLed(V))}<i class="gap"></i><div class="dock"><div class="verdict"></div><div class="panel steel in"><span class="lbl">${ic('up')}${esc(TXT.wentIn)}<b class="cap">0/${L.spaces}</b></span><div class="row1 n${n}">${Array.from({ length: n }, (_, i) => slot(i)).join('')}</div></div><div class="took"><span class="lbl">${esc(TXT.tookStairs)}</span><div class="hs n${stairs.length}">${stairs.map((id) => (stairs.length < 4 ? named(V, id) : head(bySeat(V, id), id === V.me ? 'me' : ''))).join('') || `<span class="none">${esc(TXT.nobody)}</span>`}</div></div></div>`);
     // The times follow scene.fx('doors'): open at 0.44 s, riders jump in from 0.9 s, overload at 1.0 s, bang at 2.3 s.
-    const T = Math.min(rem, total), k = O.riders.length, f = Math.min(1, T / 6200), late = k * 90, D = Math.min(T * 0.72, k ? (O.ok ? 3900 : 4400) * f + late : 3300 * f);
+    const T = Math.min(rem, total), k = O.riders.length, f = Math.min(1, T / 5600), late = k * 90, D = Math.min(T * 0.72, k ? (O.ok ? 3900 : 4400) * f + late : 3300 * f);
     sfx('ding'); r.fx('doors', { riders: O.riders, ok: O.ok, spaces: L.spaces, moves: O.moves }, D); r.later(120 * f, () => { sfx('doorsOpen'); cur.classList.add('open'); }); if (k) r.later(300 * f, () => sfx('drumroll', { v: 0.5 }));
     for (let i = 0; i < k; i++) r.later(820 * f + i * 110, () => { const s = $$('.slot')[i], cap = $('.cap'); if (s) s.classList.add('on'); if (!cap) return; cap.textContent = `${i + 1}/${L.spaces}`; if (i >= L.spaces) { cap.classList.add('bad'); buzz(20); } sfx('pop', { rate: 1 + i * 0.1 }); });
     const payBet = (v) => { // what I guessed while I was watching

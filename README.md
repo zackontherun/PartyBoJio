@@ -9,7 +9,7 @@ There is a rooftop party tonight on floor 20 of Block 168, and everyone is late.
 ## How a game goes
 
 1. **Mini-game.** The winner climbs 3 floors. In team games, the winning side climbs 2.
-2. **Payback.** Whoever came last picks someone, and the lift stops at every floor for them.
+2. **Payback.** After every second mini-game, whoever came last picks someone, and the lift stops at every floor for them.
 3. **Stairs or lift.** Stairs are always 1 floor. The lift is 3 floors, but if too many squeeze in, nobody goes up.
 4. **Stairs Only.** After 7 mini-games, everyone races from their own floor to the roof. First up wins.
 

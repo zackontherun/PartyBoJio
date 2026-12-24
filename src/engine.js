@@ -22,6 +22,7 @@ export const GAMES = {
   fart:    { mode: 'one',   kind: 'steps', steps: 1 }, // someone farted in the lift: G.one is secret, everyone else knows one innocent person
 };
 export const GAME_IDS = Object.keys(GAMES);
+export const PAYBACK = 2;        // last place slows somebody down after every 2nd mini-game
 export const PACKETS = 3;        // firecracker game: packets on the table
 export const PLATES = [1, 2, 3]; // paiseh game: value of each plate
 
@@ -148,8 +149,8 @@ const ACTIONS = {
     results(S, ev);
   },
 
-  // results -> prank card for last place (or straight to the lift)
-  toPrank(S, a, ev) { if (S.phase !== 'results') return false; if (S.game.last && prankTargets(S).length) { S.prank = { by: S.game.last, target: null }; setPhase(S, 'prank'); ev.push({ e: 'prank', by: S.prank.by }); } else toLift(S, ev); },
+  // results -> prank card for last place, after every second mini-game (or straight to the lift)
+  toPrank(S, a, ev) { if (S.phase !== 'results') return false; if (S.round % PAYBACK === 0 && S.game.last && prankTargets(S).length) { S.prank = { by: S.game.last, target: null }; setPhase(S, 'prank'); ev.push({ e: 'prank', by: S.prank.by }); } else toLift(S, ev); },
   // last place presses every button in someone's lift
   jam(S, a, ev) { if (S.phase !== 'prank' || a.pid !== S.prank.by || S.prank.target || !prankTargets(S).includes(a.target)) return false; const t = P(S, a.target); t.jam = true; t.stats.jammed++; P(S, a.pid).stats.jams++; S.prank.target = a.target; ev.push({ e: 'jam', by: a.pid, target: a.target }); },
   toLift(S, a, ev) { if (S.phase !== 'prank') return false; toLift(S, ev); },
