@@ -88,7 +88,7 @@ export function createCore(ctx, dur, startAt) {
   c.press = (b, fn) => { c.on(b, 'pointerdown', (e) => { if (e.button > 0) return; e.preventDefault(); e.stopPropagation(); if (stopped || b.disabled) return; b.classList.add('dn'); pos(e); ripple(e.gx, e.gy); fn(e); }); const u = () => b.classList.remove('dn'); c.on(b, 'pointerup', u); c.on(b, 'pointercancel', u); c.on(b, 'pointerleave', u); };
 
   // ---------- scene and sound, never allowed to break the game ----------
-  let mute = false; c.update = (d) => { if (mute) return; if (!manual) guard('scene.update', () => scene.update(d)); else if (test.update) test.update(d); };
+  let mute = false; c.update = (d) => { if (mute) return; if (!manual) guard('scene.update', () => scene.update({ live: client.live, teams: (V.game || {}).teams, ...d })); else if (test.update) test.update(d); };
   c.fx = (n, d) => { if (test && test.fx) test.fx(n, d); if (manual) return; guard('scene.fx ' + n, () => { const r = scene.fx(n, d); if (r && r.catch) r.catch(() => {}); }); };
   c.project = (kind, id) => { if (manual) return null; const p = guard('scene.project', () => scene.project(kind, id)); return p && p.visible !== false && p.x === p.x && p.y === p.y ? { x: p.x - size.x, y: p.y - size.y } : null; };
   c.hit = (e) => (manual ? null : guard('scene.pick', () => scene.pick(e.clientX, e.clientY)) || null);
