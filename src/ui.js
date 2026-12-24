@@ -20,15 +20,15 @@ const TXT = {
   lead: 'You lead by {k}', leadTie: 'Tied for first', behind: '{k} behind {n}', wins: '{n} wins!', win2: '{n} win!', youWin: 'You win!', caught: '{n} got {k}!', nobodyHit: 'Everyone is safe!', fooled: '{n} fooled {k}!', gotOut: '{n} got caught!',
   passYou: 'You passed {n}!', passMe: '{n} passed you!', passUs: 'Your team is ahead!', passThem: '{n} is ahead!', us: 'Us', them: 'Them', go: 'Go!',
   // what winning is worth, from the engine's real numbers
-  stake: 'Win: up {k} floors', stakeTeam: 'Winning team: up {k} floors', stakeSafe: 'Stay safe: up {k} floors', stakeOne: 'Catch people: up {a} each', stakeOneX: 'Catch people: up {a} to {b} floors', stakeFart: 'Fool people: up {a} each. Catch them: up {k} floors', stakeFartX: 'Fool people: up {a} to {b}. Catch them: up {k} floors', stakeJam: 'Slow lift: a win is only {k} floor this time', stakeJams: 'Slow lift: a win is only {k} floors this time', stakeHead: 'Higher floor = head start',
+  stake: 'Win: up {k} floors', stakeTeam: 'Winning team: up {k} floors', stakeSafe: 'Stay safe: up {k} floors', stakeOne: 'Catch people: up {a} each', stakeOneX: 'Catch people: up {a} to {b} floors', stakeFart: 'Fool people: up {a} each. Catch them: up {k} floors', stakeFartX: 'Fool people: up {a} to {b}. Catch them: up {k} floors', stakeJam: 'Slow lift: your next win or lift ride is up {k} only', stakeHead: 'Higher floor = head start',
   // the opening and the host
   roof: ['Rooftop', 'party.', 'Tonight.'], here: 'You are here', whoSolo: 'You against {n} neighbours', whoRoom: 'Everyone on their own phone', hostName: 'Lift B', hostJob: 'Your host. Overworked.', cap1: 'Win a mini-game, go up 3 floors', cap2: 'Higher floor = head start', cap3: 'First to the roof wins', skip: 'Skip', skipped: 'Skipping',
   tw: { express: 'Express!', double: 'Double!' }, twSub: { express: 'Winners go up 2 extra floors', double: 'Every climb counts double' },
-  prankAsk: 'Who goes up only 1 floor next?', prankWait: '{n} came last and gets to slow somebody down.', prankTime: 'Payback!', prankHit: 'Slow lift for {n}!', prankMe: 'Slow lift for you!',
+  prankAsk: 'Who goes up only 1 floor next?', prankWait: '{n} came last and gets to slow somebody down.', prankTime: 'Payback!', prankHit: 'Slow lift for {n}!', prankMe: 'Slow lift for you!', prankDoes: 'Next win or lift ride: up {k} only',
   // one line under the winner: why, and how close
   vsYou: '{n} {a}, you {b}.', youVs: 'You {a}, {n} {b}.', close: 'So close.', far: 'Not even close.', teamWon: 'Your team won by {k}', teamLost: 'Your team lost by {k}', teamHair: 'Your team won by a hair', teamHairL: 'Your team lost by a hair', mineOf: '{n} (you)',
   bangHid: '{k} of {t} picked your packet', bangIn: 'It was in packet {a}. You picked {b}.', bangAt: 'It was in packet {a}. So did you.', fartOne: '{k} of {t} blamed the wrong person', fartNo: 'It was {n}. You blamed {m}.', fartNone: 'It was {n}. You blamed nobody.', fartYes: 'It was {n}. You knew.',
-  stairs: 'Stairs', lift: 'Lift', stairsSub: 'Always works', liftSub: 'Only if it fits', room: 'Room for {s}', jamYou: 'Slow lift: only up {k} this time', watchLift: 'You already went up. Watch them squeeze.',
+  stairs: 'Stairs', lift: 'Lift', stairsSub: 'Always works', liftSub: 'Only if it fits', room: 'Room for {s}', jamYou: 'Slow lift: a ride takes you up {k} only', watchLift: 'You already went up. Watch them squeeze.',
   teachQ: 'Stairs or lift?', teachUp: 'Up {k} floors', teachUp1: 'Up {k} floor', teachSt: 'Always', teachLf: 'Only if all fit', teachRisk: 'Too many squeeze in? Nobody goes up.', fit1: 'Fits 1', fullUp: 'Too full', 
   wentIn: 'In the lift', tookStairs: 'Took the stairs', nobody: 'Nobody', 
   caged: 'Friends can join on the website version',
@@ -733,7 +733,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     const G = V.game, tw = G.twist, jam = !!bySeat(V, id).jam, up = (n, j) => { if (n > 1 && j) n = 1; else if (tw === 'express') n += 2; return n * (tw === 'double' ? 2 : 1); };
     const fart = G.type === 'fart', one = G.mode === 'one' && G.one === id, x = tw === 'express', base = G.mode === 'ffa' ? 3 : one ? 3 : 2, k = up(base), mine = up(base, jam);
     const text = fart ? fill(x ? TXT.stakeFartX : TXT.stakeFart, { a: up(1), b: up(3), k: up(2) }) : G.mode === 'ffa' ? fill(TXT.stake, { k }) : G.mode === 'teams' ? fill(TXT.stakeTeam, { k }) : !one ? fill(TXT.stakeSafe, { k }) : fill(x ? TXT.stakeOneX : TXT.stakeOne, { a: up(1), b: k });
-    return { text, k, mine, jam: jam && mine < k ? fill(mine === 1 ? TXT.stakeJam : TXT.stakeJams, { k: mine }) : '' };
+    return { text, k, mine, jam: jam && mine < k ? fill(TXT.stakeJam, { k: mine }) : '' };
   };
   function hostBeat(V, r, spent, H, done) {
     const G = V.game, tw = G.twist, S = stakes(V), pool = Object.keys(EM).filter((g) => g !== 'dash' && g !== 'snow' && g !== G.type); let gone = false;
@@ -926,7 +926,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     runClock(r, () => (r.V.prank.target ? null : r.V.deadline), { tick: mine });
     const hit = (W) => { // it happens to a real person: fx('jam') is a 2.4 s close-up of the two of them
       const t = bySeat(W, W.prank.target), isMe = t.id === W.me; r.auto = null; r.acts = {}; r.off.splice(0).forEach((f) => guard(f));
-      mount('prank hit', `${bar(W)}<div class="ask1 ${isMe ? 'ouch' : ''}">${big(isMe ? TXT.prankMe : fill(TXT.prankHit, { n: t.name }), 'ask', 2, 'h2')}</div>${has3d() ? '' : `<div class="zap"><i class="zr"></i>${ZAP}</div><i class="gap"></i><div class="dock"><div class="hitp">${named(W, t.id, '', 'xl shake')}</div></div>`}`);
+      mount('prank hit', `${bar(W)}<div class="ask1 ${isMe ? 'ouch' : ''}">${big(isMe ? TXT.prankMe : fill(TXT.prankHit, { n: t.name }), 'ask', 2, 'h2')}<b class="does">${esc(fill(TXT.prankDoes, { k: W.game && W.game.twist === 'double' ? 2 : 1 }))}</b></div>${has3d() ? '' : `<div class="zap"><i class="zr"></i>${ZAP}</div><i class="gap"></i><div class="dock"><div class="hitp">${named(W, t.id, '', 'xl shake')}</div></div>`}`);
       const z = $('.zap'); if (z) r.frame(() => { const b = $('.hitp .hd'); if (!b) return; const c = b.getBoundingClientRect(); z.style.opacity = 1; z.style.transform = `translate(${(c.left + c.width / 2).toFixed(1)}px,${(c.top - 10).toFixed(1)}px)`; });
       setPeople(W); guard(() => scene.update(data(W))); r.fx('jam', { by, target: t.id }); if (!mine) sfx('buttonMash'); r.later(260, () => sfx(isMe ? 'crowdOoh' : 'crowdLaugh')); if (isMe) buzz([40, 30, 40, 30, 80]);
     };
