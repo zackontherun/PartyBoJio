@@ -45,7 +45,8 @@ export function dash(c) {
   c.every(200, late); paint();
   c.onTap((e, at) => tap(e.gx < c.w / 2 ? 0 : 1, at, e.gx, e.gy), 45);
 
-  function gap() { // one line: who is just ahead of you, or how far ahead you are
+  function gap() { // one line: who is level with you, who is just ahead of you, or how far ahead you are
+    const by = others.map((id) => ({ id, d: Math.abs(lit[id] - floor) })).sort((a, b) => a.d - b.d)[0]; if (by && by.d < 0.5) return [fillIn(w.tail, { n: c.name(by.id) }), true];
     let up = null, dn = null; for (const id of others) { const d = lit[id] - floor; if (d > 0) { if (!up || d < up.d) up = { id, d }; } else if (!dn || -d < dn.d) dn = { id, d: -d }; }
     if (up) { const k = Math.round(up.d); return [k < 1 ? fillIn(w.tail, { n: c.name(up.id) }) : fillIn(k === 1 ? w.behind1 : w.behind, { k, n: c.name(up.id) }), false]; }
     const k = dn ? Math.round(dn.d) : 0; return [w.first + (k ? ', ' + fillIn(k === 1 ? w.ahead1 : w.ahead, { k }) : ''), true];

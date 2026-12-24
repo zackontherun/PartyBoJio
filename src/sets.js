@@ -234,7 +234,7 @@ class Stage {
     this.world.position.set(sin(t * 47) * q * .16 + this.kick.x, sin(t * 53 + 1) * q * .16 + this.kick.y, this.kick.z); this.world.rotation.z = sin(t * 41 + 2) * q * .035;
     for (const f of this.ticks) f(dt, t);
   }
-  // "that's me": a bright ring on the ground in my colour, and for the first 3 seconds of play a small YOU arrow over my head. The same in every set.
+  // "that's me": a bright ring on the ground in my colour, and a YOU arrow over my head: big for the first 3 seconds, small after that. The same in every set.
   // get() -> {o: my Object3D, h: head height above it, r: ring radius, y: ground height in the set (null = under my feet), ring:false, up: extra arrow height}
   you(get) {
     const ring = this.halo(2, this.mine, 1, .74, .88), core = this.halo(2, '#ffffff', .85, .795, .815), w = new V3(), p = new V3(); ring.u.uFill.value = .2; ring.u.uSoft.value = .05; core.u.uSoft.value = .025; ring.renderOrder = 3; core.renderOrder = 4; ring.name = 'me-ring';
@@ -243,7 +243,7 @@ class Stage {
     this.youTick = (t) => {
       const q = get(); if (!q || !q.o) { ring.visible = core.visible = arrow.visible = false; return; } q.o.updateWorldMatrix(true, false); this.world.worldToLocal(q.o.getWorldPosition(p)); const vis = q.o.visible !== false, r = (q.r || .5) / .88, on = vis && q.ring !== false && !q.flat, b = 1 + .035 * sin(t * 5);
       ring.visible = core.visible = on; if (on) { ring.position.set(p.x, (q.y == null ? p.y : q.y) + .022, p.z + (q.z || 0)); core.position.copy(ring.position).y += .004; ring.scale.setScalar(r * b); core.scale.setScalar(r * b); }
-      const L = this.live, k = L > 0 && L < 3 ? min(E.back(clamp(L / .28)), clamp((3 - L) / .2)) : 0; arrow.visible = vis && k > .01 && !!this.cam; if (arrow.visible) { const cam = this.cam, d = max(.5, w.copy(p).sub(cam.position).dot(_w.set(0, 0, -1).applyQuaternion(cam.quaternion))), vh = 2 * d * Math.tan(cam.fov * PI / 360), z = min(vh * .092, vh * cam.aspect * .19); arrow.scale.setScalar(z * k); arrow.quaternion.copy(cam.quaternion); arrow.position.copy(p); arrow.position.y += (q.h || 1) + (q.up || 0) + z * (.42 + .1 * abs(sin(L * 5))); }
+      const L = this.live, k = L > 0 ? min(E.back(clamp(L / .28)), .62 + .38 * clamp((3 - L) / .2)) : 0, crowned = this.cr && this.cr.visible && this.rc && this.rc.lead === this.me.id ? .42 : 0; arrow.visible = vis && k > .01 && !!this.cam; if (arrow.visible) { const cam = this.cam, d = max(.5, w.copy(p).sub(cam.position).dot(_w.set(0, 0, -1).applyQuaternion(cam.quaternion))), vh = 2 * d * Math.tan(cam.fov * PI / 360), z = min(vh * .092, vh * cam.aspect * .19); arrow.scale.setScalar(z * k); arrow.quaternion.copy(cam.quaternion); arrow.position.copy(p); arrow.position.y += (q.h || 1) + (q.up || 0) + crowned + z * k * (.42 + .1 * abs(sin(L * 5))); }
     };
   }
   // ---- rivals and teams. The game may send d.live = {pid: 0..1} and d.teams = [[ids], [ids]]. Without them nobody is marked as leading or as a team, and everybody just plays along.

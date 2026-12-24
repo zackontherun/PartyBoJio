@@ -108,6 +108,7 @@ export const CSS = `
 .mg-trk .bar{position:absolute;left:0;right:0;top:11px;height:24px;border-radius:14px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink),inset 0 0 0 2px #ffffff26;overflow:hidden;background:linear-gradient(90deg,#ffd23f 0 9%,#4b3f8a 9% 60%,#38d6a8 60%)}
 .mg-trk .fill{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(#ffffffb0,#ffffff40)}
 .mg-trk .dr{position:absolute;left:60%;top:0;bottom:0;width:7px;margin-left:-4px;background:var(--ink)}
+.mg-trk .bar::after{content:'TRAIN';position:absolute;right:26px;top:1px;font-family:var(--dsp);font-size:13px;line-height:17px;letter-spacing:.06em;color:#0f4f3f}
 .mg-trk.hot .bar{animation:mg-hot .23s steps(2,jump-none) infinite}
 .mg-trk u{position:absolute;left:-9px;top:14px;width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);background:var(--pc)}
 .mg-trk .fc{position:absolute;left:-23px;top:0;will-change:transform}

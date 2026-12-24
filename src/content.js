@@ -38,7 +38,7 @@ export const GAMES = {
   mrt:     { name: 'Peak Hour',       rule: 'Let people out first, then tap fast to squeeze in.',          how: 'Wait, then tap fast' },
   seat:    { name: 'Shift a Bit',     rule: 'Hold to lean away, let go at the top to bump.',               how: 'Hold, then let go' },
   paiseh:  { name: 'No, You Take',    rule: 'Be the only one to grab the last piece.',                     how: 'Grab or be polite' },
-  cracker: { name: 'Trust Me',        rule: 'One player hides the firecracker, the rest avoid it.',       how: 'Pick a packet',
+  cracker: { name: 'Trust Me',        rule: 'One player hides the firecracker, the rest avoid it.',       how: 'Pick one',
              xmas: { how: 'Pick a present' } },
   fart:    { name: 'Not Me',          rule: 'Someone farted in the lift. Work out who, then vote.',        how: 'Talk, then vote' },
   dash:    { name: 'Stairs Only',     rule: 'Race to the roof by tapping the side that is clear.',         how: 'Tap left or right' },
@@ -124,7 +124,8 @@ export const HOST = {
   rule3: ['Then you race to the roof. First one up wins.', 'Then race to the roof. First one wins. I rest.', 'Then a race to the roof. Higher floor, head start.'],
 
   round: ['Mini-game {k} of {t}. Level 9 already complained.', 'Mini-game {k} of {t}. One of you won\'t read the card.', '{k} of {t}. Lift A would\'ve broken down by now.', 'Someone scratched my door. Also, mini-game {k} of {t}.',
-    'Mini-game {k} of {t}. Level 4 is watering plants again.', 'Mini-game {k} of {t}. Somebody\'s sofa needs me at 10.', 'Mini-game {k} of {t}. I\'m not nervous for you.'],
+    'Mini-game {k} of {t}. Level 4 is watering plants again.', 'Mini-game {k} of {t}. Somebody\'s sofa needs me at 10.', 'Mini-game {k} of {t}. I\'m not nervous for you.', 'Mini-game {k} of {t}. Someone is holding my door for a cousin.', '{k} of {t}. Please finish chewing first.',
+    'Mini-game {k} of {t}. Level 12 pressed me and walked away.', '{k} of {t}. Your uncle says he used to be good at this.', 'Mini-game {k} of {t}. I smell durian. Nobody move.', '{k} of {t}. The loser carries the oranges.'],
   last: ['Last one. Really last, not karaoke last.', 'Last mini-game. After this you\'re on your own.', 'Last one. If you\'ve been saving energy, for what?', 'Last one. Then everybody says bye for an hour.',
     'Last mini-game. I won\'t say I\'ll miss this.', 'Last mini-game. Whoever\'s losing just sat up.'],
 

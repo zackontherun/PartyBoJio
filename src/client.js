@@ -5,7 +5,8 @@ import { netFor, NET_VER } from './net.js';
 import { CHAR_IDS } from './content.js';
 
 const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ';
-const BOT_NAMES = ['Boon', 'Siti', 'Ravi', 'Mei', 'Hakim', 'Priya', 'Wei Jie', 'Farah', 'Desmond', 'Nurul'];
+// Bots take a name that suits who they are playing. Every list has two, in case a guest already uses one.
+const BOT_NAMES = { auntie: ['Mei', 'Doris'], uncle: ['Boon', 'Raju'], nsboy: ['Wei Jie', 'Hafiz'], rider: ['Priya', 'Suri'], student: ['Xin Yi', 'Hui Min'], office: ['Ravi', 'Arjun'], makcik: ['Siti', 'Nurul'], cyclist: ['Hakim', 'Desmond'] };
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const clean = (s, d) => String(s || '').replace(/[<>&"']/g, '').trim().slice(0, 12) || d;
 
@@ -46,9 +47,9 @@ export function createClient(opts = {}) {
     run(fill([{ id: 'p0', name: clean(name, 'You'), char }], 1 + bots, level), edition, o);
   };
   function fill(list, n, level) { // adds bots with characters and names nobody else has
-    const out = list.slice(), chars = CHAR_IDS.filter((x) => !out.some((p) => p.char === x)), names = BOT_NAMES.filter((x) => !out.some((p) => p.name === x)).sort(() => Math.random() - 0.5);
+    const out = list.slice(), chars = CHAR_IDS.filter((x) => !out.some((p) => p.char === x)), nameFor = (ch) => (BOT_NAMES[ch] || []).filter((x) => !out.some((p) => p.name.toLowerCase() === x.toLowerCase())).sort(() => Math.random() - 0.5)[0] || 'Bot';
     chars.sort(() => Math.random() - 0.5);
-    while (out.length < Math.min(E.MAX_SEATS, Math.max(E.MIN_SEATS, n))) out.push({ id: 'b' + out.length, name: names.pop() || 'Bot', char: chars.pop() || CHAR_IDS[0], bot: level });
+    while (out.length < Math.min(E.MAX_SEATS, Math.max(E.MIN_SEATS, n))) { const ch = chars.pop() || CHAR_IDS[0]; out.push({ id: 'b' + out.length, name: nameFor(ch), char: ch, bot: level }); }
     return out;
   }
 
