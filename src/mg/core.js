@@ -2,7 +2,7 @@
 import { CHARS } from '../content.js';
 import { useCSS } from './css.js';
 import { ICON } from './icons.js';
-import { W } from './words.js';
+import { W, fillIn, pickOf } from './words.js';
 
 export const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 export const lerp = (a, b, t) => a + (b - a) * t;
@@ -10,6 +10,7 @@ export const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 export const esc = (s) => String(s == null ? '' : s).replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' }[c]));
 export const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 export const COL = { ink: '#1a1038', cream: '#fff6e0', coral: '#ff6b57', mint: '#38d6a8', mango: '#ffb52e', sky: '#5cc8ff', gold: '#ffd23f', red: '#ff4a3d', white: '#ffffff' };
+const TIMEUP = 270; // ms that TIME! stands alone; by then the last live scores have come in
 const GRACE = 1100; // ms kept free before V.deadline so the score reaches the host in time
 
 /* ctx.test (lab only): { manual:true } = no frames, no DOM effects; the lab moves the clock with core.run(t). */
@@ -47,7 +48,7 @@ export function createCore(ctx, dur, startAt) {
 
   // ---------- DOM ----------
   const freeCSS = useCSS();
-  const el = document.createElement('div'); el.className = 'mg'; el.setAttribute('role', 'application');
+  const el = document.createElement('div'); el.className = 'mg' + (dur ? ' mg-sk' : ''); el.setAttribute('role', 'application');
   const mine = V.players.find((p) => p.id === me) || V.players[0];
   el.style.setProperty('--me', (CHARS[mine.char] || {}).accent || COL.gold);
   el.innerHTML = '<div class="mg-shk"><div class="mg-flash"></div><div class="mg-lay a"></div><canvas class="mg-cv"></canvas><div class="mg-lay b"></div></div>';
@@ -110,9 +111,9 @@ export function createCore(ctx, dur, startAt) {
   };
   const wordOff = () => { if (word) { word.d.remove(); word = null; } };
   c.word = (text, o = {}) => {
-    if (manual || !text) return; const { size: fs = 52, color = '#fff', rot = -4, hold = 520, rise = 30, sub = '', pri = 0 } = o;
+    if (manual || !text) return; const { size: fs = 52, color = '#fff', rot = -4, hold = 520, rise = 30, sub = '', pri = 0, subSize = 0 } = o;
     if (word && !word.d.isConnected) word = null; if (word && word.pri > pri) return; wordOff(); ribbonOff();
-    const d = c.add(`<div class="in">${c.txt(text, color, `font-size:${fs}px`)}${sub ? c.txt(sub, '#fff', `font-size:${Math.max(20, fs * 0.44).toFixed(0)}px`) : ''}</div>`, 'mg-w', c.top), box = d.firstChild;
+    const d = c.add(`<div class="in">${c.txt(text, color, `font-size:${fs}px`)}${sub ? c.txt(sub, '#fff', `font-size:${(subSize || Math.max(20, fs * 0.44)).toFixed(0)}px`) : ''}</div>`, 'mg-w', c.top), box = d.firstChild;
     const bw = (box.offsetWidth || String(text).length * fs * 0.7) + fs * 0.3, bh = (box.offsetHeight || fs) + fs * 0.24, fit = Math.min(1, (size.w - 16) / bw), z = c.zone(bw * fit, bh * fit), k = fit * z.k, x = clamp(z.x, Math.min((bw * k) / 2 + 6, size.w / 2), Math.max(size.w - (bw * k) / 2 - 6, size.w / 2)), y = z.y;
     word = { d, box, pri, at: c.t, fs }; const T = 230 + hold + 200, at = (dy, s, r) => `translate(${x}px,${y + dy}px) scale(${(s * k).toFixed(3)}) rotate(${r}deg)`, over = clamp((size.w - 6) / (bw * k), 1, 1.18);
     anim(d, [{ transform: at(10, 0.3, rot * 2), opacity: 0.2, easing: 'cubic-bezier(.2,.9,.3,1)' }, { transform: at(0, over, rot - 2), opacity: 1, offset: 95 / T, easing: 'ease-in-out' }, { transform: at(0, 0.95, rot + 1), offset: 165 / T, easing: 'ease-in-out' }, { transform: at(0, 1, rot), offset: 230 / T }, { transform: at(0, 1, rot), opacity: 1, offset: (230 + hold) / T, easing: 'ease-in' }, { transform: at(-rise, 0.85, rot), opacity: 0 }], { duration: T }, () => { d.remove(); if (word && word.d === d) word = null; });
@@ -148,10 +149,12 @@ export function createCore(ctx, dur, startAt) {
   c.pips = (n) => { const b = c.add(Array.from({ length: n }, () => '<i class="mg-pip"></i>').join(''), 'mg-pips', top); return (i, cls) => { [...b.children].forEach((x, j) => { if (j === i) { x.className = 'mg-pip ' + cls; if (cls !== 'now') c.squash(x, 1.5); } }); }; };
   // what to do with your finger; leaves after the first good touch, comes back if you go quiet
   let hintEl = null; c.hint = (s, icon = ICON.finger) => { if (hintEl) { hintEl.remove(); hintEl = null; } if (s && !manual) { hintEl = c.add(`<span class="mg-pill"><span style="width:30px;height:32px;display:inline-flex">${icon}</span>${esc(s)}</span>`, 'mg-hint', c.top); anim(hintEl.firstChild, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: 0.7 }, { transform: 'scale(1)' }], { duration: 320 }); } };
+  // cue: one line at the bottom that always says what to do right now. It stays until the game takes it away: a beginner never has to remember anything.
+  let cueEl = null, cueKey = ''; c.cue = (s, cls = '', icon = '') => { if (manual) return; const k = s ? s + cls : ''; if (k === cueKey) return; const pop = !cueKey || cls !== cueEl.dataset.k; cueKey = k; if (!s) { cueEl.remove(); cueEl = null; return; } if (hintEl) c.hint(null); if (!cueEl) cueEl = c.add('<span class="mg-pill"></span>', 'mg-cue', c.top); cueEl.dataset.k = cls; cueEl.className = 'mg-cue ' + cls; const p = cueEl.firstChild; p.innerHTML = icon + esc(s); if (pop) c.squash(p, 1.12); };
   // coach: the one-line hint plus a big hand that shows the move, right where the finger should go
   let hand = null, guide = null; const MOVES = { tap: [[0, 0, 1.12], [0, 0, 0.86], [0, 0, 1.12]], mash: [[0, 0, 1.14], [0, 6, 0.82], [0, 0, 1.14]], pull: [[0, -10, 1.1], [0, 92, 0.92], [0, 92, 1.2]], drag: [[-74, 0, 0.95], [74, 0, 0.95], [-74, 0, 0.95]], swipe: [[0, 80, 0.95], [0, -80, 0.95], [0, -80, 1.2]] };
   const coachOff = () => { quiet = c.t; if (hand) { hand.remove(); hand = null; } c.hint(null); };
-  const coachOn = () => { if (manual || !guide || hand) return; const p = guide.at(); if (!hintEl && guide.text && c.t > RIB + 900) c.hint(guide.text, guide.icon); if (!p) return; hand = c.add(`<div class="in">${ICON.finger}</div>`, 'mg-hand', c.top); hand.style.transform = `translate(${p.x}px,${p.y}px)`; if (guide.move === 'sync') { hand.firstChild.style.transition = 'transform .07s'; return; } if (guide.move === 'hold') { anim(hand.firstChild, [[0, 0, 1.2, 0], [0, 8, 0.8, 0.14], [-26, 14, 0.8, 0.72], [0, -34, 1.24, 0.84], [0, 0, 1.2, 1]].map(([x, y, s, o]) => ({ transform: `translate(${x}px,${y}px) scale(${s})`, offset: o, easing: 'ease-in-out' })), { duration: 1500, iterations: Infinity }); return; }
+  const coachOn = () => { if (manual || !guide || hand) return; const p = guide.at(); if (!hintEl && !cueEl && guide.text && c.t > RIB + 900) c.hint(guide.text, guide.icon); if (!p) return; hand = c.add(`<div class="in">${ICON.finger}</div>`, 'mg-hand', c.top); hand.style.transform = `translate(${p.x}px,${p.y}px)`; if (guide.move === 'sync') { hand.firstChild.style.transition = 'transform .07s'; return; } if (guide.move === 'hold') { anim(hand.firstChild, [[0, 0, 1.2, 0], [0, 8, 0.8, 0.14], [-26, 14, 0.8, 0.72], [0, -34, 1.24, 0.84], [0, 0, 1.2, 1]].map(([x, y, s, o]) => ({ transform: `translate(${x}px,${y}px) scale(${s})`, offset: o, easing: 'ease-in-out' })), { duration: 1500, iterations: Infinity }); return; }
     const m = MOVES[guide.move], fade = guide.move === 'pull' || guide.move === 'swipe'; anim(hand.firstChild, m.map(([x, y, s], i) => ({ transform: `translate(${x}px,${y}px) scale(${s})`, opacity: fade && i === 2 ? 0 : 1, offset: [0, fade ? 0.72 : 0.5, 1][i], easing: 'ease-in-out' })), { duration: guide.move === 'mash' ? 250 : guide.move === 'tap' ? 620 : guide.move === 'swipe' ? 760 : 1300, iterations: Infinity }); };
   c.coach = (move, at, icon, text = c.text.how) => { guide = { text, move, at, icon }; coachOn(); };
   c.coach.show = () => coachOn(); c.coach.off = () => { coachOff(); guide = null; }; // nothing left to do with your finger
@@ -181,13 +184,33 @@ export function createCore(ctx, dur, startAt) {
   c.submit = (a) => { if (sent) return false; sent = true; if (open()) client.send({ t: 'submit', ...a }); return true; };
   c.getScore = () => clamp(Math.round(c.score), 0, 1000);
   let game = null, lastLive = 0;
+  // Who did I beat? Live scores of other people can be half a second old, so a close call is only ever called when their real score is in; bots' bars and submitted scores are exact enough.
+  const LOOSE = 60, FIRM = 4;
+  c.verdict = () => {
+    const v = (client.V && open() && client.V) || V, F = W.fin, G = v.game, sc = (G && G.scores) || {}, L = client.live || {}, my = c.getScore(), rows = v.players.filter((p) => p.id !== me).map((p) => ({ id: p.id, n: p.name, s: sc[p.id] != null ? +sc[p.id] : Math.round((+L[p.id] || 0) * 1000), e: sc[p.id] != null ? 0 : p.bot ? FIRM : LOOSE })), pts = (k) => fillIn(k === 1 ? F.by1 : F.by, { k });
+    if (!G || !rows.length) return null;
+    if (G.teams) {
+      const mine = G.teams[0].includes(me) ? 0 : 1, of = (id) => rows.find((r) => r.id === id), avg = G.teams.map((t) => t.reduce((s, id) => s + (id === me ? my : (of(id) || { s: 0 }).s), 0) / t.length), err = G.teams.reduce((s, t) => s + t.reduce((q, id) => q + (id === me ? 0 : (of(id) || { e: LOOSE }).e), 0) / t.length, 0), d = avg[mine] - avg[1 - mine], k = Math.round(Math.abs(d));
+      if (Math.abs(d) <= err || k < 1) return { k: 'even', big: F.close, sub: F.teamEven };
+      return d > 0 ? { k: 'win', big: F.teamWin, sub: fillIn(F.teamBy, { k: pts(k) }) } : { k: k < 70 ? 'near' : 'lose', big: k < 70 ? F.close : F.teamLose, sub: k < 70 ? fillIn(F.lostBy, { k: pts(k) }) : F.teamNext };
+    }
+    rows.sort((a, b) => b.s - a.s); const up = rows.filter((r) => r.s > my), down = rows.filter((r) => r.s <= my), near = rows.find((r) => r.e && Math.abs(r.s - my) <= r.e);
+    if (near) return { k: 'even', big: F.close, sub: fillIn(F.even, { n: near.n }) };
+    const place = up.length + 1, big = W.dash.places[place - 1], a = up[up.length - 1], b = down[0];
+    if (place === 1) { const k = my - b.s; return { k: 'win', big, sub: k < 1 ? fillIn(F.tie, { n: b.n }) : b.e > FIRM ? fillIn(F.beat, { n: b.n }) : fillIn(k < 25 ? F.just : F.beatBy, { n: b.n, k: pts(k) }) }; }
+    const k = a.s - my; return { k: place === rows.length + 1 ? 'last' : 'mid', big, sub: a.e <= FIRM && k < 60 ? fillIn(F.behind, { n: a.n, k: pts(k) }) : fillIn(place === rows.length + 1 ? pickOf(F.last, hash(key)) : pickOf(F.away, hash(key) + place), { n: a.n }) };
+  };
+  function finale() { // TIME! for a heartbeat, then the name of the person you beat, or did not
+    const q = guard('verdict', c.verdict); if (!q || stopped) return; const win = q.k === 'win', col = win ? COL.gold : q.k === 'mid' || q.k === 'even' ? COL.mint : COL.coral;
+    c.word(q.big, { size: size.h < 521 ? 62 : 82, color: col, hold: 1700, rot: win ? -5 : -3, pri: 9, sub: q.sub, subSize: 30 }); c.shake(win ? 1.6 : 0.8); c.play(win ? 'crowdCheer' : q.k === 'mid' ? 'reveal' : 'crowdOoh', { v: 0.8 }); if (win) { c.flash(COL.gold, 0.5, 420); c.buzz([30, 40, 60]); c.burst(size.w / 2, size.h * 0.42, { n: 40, v: 720, size: 12, big: true }); }
+  }
   function end(still) { // time is up (or the page is going away)
     if (over) return; over = true;
     if (game && game.finish) guard('finish', () => game.finish());
     if (!dur || c.noScore) return; c.sendLive(1, true); const give = () => c.submit({ score: c.getScore() });
-    if (still === true || manual || document.hidden) { give(); return; } if (sent) { c.play('whistle', { v: 0.5 }); return; } // sent: finished early and only watching
+    if (still === true || manual || document.hidden) { give(); return; } if (sent) { c.play('whistle', { v: 0.5 }); finale(); return; } // sent: finished early and only watching
     // The end beat: TIME!, the score lands, everybody breathes. The score leaves half a second later, well inside the host's grace, because the last score ends the round at once.
-    coachOff(); guide = null; c.flash('#fff', 0.5, 320); c.shake(0.9); c.play('whistle'); c.word(W.time, { size: size.h < 521 ? 66 : 84, color: COL.coral, hold: 1500, rot: -4, pri: 9, sub: c.getScore() + ' ' + W.pts }); c.after(230, () => c.play('reveal', { v: 0.7 }));
+    coachOff(); guide = null; c.flash('#fff', 0.5, 320); c.shake(0.9); c.play('whistle'); c.word(W.time, { size: size.h < 521 ? 66 : 84, color: COL.coral, hold: 400, rot: -4, pri: 9 }); c.cue(null); c.after(TIMEUP, finale);
     setTimeout(give, Math.max(0, Math.min(620, (V.deadline - client.now()) * 0.34)));
   }
   c.end = end;
