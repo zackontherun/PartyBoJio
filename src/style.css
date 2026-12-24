@@ -572,7 +572,7 @@ body{position:fixed;top:0;right:0;bottom:0;left:0;-webkit-user-select:none;user-
 /* the tower: the reason stands over the number */
 #ui .mine2 .why{font-size:max(17px,1.2em)!important;line-height:1.15;padding:0!important;color:#fff;text-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ui .mine2 .big,#ui .mine2.good .big{line-height:1.08}#ui .mine2:not(.good) .big{color:#ffc9b8;font-size:1.85em}#ui .mine2 .mean{margin-top:.05em}
 
-#ui .does{display:block;width:fit-content;margin:.5em auto 0;background:#ff5a46;color:#fff;font-weight:400;font-size:max(17px,1.2em);line-height:1.15;text-align:center;border-radius:.8em;padding:.35em .8em .45em;box-shadow:0 0 0 .16em var(--ink)}
+#ui .does{display:block;width:fit-content;margin:.95em auto 0;background:#ff5a46;color:#fff;font-weight:400;font-size:max(17px,1.2em);line-height:1.15;text-align:center;border-radius:.8em;padding:.35em .8em .45em;box-shadow:0 0 0 .16em var(--ink)}
 
 /* people who are already up guess: two tickets, nothing like the stairs and lift buttons */
 #ui .betbox{background:#3b2a86;border-radius:1.6em;padding:.8em .9em 1em;box-shadow:0 0 0 .24em var(--ink),inset 0 0 0 .16em #8f7be0;pointer-events:auto}#ui .bq{text-align:center;margin-bottom:.7em}#ui .bq b{display:block;font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:max(22px,1.6em);line-height:1.05}#ui .bq span{display:block;font-size:max(16px,1.05em);line-height:1.2;color:#cfc4ff;margin-top:.15em}

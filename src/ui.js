@@ -854,11 +854,12 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
       $$('.rt').forEach((t, i) => { const z = size[i], x = Math.max(0, m[i] / most * z.w - z.c); move($('.rc', t), x); const u = $('u', t), k = `scaleX(${((x + z.c) / z.w).toFixed(3)})`; if (u._k !== k) { u._k = k; u.style.transform = k; } });
       const now = Math.abs(d) < 0.012 ? lead : Math.sign(d); if (now !== lead) { if (lead) shout(now > 0 ? TXT.passUs : fill(TXT.passThem, { n: TEAMS[1 - my] }), now > 0); lead = now; }
     };
+    const quietGame = !o.race && V.game && V.game.mode === 'one'; if (quietGame) box.classList.add('off'); // one against all: nobody has a place, so no line of faces
     r.hud = () => { at = 0; };
     r.frame(() => {
       if (Date.now() - at < 260) return; at = Date.now(); if (W0 !== innerWidth || !(o.teams ? size[0].w : size.w)) measure();
       const w = o.waits ? o.waits(r.V) : [], t = w.length && !w.includes(me) ? waiting(r.V, w) : '', s = t.length > 20 && w.length > 1 ? fill(TXT.wait, { n: w.length }) : t; // the slim line has room for about 20 letters
-      if (s !== was) { was = s; line1.hidden = !s; line1.textContent = s; box.classList.toggle('off', !!s); if (s) tag.className = 'ovt'; } if (!s) (o.teams ? teams : ranks)();
+      if (s !== was) { was = s; line1.hidden = !s; line1.textContent = s; box.classList.toggle('off', !!s || quietGame); if (s) tag.className = 'ovt'; } if (!s && !quietGame) (o.teams ? teams : ranks)();
     });
   }
 

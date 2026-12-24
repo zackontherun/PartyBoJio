@@ -423,7 +423,7 @@ function stink(P) { // the smell itself: a small, very pleased cloud
 }
 const wispMat = (uT) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT, uK: { value: 0 }, uC: { value: new THREE.Color('#a6e23c') } },
   vertexShader: 'attribute vec4 aB; varying vec2 vK; uniform float uT, uK; void main(){ float k = uv.y, g = aB.w; vec3 p = aB.xyz; float h = (.55 + .5 * fract(g * 3.7)) * (.35 + uK); p.y += k * h; float a = k * 8. - uT * 1.9 + g * 5.; p.x += sin(a) * .13 * (.25 + k) + (uv.x - .5) * (.15 * sin(3.1416 * pow(k, .7)) + .01); p.z += cos(a) * .06; vK = vec2(uv.x, k + g); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); vK.y = k; }',
-  fragmentShader: 'varying vec2 vK; uniform vec3 uC; uniform float uK; void main(){ float a = sin(3.1416 * vK.y) * smoothstep(0., .3, vK.x) * smoothstep(1., .7, vK.x); gl_FragColor = vec4(mix(uC, vec3(.9, 1., .5), smoothstep(.35, .6, vK.x) * .6), a * (.3 + .5 * uK)); #include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
+  fragmentShader: 'varying vec2 vK; uniform vec3 uC; uniform float uK; void main(){ float a = sin(3.1416 * vK.y) * smoothstep(0., .3, vK.x) * smoothstep(1., .7, vK.x); gl_FragColor = vec4(mix(uC, vec3(.9, 1., .5), smoothstep(.35, .6, vK.x) * .6), a * (.3 + .5 * uK));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
 
 function fart(ctx) {
   const S = new Stage(ctx, 'fart'), X = S.xmas, L = [], P = new Paint(), CW = 1.74, BZ = -1.45, FZ = 5.2, H = 4.05, n = clamp(S.players.length || 4, 1, 8), D = FZ - BZ;
