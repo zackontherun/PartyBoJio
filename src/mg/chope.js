@@ -1,7 +1,7 @@
 // Chope It: tap the table the moment it really frees up. Six turns on a fixed timetable, the same on every phone.
 import { rng } from '../engine.js';
 import { clamp, COL } from './core.js';
-import { W, pickOf } from './words.js';
+import { W, pickOf, fillIn } from './words.js';
 const TURNS = 6, FROM = 1900, WINDOW = 1500, REST = 240, UP = 620;
 
 export function plan(seed, dur) { // when each table fidgets and leaves
@@ -21,7 +21,7 @@ export function plan(seed, dur) { // when each table fidgets and leaves
 
 export function chope(c) {
   const P = plan(c.V.game.seed, c.dur), res = P.map(() => null), pay = 1000 / TURNS;
-  let seen = -1, said = {}, bubs = [], autoAt = null, combo = 0;
+  let seen = -1, said = {}, bubs = [], autoAt = null, combo = 0, won = false, was = {}, free = null;
   const pips = c.pips(TURNS);
   const spots = [[0.25, 0.42], [0.75, 0.42], [0.5, 0.62]]; // only used until the 3D set answers
   const where = (id) => c.project('table', id) || { x: spots[id][0] * c.w, y: spots[id][1] * c.h };
@@ -36,13 +36,22 @@ export function chope(c) {
     c.good(); bubs.forEach((b) => { if (b.id === id) b.d.remove(); }); const T = P[i];
     if (id !== T.table || at < T.leaveAt) {
       res[i] = { r: 'glare', id, at }; combo = 0; pips(i, 'x'); c.fx('glare', { id }); c.play('glare'); c.shake(1.1); c.flash(COL.red, 0.35); c.buzz([30, 40, 30]);
-      c.word(pickOf(W.chope.glare, T.say), { size: 46, color: COL.coral }); return;
+      const late = at >= T.leaveAt; c.word(late ? W.chope.wrong : pickOf(W.chope.glare, T.say), { size: 50, color: COL.coral, hold: 800, sub: late ? '' : W.chope.early, subSize: 26 }); return;
     }
     const ms = Math.round(at - T.leaveAt), q = clamp((WINDOW - ms) / 1250), n = Math.round(pay * q), g = ms <= 400 ? 'perfect' : ms <= 700 ? 'good' : ms <= 1100 ? 'ok' : 'slow';
     res[i] = { r: 'mine', id, at, ms }; combo = q > 0.5 ? combo + 1 : 0; pips(i, q > 0.8 ? 'a' : q > 0.4 ? 'b' : 'c');
-    c.fx('slam', { id, ms }); c.play('slam', { rate: 1 + combo * 0.05 }); if (g === 'perfect') c.play('crowdCheer', { v: 0.5 }); c.shake(g === 'perfect' ? 1.5 : 0.9); c.buzz(25);
+    won = true; c.cue(null); c.fx('slam', { id, ms }); c.play('slam', { rate: 1 + combo * 0.05 }); if (g === 'perfect') c.play('crowdCheer', { v: 0.5 }); c.shake(g === 'perfect' ? 1.5 : 0.9); c.buzz(25);
     c.word(pickOf(W.chope[g], T.say), { size: g === 'perfect' ? 60 : 50, color: g === 'perfect' ? COL.gold : g === 'good' ? COL.mint : '#fff' });
     c.burst(x, y, { n: g === 'perfect' ? 24 : 12, kind: g === 'perfect' ? 'star' : 'conf', colors: ['#fff', COL.gold, '#8fe0ff', COL.mint] }); c.ring(x, y, g === 'perfect' ? COL.gold : '#fff', 1.4); c.points(n);
+  }
+  function stolen(T) { // somebody else is sitting there now. Named only if a rival really did score while this table was free
+    const L = c.ctx.client.live || {}, [pid, up] = c.V.players.filter((p) => p.id !== c.me).map((p) => [p.id, (+L[p.id] || 0) - (was[p.id] || 0)]).sort((a, b) => b[1] - a[1])[0] || [], n = up > 0.02 ? c.name(pid) : '';
+    c.word(n ? fillIn(W.chope.stole, { n }) : pickOf(W.chope.lost, T.say), { size: 42, color: COL.coral, hold: 620, sub: W.chope.slowSub, subSize: 26 }); c.play('crowdOoh', { v: 0.7 }); c.flash(COL.red, 0.3); if (!n || c.manual) return;
+    const p = where(T.table), d = c.add(`<div class="in">${c.face(pid)}</div>`, 'mg-thief', c.lay); d.style.transform = `translate(${p.x}px,${p.y + 40}px)`; c.anim(d.firstChild, [{ transform: 'translateY(-120px) scale(.4)', opacity: 0 }, { transform: 'scale(1.25,.85)', opacity: 1, offset: 0.12 }, { transform: 'none', offset: 0.2 }, { transform: 'none', opacity: 1, offset: 0.88 }, { transform: 'scale(.4)', opacity: 0 }], { duration: 1150 }, () => d.remove());
+  }
+  function ring(T, on) { // a table that is really free: a green ring that closes as the chance goes. A fake never gets one
+    if (c.manual) return; if (!on) { if (free) { free.d.remove(); free = null; } return; } if (free) return;
+    const d = c.add(`<div class="in"><svg viewBox="-70 -70 140 140"><circle r="56" class="k"/><circle r="56" class="g" pathLength="100"/></svg>${c.txt(W.chope.tap, '#fff', 'font-size:30px')}</div>`, 'mg-free', c.lay); c.anim(d.firstChild, [{ transform: 'scale(1.7)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 160 }); free = { d, g: d.querySelector('.g') };
   }
   function bubble(id, text, ms, go) { // what the diner says; the body always tells the truth first
     if (c.manual || c.ribbon) return; bubs = bubs.filter((b) => b.d.isConnected); if (go) bubs.forEach((b) => b.d.remove()); else if (bubs.length) return; // one voice at a time, and the honest one wins
@@ -53,24 +62,27 @@ export function chope(c) {
 
   return {
     frame(t) {
-      if (!said.go) { said.go = 1; c.go(); c.coach('tap', () => { const n = turnAt(c.t), T = P[n]; if (n < 0 || res[n] || c.t < T.leaveAt + 120) return null; const p = where(T.table); return { x: p.x, y: p.y + 70 }; }); /* the hand only ever points at a table that is really free */ }
+      if (!said.go) { said.go = 1; c.go(); c.coach('tap', () => { const n = turnAt(c.t), T = P[n]; if (n < 0 || res[n] || c.t < T.leaveAt + 120) return null; const p = where(T.table); return { x: p.x + 30, y: p.y + 104 }; }); /* the hand only ever points at a table that is really free */ }
       const i = turnAt(t), tables = [0, 1, 2].map(() => ({ st: 'busy', t: 0 }));
       if (i >= 0) {
         const T = P[i], R = res[i];
-        if (seen !== i) { seen = i; if (!R) pips(i, 'now'); autoAt = null; }
+        if (seen !== i) { seen = i; if (!R) pips(i, 'now'); autoAt = null; was = { ...(c.ctx.client.live || {}) }; }
+        if (!won && c.auto == null && !c.ribbon) { const g = t >= T.leaveAt + 170 && t < T.end && !R, f = !g && T.fakes.some((q) => t > q.at + 170 && t < q.at + q.d); c.cue(R && R.r === 'glare' ? W.chope.cueEarly : g ? W.chope.cueGo : f ? W.chope.cueFake : W.chope.cueWait, R && R.r === 'glare' ? 'bad' : g ? 'go' : f ? 'warn' : ''); }
         for (const f of T.fakes) if (t >= f.at && t < f.at + f.d) { if (f.id !== T.table || t < T.leaveAt) tables[f.id] = { st: 'fake', t: (t - f.at) / f.d }; const k = 'f' + i + f.at; if (!said[k]) { said[k] = 1; c.play('fake', { v: 0.7, pan: (f.id === 0 ? -0.5 : f.id === 1 ? 0.5 : 0) }); if (i > 0) bubble(f.id, pickOf(i % 2 ? W.chope.tease : W.chope.chat, T.say + Math.round(f.at)), f.d + 420); } }
-        if (t >= T.leaveAt) {
+        if (t < T.leaveAt) ring(null, false); else {
           const el = t - T.leaveAt; tables[T.table] = el < UP ? { st: 'leaving', t: el / UP } : { st: 'free', t: clamp((el - UP) / (WINDOW - UP)) };
-          if (!said['l' + i] && el > 170 && !(R && R.r === 'mine')) { said['l' + i] = 1; if (i < 2 && c.auto == null && !res.some((q) => q && q.r === 'mine')) c.coach.show(); if (el < 900) { bubble(T.table, pickOf(W.chope.bye, T.say), 900, true); c.play('pop', { v: 0.6 }); } }
+          if (!said['l' + i] && el > 170 && !(R && R.r === 'mine')) { said['l' + i] = 1; if (c.auto == null && !res.some((q) => q && q.r === 'mine')) c.coach.show(); if (el < 900) { bubble(T.table, pickOf(W.chope.bye, T.say), 900, true); c.play('pop', { v: 0.6 }); } }
           if (R && R.r === 'mine') tables[T.table] = { st: 'mine', t: clamp((t - R.at) / 300) };
-          else if (t >= T.end) { tables[T.table] = { st: 'lost', t: clamp((t - T.end) / REST) }; if (!R) { res[i] = { r: 'lost' }; combo = 0; c.good(); pips(i, 'x'); c.word(pickOf(W.chope.lost, T.say), { size: 46, color: COL.coral }); c.play('crowdOoh', { v: 0.7 }); } }
+          else if (t >= T.end) { tables[T.table] = { st: 'lost', t: clamp((t - T.end) / REST) }; if (!R) { res[i] = { r: 'lost' }; combo = 0; c.good(); pips(i, 'x'); stolen(T); } }
+          const show = !R && el > 170 && t < T.end; ring(T, show); if (show) { const p = where(T.table); free.d.style.transform = `translate(${p.x.toFixed(1)}px,${(p.y + Math.min(76, c.h * 0.115)).toFixed(1)}px)`; free.g.style.strokeDashoffset = (100 * clamp((el - 170) / (WINDOW - 170))).toFixed(1); }
         }
         c.data = { tables, turn: i + 1, turns: TURNS };
         const s = c.auto; if (s != null && !R) { // the tester plays with human-like delay and mistakes
           if (autoAt == null) { const r = rng(c.V.game.seed + i * 77 + Math.round(s * 1000)); const slip = r() < 0.26 * (1 - s) && T.fakes.length; const f = T.fakes[0]; autoAt = slip ? [f.at + 260, f.id] : [T.leaveAt + 300 + (1 - s) * 700 + (r() - 0.5) * 260 * (1.25 - s), T.table]; }
           if (t >= autoAt[0]) { const p = where(autoAt[1]); slam(autoAt[1], autoAt[0], p.x, p.y + 30); }
         }
-      } else c.data = { tables, turn: 1, turns: TURNS };
+      } else ring(null, false);
+      if (i < 0) c.data = { tables, turn: 1, turns: TURNS };
       bubs = bubs.filter((b) => b.d.isConnected && (b.place(), true));
       c.update(c.data);
     },

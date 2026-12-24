@@ -15,7 +15,8 @@ export const CSS = `
 .mg-w{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity;z-index:5;isolation:isolate}
 .mg-w>.in{position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.04em;line-height:1}.mg-w .in .mg-t+.mg-t{margin-top:1px}
 /* the one small meter under the HUD */
-.mg-top{position:absolute;left:0;right:0;top:var(--mgtop,calc(92px + var(--sat)));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;isolation:isolate}
+.mg-top{position:absolute;left:0;right:0;top:var(--mgt,var(--mgtop,calc(92px + var(--sat))));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;isolation:isolate}
+.mg-sk{--mgt:max(var(--mgtop,92px),calc(108px + var(--sat)))}
 .mg-pips{display:flex;gap:7px;align-items:center}
 .mg-pip{width:20px;height:20px;border-radius:50%;background:#1a103899;border:3px solid var(--ink);box-shadow:inset 0 0 0 2px #ffffff38;transition:background .15s}
 .mg-pip.now{background:#fff;animation:mg-bob .7s ease-in-out infinite}
@@ -25,6 +26,9 @@ export const CSS = `
 .mg-pill{display:inline-flex;align-items:center;gap:9px;padding:10px 18px 11px;border-radius:22px;background:var(--cream);color:#2a1a55;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:19px;font-weight:900;white-space:nowrap;line-height:1.1}
 .mg-hint{position:absolute;left:12px;right:12px;display:flex;justify-content:center;bottom:calc(16px + var(--sab));pointer-events:none;z-index:4;animation:mg-hint .9s ease-in-out infinite}
 @keyframes mg-hint{0%,100%{margin-bottom:0}50%{margin-bottom:9px}}
+.mg-cue{position:absolute;left:10px;right:10px;display:flex;justify-content:center;bottom:calc(16px + var(--sab));pointer-events:none;z-index:4}
+.mg-cue .mg-pill{font-size:21px;padding:11px 18px 12px;text-align:center;gap:8px;transition:background .12s}.mg-cue .mg-face{width:38px;height:38px;margin:-5px 0;flex:none;box-shadow:none}
+.mg-cue.go .mg-pill{background:var(--mint);color:#0c2b24;font-size:26px;animation:mg-tap .3s ease-in-out infinite}.mg-cue.warn .mg-pill{background:var(--mango)}.mg-cue.bad .mg-pill{background:var(--coral);color:#2a0a08}
 .mg-go{position:absolute;left:0;right:0;height:0;display:flex;justify-content:center;align-items:center;pointer-events:none;z-index:7}
 .mg-go .gx{position:relative;display:flex;flex-direction:column;align-items:center;will-change:transform}
 .mg-go .rib{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:112vw;padding:15px 6vw 17px;background:var(--cream);color:#24154f;border-top:5px solid var(--ink);border-bottom:5px solid var(--ink);box-shadow:inset 0 8px 0 var(--hue),inset 0 -8px 0 var(--hue),0 8px 0 #1a103866}
@@ -38,6 +42,10 @@ export const CSS = `
 .mg-bub span{display:block;position:relative;font-size:17px;line-height:1.1;padding:9px 13px 10px;border-radius:18px;background:#fff;color:#2a1a55;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);white-space:nowrap;transform-origin:50% 120%}
 .mg-bub span::after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
 .mg-bub.go span{background:var(--mint);color:#0c2b24;font-size:21px}
+/* chope: the free table, and whoever got there first */
+.mg-free,.mg-thief{position:absolute;left:0;top:0;pointer-events:none}.mg-free .in{position:absolute;left:-70px;top:-70px;width:140px;height:140px;display:grid;place-items:center;isolation:isolate}
+.mg-free svg{position:absolute;inset:0;transform:rotate(-90deg)}.mg-free circle{fill:none;stroke:var(--ink);stroke-width:20}.mg-free .g{stroke:var(--mint);stroke-width:12;stroke-dasharray:100}.mg-free .mg-t{animation:mg-tap .3s ease-in-out infinite}
+.mg-thief .in{position:absolute;left:-39px;top:-39px}.mg-thief .mg-face{width:78px;height:78px;border-width:4px}
 /* meters */
 .mg-meter{position:relative;height:26px;border-radius:16px;background:#1a1038cc;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink),inset 0 0 0 2px #ffffff26;overflow:hidden}
 .mg-meter i{position:absolute;inset:3px;border-radius:10px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(#ffe48a,var(--mango))}
@@ -72,6 +80,9 @@ export const CSS = `
 .mg-tbar.hot i{background:linear-gradient(90deg,var(--coral),var(--mango))}
 .mg-boss{position:absolute;left:0;top:0;pointer-events:none}.mg-boss>div{transform:translate(-50%,-100%);width:max-content}
 .mg-tally{padding:12px 12px 20px}.mg-tally .mg-faces{gap:20px 7px;padding:8px 0 2px}.mg-tally .mg-face{width:32px;height:32px}.mg-tally .hd{width:24px;height:22px;right:-11px;top:-12px}.mg-tally .ct{font-size:15px;min-width:22px;height:21px;line-height:14px;bottom:-14px}
+/* trust me: who did it, how many fell for it */
+.mg-got{bottom:calc(10px + var(--sab));flex-direction:row;gap:12px;padding:8px 14px 9px;text-align:left;width:min(94vw,420px)}.mg-got .mg-face{width:64px;height:64px;flex:none;border-width:4px}.mg-got b{font-family:var(--dsp);font-size:25px;line-height:1.05;display:block}.mg-got small{display:block;font-size:16px;line-height:1.2;color:#d9ccff;margin-top:4px}
+.mg-lab .mg-face.soot{filter:brightness(.55) saturate(.35)}
 /* packet labels, claim bubble */
 .mg-lab{position:absolute;left:0;top:0;pointer-events:none;isolation:isolate;transition:opacity .2s}
 .mg-lab.dim .mg-t{opacity:.5}
@@ -80,7 +91,7 @@ export const CSS = `
 .mg-say em{font-style:normal;color:#e2402a;font-size:29px;display:block;margin-top:2px}
 .mg-say::after{content:"";position:absolute;left:50%;bottom:-20px;margin-left:-13px;border:13px solid transparent;border-top-color:var(--ink);border-bottom:0}
 /* yusheng sign */
-.mg-sign{position:absolute;left:50%;top:calc(var(--mgtop,calc(92px + var(--sat))) + 8px);transform:translateX(-50%);pointer-events:none;z-index:4}
+.mg-sign{position:absolute;left:50%;top:calc(var(--mgt,var(--mgtop,calc(92px + var(--sat)))) + 4px);transform:translateX(-50%);pointer-events:none;z-index:4}
 .mg-sign>div{border-radius:34px;border:5px solid var(--ink);padding:10px 34px 16px;box-shadow:0 8px 0 var(--ink),inset 0 4px 0 #ffffff59,inset 0 -8px 0 #0000001f;min-width:250px;text-align:center;background:linear-gradient(var(--b1),var(--b2));isolation:isolate}
 .mg-hint .mg-pill{white-space:normal}
 .mg-sign .mg-t{font-size:min(62px,15vw)}
@@ -88,7 +99,7 @@ export const CSS = `
 .mg-sign.wait .mg-tbar i{background:#fff}
 .mg-small{position:absolute;left:14px;bottom:calc(20px + var(--sab));height:64px;border-radius:24px;font-size:19px;--b1:#b58cff;--b2:#7d4ff0;--b3:#5a31c4;z-index:6}
 /* mrt: hot sign, track to the train door, crowd pushing back */
-.mg-up .mg-hint{bottom:calc(92px + var(--sab))}.mg-up2 .mg-hint{bottom:calc(174px + var(--sab))}
+.mg-up .mg-hint{bottom:calc(92px + var(--sab))}.mg-up2 .mg-hint{bottom:calc(204px + var(--sab))}
 .mg-sign.hot>div{animation:mg-hot .23s steps(2,jump-none) infinite}.mg-sign.hot .mg-tbar i{background:#fff}
 @keyframes mg-hot{0%{filter:brightness(1)}100%{filter:brightness(1.25) saturate(1.3)}}
 .mg-sign.mash .mg-t{animation:mg-tap .24s ease-in-out infinite}
@@ -100,6 +111,12 @@ export const CSS = `
 .mg-trk.hot .bar{animation:mg-hot .23s steps(2,jump-none) infinite}
 .mg-trk u{position:absolute;left:-9px;top:14px;width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);background:var(--pc)}
 .mg-trk .fc{position:absolute;left:-23px;top:0;will-change:transform}
+/* teh: how full this cup is */
+.mg-cup{position:absolute;left:16px;right:16px;max-width:460px;margin:0 auto;bottom:calc(22px + var(--sab));height:44px;display:flex;align-items:center;gap:12px;pointer-events:none}.mg-cup .cp{isolation:isolate;flex:none}
+.mg-cup .tr{position:relative;flex:1;height:36px;border-radius:18px;border:4px solid var(--ink);background:#1a1038cc;box-shadow:0 4px 0 var(--ink);overflow:hidden}
+.mg-cup i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(#ffe9c4 0 28%,#e08a3c 28%)}.mg-cup u{position:absolute;right:0;top:0;bottom:0;width:12%;background:repeating-linear-gradient(45deg,#38d6a8 0 8px,#1fb386 8px 16px);opacity:.75}
+.mg-cup.hot .tr{animation:mg-hot .23s steps(2,jump-none) infinite;border-color:var(--gold,#ffd23f)}.mg-cup.out .tr{border-color:var(--coral)}
+.mg-up3 .mg-cue,.mg-up3 .mg-hint{bottom:calc(82px + var(--sab))}
 /* seat: the dial. straight up is the top of the swing */
 .mg-dial{transition:opacity .2s;position:absolute;left:50%;bottom:calc(10px + var(--sab));width:264px;height:144px;margin-left:-132px;pointer-events:none;transform:translateX(var(--wob,0px))}
 .mg-dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 0 #1a1038)}
@@ -110,6 +127,11 @@ export const CSS = `
 .mg-dial.on .nd i{background:var(--me)}
 .mg-dial .lb{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:29px;isolation:isolate}
 .mg-dial .lb.go .mg-t{--c:var(--me);font-size:33px}.mg-dial .lb.hot .mg-t{--c:#ff8a7a;font-size:33px}.mg-dial .lb.dim{opacity:.35}.mg-dial .lb.up .mg-t{--c:#d9ccff}
+/* the tag over the yellow zone */
+.mg-dial .tg{position:absolute;left:50%;bottom:calc(100% + 1px);transform:translateX(-50%);transition:opacity .2s}.mg-dial .tg span{display:block;position:relative;white-space:nowrap;font-size:20px;line-height:1.1;padding:7px 15px 8px;border-radius:16px;background:var(--cream);color:#24154f;border:3px solid var(--ink)}
+.mg-dial .tg span::after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-10px;border:10px solid transparent;border-top:12px solid var(--ink);border-bottom:0}
+.mg-dial .tg.low span{font-size:16px;padding:4px 11px 5px;background:#ffd23f}.mg-dial .tg.wait span{background:#d9ccff}.mg-dial .tg.bad span{background:#ff8a7a}.mg-dial .tg.go span{background:#ffd23f;font-family:var(--dsp);font-size:34px;padding:8px 20px 9px}
+.mg-dial.yel .hi{stroke:#fff3a8;stroke-width:44}
 /* dash: a floor sign, and two big buttons */
 .mg-floor{display:flex;flex-direction:column;align-items:center;gap:4px}
 .mg-floor .n{font-family:var(--dsp);font-size:42px;line-height:1;padding:7px 22px 9px;border-radius:22px;background:linear-gradient(#2b1014,#190709);color:#ffc23c;border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink),inset 0 0 0 2px #ffffff1f;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -155,12 +177,12 @@ export const CSS = `
 .mg-act.wait{filter:saturate(.35) brightness(.78)}.mg-act.done{--b1:#5a4b8c!important;--b2:#41336f!important;--b3:#2a1f52!important;transform:translateY(5px)}.mg-act.done .u{color:#d9ccff}
 .mg-act.hot{animation:mg-hint2 .55s ease-in-out infinite}@keyframes mg-hint2{50%{transform:scale(1.05)}}
 .mg-peek{position:absolute;right:10px;width:62px;height:62px;border-radius:50%;padding:0;min-height:0;--b1:#8f7bff;--b2:#5b3fd6;--b3:#3a249c;z-index:10;display:flex;align-items:center;justify-content:center}.mg-peek svg{width:40px;height:40px}
-.mg-out{padding:12px 14px 14px;gap:8px}
-.mg-out .ttl{font-size:23px;line-height:1.15;font-family:var(--dsp)}
-.mg-out .rw{display:flex;align-items:center;gap:10px;width:100%;background:#ffffff14;border-radius:18px;padding:8px 10px;min-height:58px}
-.mg-out .rw .l{flex:none;width:84px;font-size:17px;line-height:1.1;text-align:left}.mg-out .rw .mg-faces{flex:1;gap:4px;justify-content:flex-start;padding:4px 0}.mg-out .rw .mg-face{width:36px;height:36px;font-size:16px}
-.mg-out .rw .g{flex:none;font-family:var(--dsp);font-size:20px;color:#ffd23f;text-align:right;line-height:1}.mg-out .rw .g small{display:block;font-size:15px;color:#fff;font-weight:900}
-@media (max-height:520px){.mg-dial{left:auto;right:14px;margin:0;transform:translateX(var(--wob,0px)) scale(.86);transform-origin:100% 100%}.mg-up2 .mg-hint{bottom:calc(14px + var(--sab));justify-content:flex-start}.mg-choice{height:92px;flex-direction:row;gap:12px}.mg-choice svg{width:60px;height:56px}.mg-lock{padding:8px 14px 10px;bottom:calc(14px + var(--sab))}.mg-lock .ico{margin-top:-46px}
+.mg-out{padding:9px 10px 10px;gap:6px;width:min(94vw,420px)}.mg-lock.mg-out.low{bottom:calc(10px + var(--sab))}
+.mg-out .ttl{font-size:21px;line-height:1.1;font-family:var(--dsp)}
+.mg-out .rw{display:flex;align-items:center;gap:10px;width:100%;background:#ffffff14;border-radius:16px;padding:3px 10px;min-height:48px}
+.mg-out .rw .l{flex:none;width:58px;font-size:16px;line-height:1.05;text-align:left}.mg-out .rw .mg-faces{flex:1;gap:4px;justify-content:flex-start;padding:2px 0;flex-wrap:nowrap}.mg-out.tight .rw .mg-face+.mg-face{margin-left:-14px}.mg-out .rw .mg-face{width:36px;height:36px;font-size:16px}
+.mg-out .rw .g{flex:none;font-family:var(--dsp);font-size:17px;color:#ffd23f;text-align:right;line-height:1.05}.mg-out .rw .g small{display:block;font-size:15px;color:#fff;font-weight:900}
+@media (max-height:520px){.mg-sk{--mgt:var(--mgtop,92px)}.mg-dial{left:auto;right:14px;margin:0;transform:translateX(var(--wob,0px)) scale(.86);transform-origin:100% 100%}.mg-up2 .mg-hint{bottom:calc(14px + var(--sab));justify-content:flex-start}.mg-choice{height:92px;flex-direction:row;gap:12px}.mg-choice svg{width:60px;height:56px}.mg-lock{padding:8px 14px 10px;bottom:calc(14px + var(--sab))}.mg-lock .ico{margin-top:-46px}
 .mg-sign{transform:translateX(-50%) scale(.62);transform-origin:50% 0}.mg-hand .in{width:60px;height:69px}.mg-lane{height:84px;max-width:none}.mg-pad{height:78px;width:26%}.mg-pad .aw{width:70px;height:62px}.mg-pad .pl{width:46px;height:60px}.mg-floor{flex-direction:row}.mg-floor .n{font-size:28px;padding:4px 14px 5px}.mg-go .rib{padding:9px 6vw 10px}
 .mg-ask{left:auto;right:12px;margin:0;width:min(44vw,360px);bottom:10px}.mg-act{min-height:70px}.mg-ask .q{font-size:18px;padding:5px 12px 6px}.mg-sec{left:auto;right:12px;margin:0;width:min(46vw,380px);bottom:12px;padding:10px 14px 12px;gap:6px}.mg-sec .mg-face{width:60px;height:60px}.mg-sec b{font-size:21px}.mg-out{left:auto;right:12px;transform:none;width:min(48vw,400px)}.mg-out .rw{min-height:44px;padding:4px 10px}.mg-out .ttl{font-size:19px}}
 @media (max-width:350px){.mg-talk>div{font-size:18px;gap:7px;padding:7px 11px 8px 8px}.mg-talk .mg-face{width:38px;height:38px}.mg-tg .vc .mg-face{width:26px;height:26px}.mg-tg .vc .ck{width:24px;height:24px}.mg-tg .vc{height:26px}.mg-act .t{font-size:19px}.mg-act .u{font-size:14px}.mg-sec b{font-size:23px}.mg-ask .q{font-size:19px}.mg-tg .nm{font-size:13.5px;padding:3px 6px 4px}.mg-out .rw .l{width:70px;font-size:16px}}

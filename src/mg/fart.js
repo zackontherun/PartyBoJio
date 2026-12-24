@@ -3,12 +3,12 @@ import { rng } from '../engine.js';
 import { hash, esc, clamp, COL } from './core.js';
 import { ICON } from './icons.js';
 import { W, fillIn, pickOf } from './words.js';
-const SECRET = 3500, DRUM = 1350, CARD = 2500; // ms: the secret card is up; open to "it was Siti"; open to the result card. In step with the 3D lift: lights out, spotlight, then the culprit at 1.35 s
+const SECRET = 3500, DRUM = 1350, CARD = 3250; // ms: the secret card is up; open to "it was Siti"; open to the result card. In step with the 3D lift: lights out, spotlight, then the culprit at 1.35 s
 const SAY = 1900, SAY_FAST = 1000; // how long one speech bubble stays, and when more people are waiting to speak
 
 export function fart(c) {
   const w = W.fart, G = () => c.V.game, all = c.V.players.map((p) => p.id), others = all.filter((id) => id !== c.me), mine = !!G().mine, clue = (G().clue || {})[c.me];
-  let begun = false, sel = null, sentVouch = false, sentVote = false, seen = false, card = null, drawn = '', opened = null, spot = null, talking = null, heads = {}, everyone = false, sayT = 0;
+  let begun = false, sel = null, sentVouch = false, sentVote = false, seen = false, card = null, drawn = '', opened = null, spot = null, spotTo = 0, talking = null, heads = {}, everyone = false, sayT = 0;
   const shown = {}, queue = [], r = rng(G().seed ^ hash(c.me)), auto = { sayAt: 4300 + r() * 3500, voteAt: 9500 + r() * 4500, say: r() < 0.85 };
   const said = () => sentVouch || !!(G().says || {})[c.me], voted = () => sentVote || G().picks[c.me] != null, left = () => c.V.deadline - c.ctx.client.now();
   c.keep = () => Object.values(heads).map((h) => ({ x: h.x, y: h.y - 40, w: 80 }));
@@ -76,12 +76,12 @@ export function fart(c) {
     opened = o; sel = null; ask.style.display = eye.style.display = 'none'; secret(false); c.coach.off(); while (queue.length) { const q = queue.shift(); vouchTick(q.by, q.pick); } c.fx('open', { at: o.at, boom: o.boom, picks: o.picks, ms: late ? 0 : DRUM });
     if (!late) { c.play('drumroll'); c.word(w.drum, { size: 46, hold: DRUM - 500 }); }
     c.after(late ? 60 : DRUM, () => { // there they are
-      spot = o.at; const m = mid(o.at), nm = c.name(o.at); c.play('bagStuck'); c.play('crowdLaugh'); c.shake(1.6); c.buzz([60, 40, 90]); c.word(nm + '!', { size: 76, color: c.accent(o.at), hold: 3000, pri: 3 }); c.burst(m.x, m.y, { n: 18, kind: 'drop', colors: ['#b6e05a', '#8fc63a', '#e4ffb0'], v: 460, size: 15, up: 60, big: true }); layer.style.opacity = 0;
+      spot = o.at; spotTo = c.t + 420; const m = mid(o.at), nm = c.name(o.at); c.play('bagStuck'); c.play('crowdLaugh'); c.shake(1.6); c.buzz([60, 40, 90]); c.word(nm + '!', { size: 84, color: c.accent(o.at), hold: 3600, pri: 3, sub: w.did, subSize: 28 }); c.burst(m.x, m.y, { n: 18, kind: 'drop', colors: ['#b6e05a', '#8fc63a', '#e4ffb0'], v: 460, size: 15, up: 60, big: true }); layer.style.opacity = 0;
     });
     c.after(late ? 200 : CARD, () => {
       const k = o.boom.length, ok = others.concat(c.me).filter((id) => id !== o.at && !o.boom.includes(id)), one = o.at === c.me, fooled = o.boom.includes(c.me), faces = (l) => (l.length ? l.map((id) => c.face(id)).join('') : `<span style="font-size:18px">${esc(w.none)}</span>`);
-      const title = one ? fillIn(pickOf(w.meGot, Math.min(2, k)), { k }) : fooled ? fillIn(w.meFooled, { n: c.name(o.at) }) : w.meRight, win = one ? k > 0 : !fooled;
-      card = c.add(`<div class="ttl" style="color:${win ? '#ffe14d' : '#ffb3a6'}">${esc(title)}</div><div class="rw"><span class="l">${esc(w.fooled)}</span><div class="mg-faces">${faces(o.boom)}</div><span class="g">${k ? esc(floors(climb(Math.min(3, k)))) + `<small>${esc(c.name(o.at))}</small>` : `<small>${esc(c.name(o.at))}<br>${esc(w.stay)}</small>`}</span></div>${ok.length ? `<div class="rw"><span class="l">${esc(w.right)}</span><div class="mg-faces">${faces(ok)}</div><span class="g">${esc(floors(climb(2)))}</span></div>` : ''}`, 'mg-lock low mg-out', c.top);
+      const title = one ? fillIn(pickOf(w.meGot, Math.min(2, k)), { k }) : fooled ? fillIn(w.meFooled, { n: c.name(o.at) }) : w.meRight, win = one ? k > 0 : !fooled, tight = Math.max(k, ok.length) > 4 ? ' tight' : '';
+      card = c.add(`<div class="ttl" style="color:${win ? '#ffe14d' : '#ffb3a6'}">${esc(title)}</div><div class="rw"><span class="l">${esc(w.fooled)}</span><div class="mg-faces">${faces(o.boom)}</div><span class="g">${k ? esc(floors(climb(Math.min(3, k)))) + `<small>${esc(c.name(o.at))}</small>` : `<small>${esc(c.name(o.at))}<br>${esc(w.stay)}</small>`}</span></div>${ok.length ? `<div class="rw"><span class="l">${esc(w.right)}</span><div class="mg-faces">${faces(ok)}</div><span class="g">${esc(floors(climb(2)))}</span></div>` : ''}`, 'mg-lock low mg-out' + tight, c.top);
       c.anim(card, [{ opacity: 0, translate: '0 60px' }, { opacity: 1, translate: '0 0' }], { duration: 260 }); c.play(win ? 'crowdCheer' : 'crowdOoh', { v: 0.7 }); [...card.querySelectorAll('.mg-face')].forEach((f, i) => c.anim(f, [{ transform: 'scale(0)' }, { transform: 'scale(1.2)', offset: 0.7 }, { transform: 'none' }], { duration: 260, delay: 120 + i * 70, fill: 'backwards' })); if (win) c.burst(c.w / 2, c.h * 0.6, { n: 20, v: 560, big: true });
     });
   }
@@ -92,7 +92,7 @@ export function fart(c) {
       const g = G(), talk = !opened && t >= SECRET; place(); circle(null, t);
       if (talk && ask.style.display === 'none') { secret(false); ask.style.display = eye.style.display = ''; c.anim(ask, [{ transform: 'translateY(240px)' }, { transform: 'translateY(-10px)', offset: 0.7 }, { transform: 'none' }], { duration: 360 }); c.play('ding', { v: 0.6 }); if (c.auto == null) c.coach.show(); }
       if (talk) { paint(); eye.style.bottom = c.h > 520 ? ask.offsetHeight + 34 + 'px' : 'auto'; eye.style.top = c.h > 520 ? 'auto' : c.zoneTop() + 'px'; if (sel) circle(sel, t, c.accent(sel)); speak(t); }
-      if (opened) { speak(t); if (spot) circle(spot, t, COL.gold); }
+      if (opened) { speak(t); if (spot && t < spotTo) circle(spot, t, COL.gold); }
       if (talk && c.auto != null) { // the tester says what they know, then votes for somebody nobody vouched for
         const pool = (l) => l[Math.floor(r() * l.length)]; if (auto.say && t > auto.sayAt && !said()) { sel = mine ? pool(others) : clue; doSay(); }
         if (t > auto.voteAt && !voted()) { const ok = Object.values(g.says || {}), sus = others.filter((id) => id !== clue && !ok.includes(id)); sel = pool(sus.length ? sus : others.filter((id) => id !== clue)); doVote(); }
