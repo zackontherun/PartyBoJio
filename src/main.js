@@ -4,7 +4,7 @@ const q = new URLSearchParams(location.search), $ = (id) => document.getElementB
 const audio = createAudio(), scene = createScene($('gl'), { quality: q.get('q') || 'auto' }), client = createClient({ code: q.get('net') === 'local' ? q.get('host') : null });
 const fit = () => { const cs = getComputedStyle(document.documentElement), n = (v) => parseFloat(cs.getPropertyValue(v)) || 0; scene.resize(innerWidth, innerHeight, { top: n('--sat'), bottom: n('--sab') }); };
 addEventListener('resize', fit); addEventListener('orientationchange', () => [100, 400, 900].forEach((t) => setTimeout(fit, t))); fit();
-const unlock = () => audio.unlock(); ['pointerdown', 'touchend', 'keydown'].forEach((e) => addEventListener(e, unlock, { passive: true }));
+const unlock = () => audio.unlock(); ['touchend', 'click', 'keydown'] /* not on finger down: starting the sound there can hold up the tap */.forEach((e) => addEventListener(e, unlock, { passive: true }));
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 const ui = createUI({ root: $('ui'), gameRoot: $('game'), scene, audio, client });
 window.__htl = { client, scene, audio, ui, E };

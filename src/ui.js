@@ -7,7 +7,7 @@ import { TIME } from './flow.js';
 
 // ---------- every label the UI adds itself. Longer jokes live in content.js. No em dashes. ----------
 const TXT = {
-  play: 'Play now', host: 'Host a room', join: 'Join a room', xmas: 'Christmas', cny: 'CNY', help: 'How to play', sound: 'Sound',
+  play: 'Play now', noStart: 'Could not start. Tap Play again', host: 'Host a room', join: 'Join a room', xmas: 'Christmas', cny: 'CNY', help: 'How to play', sound: 'Sound',
   who: 'Who are you?', name: 'Your name', okMe: "That's me", change: 'Change character', taken: 'Taken', done: 'Done',
   code: 'Room code', share: 'Share link', copied: 'Link copied!', shareMsg: `Come play ${TITLE} with me!`, start: 'Start', startBots: 'Start with bots', 
   waitHost: 'Waiting for {n} to start', opening: 'Opening a room', finding: 'Finding room {c}', typeCode: 'Type the room code',
@@ -364,11 +364,17 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
   document.addEventListener('touchstart', () => {}, { passive: true }); // lets :active work on iPhone
 
   // every button carries data-a="name"; the open dialog answers first, then the screen
-  root.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-a]'); if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true') return;
+  // Fingers act when they lift, without waiting for the click: a busy phone can drop the click after a slow tap. Mouse and keyboard still use it.
+  const press = (b) => {
+    if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true') return;
     const f = (dialog && dialog.acts[b.dataset.a]) || (!dialog && run.acts[b.dataset.a]) || common[b.dataset.a]; if (!f) return;
     if (b.dataset.s !== '') sfx(b.dataset.s || 'tap'); buzz(8); f(b.dataset.v, b);
-  });
+  };
+  let finger = null, lifted = 0;
+  root.addEventListener('touchstart', (e) => { const t = e.changedTouches[0], b = e.target.closest('[data-a]'); finger = b && e.touches.length === 1 ? { b, x: t.clientX, y: t.clientY } : null; }, { passive: true });
+  root.addEventListener('touchcancel', () => { finger = null; }, { passive: true });
+  root.addEventListener('touchend', (e) => { const f = finger, t = e.changedTouches[0]; finger = null; if (!f || !f.b.isConnected || Math.hypot(t.clientX - f.x, t.clientY - f.y) > 24) return; if (e.cancelable) e.preventDefault(); lifted = Date.now(); press(f.b); }, { passive: false });
+  root.addEventListener('click', (e) => { if (e.detail && Date.now() - lifted < 700) return; press(e.target.closest('[data-a]')); }); // never twice for one tap
   const common = { sound: () => { mem.muted = !mem.muted; save(); guard(() => audio.setMuted(mem.muted)); document.querySelectorAll('#ui [data-a=sound]').forEach((b) => { b.innerHTML = ic(mem.muted ? 'off' : 'on'); b.setAttribute('aria-pressed', String(!mem.muted)); }); }, leave: () => askLeave() };
   guard(() => audio.setMuted(mem.muted));
 
@@ -457,7 +463,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
       <div class="dock">${edSwitch(mem.ed)}${btn('play', TXT.play, 'xl mango', lamp('up'))}${CAGED ? `<p class="caged">${ic('group')}<span>${esc(TXT.caged)}</span></p>` : `<div class="row">${btn('host', TXT.host, 'mint')}${btn('join', TXT.join, 'sky')}</div>`}</div>`);
     r.acts = {
       me: () => pickMe(title), help, ed: (e) => { mem.ed = e; save(); setEdition(e); $$('.seg button').forEach((b) => { b.classList.toggle('on', b.dataset.v === e); b.setAttribute('aria-checked', String(b.dataset.v === e)); }); sfx('ding'); },
-      play: () => withMe(r.once(() => { raiseVeil([mem.char, ...CHAR_IDS.filter((c) => c !== mem.char).slice(0, 4)]); setTimeout(() => guard(() => client.solo({ ...profile(), edition: mem.ed, bots: 3 })), 220); })),
+      play: () => withMe(r.once(() => { raiseVeil([mem.char, ...CHAR_IDS.filter((c) => c !== mem.char).slice(0, 4)]); setTimeout(() => { try { client.solo({ ...profile(), edition: mem.ed, bots: 3 }); } catch (e) { console.error(e); dropVeil(); r.going = false; toast(`<b>${esc(TXT.noStart)}</b>`, 5000); } }, 220); })),
       host: () => withMe(host), join: () => withMe(() => (invited ? join(invited) : joinScreen())),
     };
   }

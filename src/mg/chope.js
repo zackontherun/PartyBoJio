@@ -27,12 +27,17 @@ export function chope(c) {
   const where = (id) => c.project('table', id) || { x: spots[id][0] * c.w, y: spots[id][1] * c.h };
   const turnAt = (t) => { for (let i = 0; i < TURNS; i++) if (t < P[i].end + REST) return t >= P[i].start ? i : -1; return -1; };
 
-  function tableAt(e) { // generous: what is under the finger, or else the nearest table
-    const h = c.hit(e); if (h && h.kind === 'table') return +h.id;
-    let best = -1, bd = Math.min(210, c.w * 0.42); for (let i = 0; i < 3; i++) { const p = where(i), d = Math.hypot(p.x - e.gx, (p.y + 34 - e.gy) * 0.8); if (d < bd) { bd = d; best = i; } } return best;
+  // Which table is under the finger, judged by what you see: each table owns its diner and its top. The 3D boxes are no use here, because the front
+  // diner's box hides the lower half of the back tables. The green ring always counts for the table it is drawn on.
+  const ringAt = (p) => ({ x: p.x, y: p.y + Math.min(76, c.h * 0.115) });
+  function tableAt(e, at) {
+    const i = turnAt(at), T = i < 0 ? null : P[i];
+    if (T && !res[i] && at >= T.leaveAt) { const q = ringAt(where(T.table)); if (Math.hypot(q.x - e.gx, q.y - e.gy) < 76) return T.table; }
+    const long = Math.min(92, c.h * 0.14); let best = -1, bd = Math.min(150, c.w * 0.36);
+    for (let k = 0; k < 3; k++) { const p = where(k), d = Math.hypot(p.x - e.gx, clamp(e.gy, p.y + 4, p.y + long) - e.gy); if (d < bd) { bd = d; best = k; } } return best;
   }
   function slam(id, at, x, y) {
-    const i = turnAt(at); if (i < 0 || res[i] || at < P[i].start + 180) return; // between turns: no harm done
+    const i = turnAt(at); if (i < 0 || res[i] || at < P[i].start + 480) return; // between turns, or just too late for the last table: no harm done
     c.good(); bubs.forEach((b) => { if (b.id === id) b.d.remove(); }); const T = P[i];
     if (id !== T.table || at < T.leaveAt) {
       res[i] = { r: 'glare', id, at }; combo = 0; pips(i, 'x'); c.fx('glare', { id }); c.play('glare'); c.shake(1.1); c.flash(COL.red, 0.35); c.buzz([30, 40, 30]);
@@ -58,7 +63,7 @@ export function chope(c) {
     const p = where(id), d = c.add(`<div><span>${text}</span></div>`, 'mg-bub' + (go ? ' go' : '')); const place = () => { const q = where(id), hw = d.firstChild.offsetWidth / 2 + 8; d.style.transform = `translate(${clamp(q.x, hw, c.w - hw)}px,${Math.max(q.y - Math.min(56, c.h * 0.062), c.zoneTop() + 40)}px)`; }; place(); // above the head: the body tells the truth, so it stays in view
     c.anim(d.querySelector('span'), [{ transform: 'scale(.2) rotate(-8deg)', opacity: 0 }, { transform: 'scale(1.12) rotate(3deg)', opacity: 1, offset: 0.16 }, { transform: 'scale(1)', offset: 0.26 }, { transform: 'scale(1)', opacity: 1, offset: 0.88 }, { transform: 'scale(.6)', opacity: 0 }], { duration: ms }, () => d.remove()); bubs.push({ d, id, place }); return p;
   }
-  c.onTap((e, at) => { const id = tableAt(e); if (id >= 0) slam(id, at, e.gx, e.gy); });
+  c.onTap((e, at) => { const i = turnAt(at); if (free && i >= 0 && !res[i]) at = Math.max(at, P[i].leaveAt + 1); /* the ring is on the screen, so it cannot be too early */ const id = tableAt(e, at); if (id >= 0) slam(id, at, e.gx, e.gy); });
 
   return {
     frame(t) {
@@ -74,7 +79,7 @@ export function chope(c) {
           if (!said['l' + i] && el > 170 && !(R && R.r === 'mine')) { said['l' + i] = 1; if (c.auto == null && !res.some((q) => q && q.r === 'mine')) c.coach.show(); if (el < 900) { bubble(T.table, pickOf(W.chope.bye, T.say), 900, true); c.play('pop', { v: 0.6 }); } }
           if (R && R.r === 'mine') tables[T.table] = { st: 'mine', t: clamp((t - R.at) / 300) };
           else if (t >= T.end) { tables[T.table] = { st: 'lost', t: clamp((t - T.end) / REST) }; if (!R) { res[i] = { r: 'lost' }; combo = 0; c.good(); pips(i, 'x'); stolen(T); } }
-          const show = !R && el > 170 && t < T.end; ring(T, show); if (show) { const p = where(T.table); free.d.style.transform = `translate(${p.x.toFixed(1)}px,${(p.y + Math.min(76, c.h * 0.115)).toFixed(1)}px)`; free.g.style.strokeDashoffset = (100 * clamp((el - 170) / (WINDOW - 170))).toFixed(1); }
+          const show = !R && el > 170 && t < T.end; ring(T, show); if (show) { const q = ringAt(where(T.table)); free.d.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`; free.g.style.strokeDashoffset = (100 * clamp((el - 170) / (WINDOW - 170))).toFixed(1); }
         }
         c.data = { tables, turn: i + 1, turns: TURNS };
         const s = c.auto; if (s != null && !R) { // the tester plays with human-like delay and mistakes
