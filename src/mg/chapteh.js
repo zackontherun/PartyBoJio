@@ -50,7 +50,7 @@ export function chapteh(c) {
 
   return {
     frame(t, dt) {
-      if (!said) { said = true; c.go(); c.coach('sync', () => { const p = foot(); return { x: p.x + 58, y: p.y - 6 }; }); }
+      if (!said) { said = true; c.go(); c.coach('sync', () => { const p = foot(); return { x: p.x + 54, y: p.y - 46 }; }); }
       if (c.gap) { t0 += c.gap; arr += c.gap; if (downAt != null) downAt += c.gap; autoAt = null; } // the phone was asleep: the chapteh waited
       const s = c.auto; if (s != null && downAt == null && t >= SERVE) {
         if (autoAt == null) { const r = rng(seed + kicks * 131 + Math.round(t) + Math.round(s * 1000)), g = (r() + r() + r() + r() - 2) / 0.577; autoAt = arr + g * lerp(150, 30, s) * (kicks > 8 ? 1.1 : 1); }

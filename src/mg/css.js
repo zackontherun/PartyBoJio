@@ -80,6 +80,9 @@ export const CSS = `
 .mg-tbar.hot i{background:linear-gradient(90deg,var(--coral),var(--mango))}
 .mg-boss{position:absolute;left:0;top:0;pointer-events:none}.mg-boss>div{transform:translate(-50%,-100%);width:max-content}
 .mg-tally{padding:12px 12px 20px}.mg-tally .mg-faces{gap:20px 7px;padding:8px 0 2px}.mg-tally .mg-face{width:32px;height:32px}.mg-tally .hd{width:24px;height:22px;right:-11px;top:-12px}.mg-tally .ct{font-size:15px;min-width:22px;height:21px;line-height:14px;bottom:-14px}
+/* trust me: who did it, how many fell for it */
+.mg-got{bottom:calc(10px + var(--sab));flex-direction:row;gap:12px;padding:8px 14px 9px;text-align:left;width:min(94vw,420px)}.mg-got .mg-face{width:64px;height:64px;flex:none;border-width:4px}.mg-got b{font-family:var(--dsp);font-size:25px;line-height:1.05;display:block}.mg-got small{display:block;font-size:16px;line-height:1.2;color:#d9ccff;margin-top:4px}
+.mg-lab .mg-face.soot{filter:brightness(.55) saturate(.35)}
 /* packet labels, claim bubble */
 .mg-lab{position:absolute;left:0;top:0;pointer-events:none;isolation:isolate;transition:opacity .2s}
 .mg-lab.dim .mg-t{opacity:.5}
@@ -174,11 +177,11 @@ export const CSS = `
 .mg-act.wait{filter:saturate(.35) brightness(.78)}.mg-act.done{--b1:#5a4b8c!important;--b2:#41336f!important;--b3:#2a1f52!important;transform:translateY(5px)}.mg-act.done .u{color:#d9ccff}
 .mg-act.hot{animation:mg-hint2 .55s ease-in-out infinite}@keyframes mg-hint2{50%{transform:scale(1.05)}}
 .mg-peek{position:absolute;right:10px;width:62px;height:62px;border-radius:50%;padding:0;min-height:0;--b1:#8f7bff;--b2:#5b3fd6;--b3:#3a249c;z-index:10;display:flex;align-items:center;justify-content:center}.mg-peek svg{width:40px;height:40px}
-.mg-out{padding:12px 14px 14px;gap:8px}
-.mg-out .ttl{font-size:23px;line-height:1.15;font-family:var(--dsp)}
-.mg-out .rw{display:flex;align-items:center;gap:10px;width:100%;background:#ffffff14;border-radius:18px;padding:8px 10px;min-height:58px}
-.mg-out .rw .l{flex:none;width:84px;font-size:17px;line-height:1.1;text-align:left}.mg-out .rw .mg-faces{flex:1;gap:4px;justify-content:flex-start;padding:4px 0}.mg-out .rw .mg-face{width:36px;height:36px;font-size:16px}
-.mg-out .rw .g{flex:none;font-family:var(--dsp);font-size:20px;color:#ffd23f;text-align:right;line-height:1}.mg-out .rw .g small{display:block;font-size:15px;color:#fff;font-weight:900}
+.mg-out{padding:9px 10px 10px;gap:6px;width:min(94vw,420px)}.mg-lock.mg-out.low{bottom:calc(10px + var(--sab))}
+.mg-out .ttl{font-size:21px;line-height:1.1;font-family:var(--dsp)}
+.mg-out .rw{display:flex;align-items:center;gap:10px;width:100%;background:#ffffff14;border-radius:16px;padding:3px 10px;min-height:48px}
+.mg-out .rw .l{flex:none;width:58px;font-size:16px;line-height:1.05;text-align:left}.mg-out .rw .mg-faces{flex:1;gap:4px;justify-content:flex-start;padding:2px 0;flex-wrap:nowrap}.mg-out.tight .rw .mg-face+.mg-face{margin-left:-14px}.mg-out .rw .mg-face{width:36px;height:36px;font-size:16px}
+.mg-out .rw .g{flex:none;font-family:var(--dsp);font-size:17px;color:#ffd23f;text-align:right;line-height:1.05}.mg-out .rw .g small{display:block;font-size:15px;color:#fff;font-weight:900}
 @media (max-height:520px){.mg-sk{--mgt:var(--mgtop,92px)}.mg-dial{left:auto;right:14px;margin:0;transform:translateX(var(--wob,0px)) scale(.86);transform-origin:100% 100%}.mg-up2 .mg-hint{bottom:calc(14px + var(--sab));justify-content:flex-start}.mg-choice{height:92px;flex-direction:row;gap:12px}.mg-choice svg{width:60px;height:56px}.mg-lock{padding:8px 14px 10px;bottom:calc(14px + var(--sab))}.mg-lock .ico{margin-top:-46px}
 .mg-sign{transform:translateX(-50%) scale(.62);transform-origin:50% 0}.mg-hand .in{width:60px;height:69px}.mg-lane{height:84px;max-width:none}.mg-pad{height:78px;width:26%}.mg-pad .aw{width:70px;height:62px}.mg-pad .pl{width:46px;height:60px}.mg-floor{flex-direction:row}.mg-floor .n{font-size:28px;padding:4px 14px 5px}.mg-go .rib{padding:9px 6vw 10px}
 .mg-ask{left:auto;right:12px;margin:0;width:min(44vw,360px);bottom:10px}.mg-act{min-height:70px}.mg-ask .q{font-size:18px;padding:5px 12px 6px}.mg-sec{left:auto;right:12px;margin:0;width:min(46vw,380px);bottom:12px;padding:10px 14px 12px;gap:6px}.mg-sec .mg-face{width:60px;height:60px}.mg-sec b{font-size:21px}.mg-out{left:auto;right:12px;transform:none;width:min(48vw,400px)}.mg-out .rw{min-height:44px;padding:4px 10px}.mg-out .ttl{font-size:19px}}
