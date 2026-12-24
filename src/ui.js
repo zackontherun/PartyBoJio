@@ -826,7 +826,7 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
   function hud(V, r, o) {
     mount('hud', `${bar(V, '<div class="me1" hidden></div>', clock())}`); runClock(r, o.end); const el = $('.me1'), n = V.players.length; let was = '', at = 0;
     const words = (W) => {
-      const w = o.waits ? o.waits(W) : []; if (w.length && !w.includes(W.me)) return esc(waiting(W, w));
+      const w = o.waits ? o.waits(W) : []; if (w.length && !w.includes(W.me)) { const t = waiting(W, w); return esc(t.length > 20 && w.length > 1 ? fill(TXT.wait, { n: w.length }) : t); } // the slim line has room for about 20 letters
       if (o.teams) { const m = o.teams.map((t) => t.reduce((s, id) => s + o.score(id), 0) / t.length), i = o.teams[0].includes(W.me) ? 0 : 1, d = m[i] - m[1 - i]; return m[0] + m[1] < 0.02 ? '' : esc(Math.abs(d) < 0.012 ? TXT.even : d > 0 ? TXT.ahead : TXT.behindT); }
       const mine = o.score(W.me), all = W.players.map((p) => o.score(p.id)); if (Math.max(...all) <= 0) return '';
       const k = all.filter((x) => x > mine + 1e-6).length; return `<b class="k${k}">${ORD[k]}</b> ${esc(fill(TXT.placeOf, { n }))}`;
