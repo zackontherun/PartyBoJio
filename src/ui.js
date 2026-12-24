@@ -16,7 +16,7 @@ const TXT = {
   vs: 'vs', 
   boom: 'Boom', safe: 'Safe', hid: 'Hid it', didIt: 'Did it', fool: 'Fooled', right: 'Right', upFor: 'Up {k} floors!', upOne: 'Up 1 floor!', noUp: 'You stay on floor {f}', jamHit: 'Slow lift! Up {k} only', nowOnly: 'Floor {f}',
   lead: 'You lead by {k}', leadTie: 'Tied for first', behind: '{k} behind {n}', wins: '{n} wins!', win2: '{n} win!', youWin: 'You win!', caught: '{n} got {k}!', nobodyHit: 'Everyone is safe!', fooled: '{n} fooled {k}!', gotOut: '{n} got caught!',
-  placeOf: 'of {n}', ahead: 'Your team is ahead', behindT: 'Your team is behind', even: 'Neck and neck', go: 'Go!',
+  passYou: 'You passed {n}!', passMe: '{n} passed you!', passUs: 'Your team is ahead!', passThem: '{n} is ahead!', us: 'Us', them: 'Them', go: 'Go!',
   // what winning is worth, from the engine's real numbers
   stake: 'Win: up {k} floors', stakeTeam: 'Winning team: up {k} floors', stakeSafe: 'Stay safe: up {k} floors', stakeOne: 'Catch people: up {a} each', stakeOneX: 'Catch people: up {a} to {b} floors', stakeFart: 'Fool people: up {a} each. Catch them: up {k} floors', stakeFartX: 'Fool people: up {a} to {b}. Catch them: up {k} floors', stakeJam: 'Slow lift: a win is only {k} floor this time', stakeJams: 'Slow lift: a win is only {k} floors this time', stakeHead: 'Higher floor = head start',
   // the opening and the host
@@ -822,16 +822,38 @@ export function createUI({ root, gameRoot, scene, audio, client }) {
     mgCtx = { type, root: box, scene, audio, client, V, endsAt, edition: V.edition, say: sayFor(V), face, emblem: (t) => emblem(t, V.edition), hue: HUE[type], finaleMs: TIME.finale * pace };
     try { mg = MG.createMinigame(mgCtx); } catch (e) { console.error(e); mg = null; }
   }
-  // Over a running game there is the time and one slim line: my place, or who we are waiting for. Nothing else.
+  // Over a running game: the time, and who I am racing. Faces stand in order, first place on the left, and swap when somebody overtakes.
+  // Team games get two bars with everybody's face riding on the end. When I am done, the same place says who we are waiting for.
   function hud(V, r, o) {
-    mount('hud', `${bar(V, '<div class="me1" hidden></div>', clock())}`); runClock(r, o.end); const el = $('.me1'), n = V.players.length; let was = '', at = 0;
-    const words = (W) => {
-      const w = o.waits ? o.waits(W) : []; if (w.length && !w.includes(W.me)) { const t = waiting(W, w); return esc(t.length > 20 && w.length > 1 ? fill(TXT.wait, { n: w.length }) : t); } // the slim line has room for about 20 letters
-      if (o.teams) { const m = o.teams.map((t) => t.reduce((s, id) => s + o.score(id), 0) / t.length), i = o.teams[0].includes(W.me) ? 0 : 1, d = m[i] - m[1 - i]; return m[0] + m[1] < 0.02 ? '' : esc(Math.abs(d) < 0.012 ? TXT.even : d > 0 ? TXT.ahead : TXT.behindT); }
-      const mine = o.score(W.me), all = W.players.map((p) => o.score(p.id)); if (Math.max(...all) <= 0) return '';
-      const k = all.filter((x) => x > mine + 1e-6).length; return `<b class="k${k}">${ORD[k]}</b> ${esc(fill(TXT.placeOf, { n }))}`;
+    const me = V.me, my = o.teams ? (o.teams[0].includes(me) ? 0 : 1) : 0, face1 = (id) => `<i class="rf ${id === me ? 'me' : ''}" data-id="${esc(id)}">${head(bySeat(V, id))}</i>`;
+    const near = !o.teams && !o.race && V.game && V.game.type === 'mrt' ? 3 : 99; // the train has its own track with everybody on it: here only the one ahead and the one behind
+    const rail = o.teams ? `<div class="rail tms">${[my, 1 - my].map((t) => `<div class="rt t${t} ${t === my ? 'us' : ''}"><b>${esc(t === my ? TXT.us : TXT.them)}</b><span class="rb"><u></u><span class="rc">${o.teams[t].map(face1).join('')}</span></span></div>`).join('')}</div>` : `<div class="rail ${near < 9 ? 'near' : ''} n${V.players.length}"><b class="pos">${esc(TXT.go)}</b><span class="rl">${V.players.map((p) => face1(p.id)).join('')}</span></div>`;
+    mount('hud', `${bar(V, `<div class="me1" hidden></div>${rail}<b class="ovt" aria-live="polite"></b>`, clock())}`); runClock(r, o.end);
+    const line1 = $('.me1'), box = $('.rail'), pos = $('.pos'), tag = $('.ovt'), rl = $('.rl'), fs = Object.fromEntries($$('.rf').map((f) => [f.dataset.id, f])), born = Date.now(); let at = 0, was = null, order = V.players.map((p) => p.id), old = null, W0 = 0, size = null, said = 0, lead = 0;
+    const shout = (text, good) => { if (Date.now() - said < 1900 || Date.now() - born < 1800) return; said = Date.now(); tag.textContent = text; tag.className = 'ovt ' + (good ? 'good' : 'bad'); void tag.offsetWidth; tag.classList.add('in'); if (good) { sfx('ding', { v: 0.35, rate: 1.35 }); buzz(15); } };
+    const measure = () => { W0 = innerWidth; size = o.teams ? $$('.rt').map((t) => ({ w: $('.rb', t).clientWidth, c: $('.rc', t).offsetWidth })) : { w: rl.clientWidth, f: fs[me].offsetWidth }; old = null; }; // read once, then only transforms
+    const move = (el, x) => { const k = `translateX(${x.toFixed(1)}px)`; if (el && el._x !== k) { el._x = k; el.style.transform = k; } };
+    const ranks = () => {
+      const sc = Object.fromEntries(order.map((id) => [id, o.score(id)])), top = Math.max(...Object.values(sc)); order = order.slice().sort((a, b) => (Math.abs(sc[b] - sc[a]) > 1e-6 ? sc[b] - sc[a] : 0)); // a tie changes nobody's place
+      const n = order.length, i = order.indexOf(me), show1 = Math.min(near, n), from = clamp(i - 1, 0, n - show1), step = Math.min(size.f * 1.16, (size.w - size.f) / Math.max(1, show1 - 1)), x0 = (size.w - size.f - step * (show1 - 1)) / 2;
+      order.forEach((id, j) => { const f = fs[id], k = j - from; move(f, x0 + clamp(k, -0.6, show1 - 0.4) * step); f.classList.toggle('out', k < 0 || k >= show1); f.classList.toggle('first', j === 0 && top > 0); f.style.zIndex = id === me ? 20 : 10 - j; });
+      const k = order.filter((id) => sc[id] > sc[me] + 1e-6).length, t = top > 0 ? ORD[k] : TXT.go; if (pos.textContent !== t) { pos.textContent = t; pos.className = 'pos k' + (top > 0 ? k : 9); }
+      if (old && top > 0) {
+        const up = order.filter((id) => old[id] > old[me] + 1e-6 && sc[id] < sc[me] - 1e-6), down = order.filter((id) => old[id] < old[me] - 1e-6 && sc[id] > sc[me] + 1e-6), hop = (up.length || down.length) && fs[me].firstChild;
+        if (hop) { hop.classList.remove('hop2'); void hop.offsetWidth; hop.classList.add('hop2'); if (up.length) shout(fill(TXT.passYou, { n: nm(V, up[0]) }), true); else shout(fill(TXT.passMe, { n: nm(V, down[down.length - 1]) }), false); }
+      } old = sc;
     };
-    r.hud = () => { at = 0; }; r.frame(() => { if (Date.now() - at < 400) return; at = Date.now(); const t = words(r.V); if (t === was) return; const up = was !== ''; was = t; el.hidden = !t; el.innerHTML = t; if (up && t) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } });
+    const teams = () => { // the leader fills most of the bar, so the gap between the two is easy to see
+      const m = [my, 1 - my].map((t) => o.teams[t].reduce((q, id) => q + o.score(id), 0) / o.teams[t].length), most = Math.max(0.3, m[0] / 0.96, m[1] / 0.96), d = m[0] - m[1];
+      $$('.rt').forEach((t, i) => { const z = size[i], x = Math.max(0, m[i] / most * z.w - z.c); move($('.rc', t), x); const u = $('u', t), k = `scaleX(${((x + z.c) / z.w).toFixed(3)})`; if (u._k !== k) { u._k = k; u.style.transform = k; } });
+      const now = Math.abs(d) < 0.012 ? lead : Math.sign(d); if (now !== lead) { if (lead) shout(now > 0 ? TXT.passUs : fill(TXT.passThem, { n: TEAMS[1 - my] }), now > 0); lead = now; }
+    };
+    r.hud = () => { at = 0; };
+    r.frame(() => {
+      if (Date.now() - at < 260) return; at = Date.now(); if (W0 !== innerWidth || !(o.teams ? size[0].w : size.w)) measure();
+      const w = o.waits ? o.waits(r.V) : [], t = w.length && !w.includes(me) ? waiting(r.V, w) : '', s = t.length > 20 && w.length > 1 ? fill(TXT.wait, { n: w.length }) : t; // the slim line has room for about 20 letters
+      if (s !== was) { was = s; line1.hidden = !s; line1.textContent = s; box.classList.toggle('off', !!s); if (s) tag.className = 'ovt'; } if (!s) (o.teams ? teams : ranks)();
+    });
   }
 
   // ---------- 3. results: who won, then the climb, then what it means for the last race. One at a time ----------
